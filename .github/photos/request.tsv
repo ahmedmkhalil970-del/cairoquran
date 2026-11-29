@@ -1,128 +1,146 @@
-LR	Providence Island	Providence Island Monrovia Liberia	Monrovia · Liberia	جزيرة بروفيدنس	مونروفيا · ليبيريا	جزيرة صغيرة في نهر ميسورادو، نزل عليها أوائل المستوطنين القادمين من أمريكا.	A small island in the Mesurado River where early settlers from America landed.
+LR	Providence Island	Providence Island Monrovia	Monrovia · Liberia	جزيرة بروفيدنس	مونروفيا · ليبيريا	جزيرة صغيرة في نهر ميسورادو، نزل عليها أوائل المستوطنين القادمين من أمريكا.	A small island in the Mesurado River where early settlers from America landed.
 LR	Sapo National Park	Sapo National Park Liberia	Sinoe · Liberia	منتزه سابو الوطني	مقاطعة سينو · ليبيريا	غابة مطيرة محمية تؤوي أفراس النهر القزمة.	A protected rainforest that shelters pygmy hippopotamuses.
-GA	Loango National Park	Loango National Park Gabon	Ogooué-Maritime · Gabon	منتزه لوانغو الوطني	ساحل أوغوي · الغابون	تلتقي فيه الغابة والبحيرات الساحلية بشاطئ المحيط الأطلسي.	Forest and lagoons meet the Atlantic shore here.
-GA	Kongou Falls	Kongou Falls Ivindo Gabon	Ivindo · Gabon	شلالات كونغو	نهر إيفيندو · الغابون	شلالات واسعة تتدفق وسط غابة مطيرة كثيفة.	Broad falls pouring through dense rainforest.
-PY	Jesuit Ruins of Trinidad	Ruinas Trinidad Paraguay jesuit	Itapúa · Paraguay	أطلال ترينيداد اليسوعية	إيتابوا · باراغواي	بقايا بعثة تعود إلى القرن الثامن عشر، مدرجة في التراث العالمي.	Remains of an eighteenth-century mission, a World Heritage Site.
-PY	Palacio de los López	Palacio de Lopez Asuncion Paraguay	Asunción · Paraguay	قصر لوبيز	أسونسيون · باراغواي	قصر من القرن التاسع عشر، وهو مقر الحكومة في العاصمة.	A nineteenth-century palace that serves as the seat of government.
-JM	Blue Mountains Jamaica	Blue Mountains Jamaica landscape	Eastern Jamaica	الجبال الزرقاء	شرق جامايكا	سلسلة جبلية تغلفها الغيوم وتشتهر بزراعة البن.	A cloud-wrapped range known for its coffee.
-JM	Seven Mile Beach Negril	Negril Seven Mile Beach Jamaica	Negril · Jamaica	شاطئ نيغريل	نيغريل · جامايكا	شاطئ طويل من الرمال البيضاء على البحر الكاريبي.	A long white-sand beach on the Caribbean Sea.
-BB	Harrison's Cave	Harrison's Cave Barbados	Saint Thomas · Barbados	كهف هاريسون	سانت توماس · بربادوس	كهف من الحجر الجيري تتدلى فيه الصواعد والهوابط.	A limestone cave rich in stalactites and stalagmites.
-BB	Bridgetown Parliament Buildings	Parliament Buildings Bridgetown Barbados	Bridgetown · Barbados	مبنى برلمان بربادوس	بريدجتاون · بربادوس	مبانٍ حجرية من القرن التاسع عشر في قلب العاصمة.	Nineteenth-century stone buildings in the heart of the capital.
-LC	Marigot Bay	Marigot Bay Saint Lucia	Saint Lucia	خليج ماريغو	سانت لوسيا	خليج هادئ تحيط به تلال خضراء ويؤمه أصحاب اليخوت.	A sheltered bay ringed by green hills and popular with yachts.
-DM	Boiling Lake Dominica	Boiling Lake Dominica	Morne Trois Pitons · Dominica	البحيرة المغلية	دومينيكا	بحيرة ساخنة يتصاعد منها البخار داخل منطقة بركانية.	A steaming hot lake in a volcanic area.
-DM	Emerald Pool Dominica	Emerald Pool Dominica waterfall	Morne Trois Pitons · Dominica	بركة الزمرد	دومينيكا	شلال صغير يصب في بركة خضراء وسط الغابة.	A small waterfall dropping into a green pool in the forest.
-KN	Nevis Peak	Nevis Peak volcano	Nevis · Saint Kitts and Nevis	قمة نيفيس	جزيرة نيفيس · سانت كيتس ونيفيس	بركان مخروطي تغطي قمته السحب غالبًا.	A volcanic cone whose summit is often hidden in cloud.
-AG	Shirley Heights	Shirley Heights Antigua view	Antigua · Antigua and Barbuda	مرتفعات شيرلي	أنتيغوا · أنتيغوا وباربودا	موقع عسكري قديم يطل على ميناء إنغلش.	An old military lookout above English Harbour.
-VC	La Soufriere Saint Vincent	La Soufriere volcano Saint Vincent crater	Saint Vincent	بركان لا سوفريير	جزيرة سانت فنسنت	أعلى قمم الجزيرة، وهو بركان نشط.	The island's highest peak, an active volcano.
-SB	Honiara	Honiara Solomon Islands view	Guadalcanal · Solomon Islands	هونيارا	جزيرة غوادالكانال · جزر سليمان	عاصمة جزر سليمان على الساحل الشمالي لجزيرة غوادالكانال.	The capital of Solomon Islands on the north coast of Guadalcanal.
-KI	Kiritimati	Kiritimati Christmas Island Kiribati lagoon beach	Line Islands · Kiribati	جزيرة كيريتيماتي	جزر لاين · كيريباتي	من أكبر الجزر المرجانية في العالم من حيث مساحة اليابسة.	One of the world's largest coral atolls by land area.
-GQ	Pico Basile	Pico Basile Bioko	Bioko · Equatorial Guinea	قمة باسيلي	جزيرة بيوكو · غينيا الاستوائية	بركان هو أعلى نقطة في البلاد.	A volcano and the highest point in the country.
-GQ	Ureca Beach	Ureca Bioko beach	Bioko · Equatorial Guinea	شاطئ أوريكا	جنوب جزيرة بيوكو · غينيا الاستوائية	ساحل بري تعشش فيه السلاحف البحرية.	A wild coast where sea turtles nest.
-GW	Bolama	Bolama Guinea-Bissau	Bolama · Guinea-Bissau	مدينة بولاما	غينيا بيساو	عاصمة الحقبة الاستعمارية سابقًا، وما زالت مبانيها القديمة قائمة.	A former colonial capital whose old buildings still stand.
-SL	River Number Two Beach	River Number Two Beach Sierra Leone	Freetown Peninsula · Sierra Leone	شاطئ النهر رقم اثنين	شبه جزيرة فريتاون · سيراليون	شاطئ رملي أبيض تطل عليه تلال تكسوها الغابات.	A white-sand beach below forested hills.
-SL	Banana Islands	Banana Islands Sierra Leone	Western Area · Sierra Leone	جزر الموز	قبالة فريتاون · سيراليون	جزر صغيرة هادئة قبالة شبه جزيرة فريتاون.	Quiet islets off the Freetown Peninsula.
-SS	Boma National Park	Boma National Park South Sudan	Eastern South Sudan	منتزه بوما الوطني	شرق جنوب السودان	سهول واسعة تمر بها هجرات كبيرة للظباء.	Vast plains crossed by large antelope migrations.
-SZ	Sibebe Rock	Sibebe Rock Eswatini	Mbabane · Eswatini	صخرة سيبيبي	مبابان · إسواتيني	كتلة غرانيتية ضخمة قرب العاصمة.	A huge granite dome near the capital.
-SZ	Hlane Royal National Park	Hlane Royal National Park	Lubombo · Eswatini	منتزه هلاني الملكي	لوبومبو · إسواتيني	سافانا محمية تعيش فيها الأفيال ووحيد القرن.	Protected savanna with elephants and rhinoceroses.
-CF	Dzanga-Sangha	Dzanga Bai Central African Republic	Sangha · Central African Republic	محمية دزانغا سانغا	جنوب غرب أفريقيا الوسطى	غابة مطيرة تتجمع الأفيال في فسحتها المائية.	Rainforest where forest elephants gather in a watery clearing.
-LI	Gutenberg Castle	Burg Gutenberg Balzers	Balzers · Liechtenstein	قلعة غوتنبرغ	بالتسرس · ليختنشتاين	قلعة تعود إلى العصور الوسطى على تل صخري.	A medieval castle on a rocky hill.
-LI	Malbun	Malbun Liechtenstein	Triesenberg · Liechtenstein	مالبون	جبال الألب · ليختنشتاين	قرية جبلية بين قمم الألب.	A mountain village among Alpine peaks.
-MC	Prince's Palace of Monaco	Prince's Palace Monaco facade	Monaco-Ville · Monaco	قصر أمير موناكو	موناكو القديمة	المقر الرسمي للأسرة الحاكمة، وأصله حصن من القرون الوسطى.	The ruling family's official residence, originally a medieval fortress.
-SM	Cesta Tower	Cesta Tower San Marino	Mount Titano · San Marino	برج تشيستا	جبل تيتانو · سان مارينو	ثاني أبراج سان مارينو على إحدى قمم جبل تيتانو.	The second tower of San Marino, on a peak of Mount Titano.
-SM	Palazzo Pubblico San Marino	Palazzo Pubblico San Marino	City of San Marino	القصر العام	مدينة سان مارينو	مقر الحكم، أعيد بناؤه في أواخر القرن التاسع عشر.	The seat of government, rebuilt in the late nineteenth century.
-BI	Karera Falls	Karera Falls Burundi	Rutana · Burundi	شلالات كاريرا	روتانا · بوروندي	مجموعة شلالات تنحدر بين التلال الخضراء.	A series of falls tumbling between green hills.
-BI	Kibira National Park	Kibira National Park Burundi	Northwest Burundi	منتزه كيبيرا الوطني	شمال غرب بوروندي	غابة جبلية على مرتفعات تقسيم المياه بين حوضي النيل والكونغو.	Mountain forest on the Congo–Nile divide.
-CD	Virunga National Park	Virunga National Park landscape Rwindi	North Kivu · DR Congo	منتزه فيرونغا الوطني	شمال كيفو · الكونغو الديمقراطية	من أقدم المنتزهات الوطنية في أفريقيا.	One of the oldest national parks in Africa.
-CD	Garamba National Park	Garamba National Park	Haut-Uele · DR Congo	منتزه غارامبا الوطني	شمال شرق الكونغو الديمقراطية	سافانا واسعة تؤوي الأفيال والزرافات.	Wide savanna home to elephants and giraffes.
-LV	Turaida Castle	Turaida Castle Sigulda	Sigulda · Latvia	قلعة تورايدا	سيغولدا · لاتفيا	قلعة من الطوب الأحمر تطل على وادي نهر غاويا.	A red-brick castle above the Gauja River valley.
-LV	Ventas Rumba	Ventas rumba Kuldiga waterfall	Kuldīga · Latvia	شلال فنتا	كولديغا · لاتفيا	من أعرض الشلالات الطبيعية في أوروبا.	One of the widest natural waterfalls in Europe.
-LU	Beaufort Castle	Chateau de Beaufort Luxembourg ruins	Beaufort · Luxembourg	قلعة بوفور	بوفور · لوكسمبورغ	أطلال قلعة من العصور الوسطى وسط واد أخضر.	Ruins of a medieval castle in a green valley.
-LU	Echternach	Echternach Abbey Luxembourg	Echternach · Luxembourg	دير إشترناخ	إشترناخ · لوكسمبورغ	دير تاريخي في أقدم مدن البلاد.	A historic abbey in the country's oldest town.
-BY	Brest Fortress	Brest Fortress Kholm Gate	Brest · Belarus	حصن بريست	بريست · بيلاروسيا	حصن من القرن التاسع عشر صار نصبًا تذكاريًا للحرب العالمية الثانية.	A nineteenth-century fortress, now a Second World War memorial.
-BY	National Library of Belarus	National Library of Belarus building	Minsk · Belarus	المكتبة الوطنية في بيلاروسيا	مينسك · بيلاروسيا	مبنى حديث على شكل متعدد الأوجه يُضاء ليلًا.	A modern polyhedron-shaped building lit up at night.
-MD	Capriana Monastery	Capriana Monastery Moldova	Strășeni · Moldova	دير كابريانا	ستراشيني · مولدوفا	من أقدم أديرة مولدوفا، تحيط به الغابات.	One of Moldova's oldest monasteries, surrounded by woods.
-AD	Madriu-Perafita-Claror Valley	Vall del Madriu Andorra	Southeast Andorra	وادي مادريو	أندورا	واد جبلي مدرج في التراث العالمي بمشهده الرعوي.	A mountain valley listed as World Heritage for its pastoral landscape.
-AD	Casa de la Vall	Casa de la Vall Andorra	Andorra la Vella · Andorra	دار الوادي	أندورا لا فيا · أندورا	بيت حجري تاريخي كان مقر برلمان البلاد.	A historic stone house that long served as the parliament.
-TL	Mount Ramelau	Mount Ramelau Timor	Ainaro · Timor-Leste	جبل راميلاو	أينارو · تيمور الشرقية	أعلى قمة في البلاد.	The highest summit in the country.
-PG	Tufi Fjords	Tufi fjords Papua New Guinea	Oro · Papua New Guinea	خلجان توفي	مقاطعة أورو · بابوا غينيا الجديدة	خلجان ضيقة عميقة شكلتها تدفقات بركانية قديمة.	Deep narrow inlets shaped by ancient volcanic flows.
-FJ	Bouma Tavoro Waterfalls	Tavoro waterfall Taveuni	Taveuni · Fiji	شلالات تافورو	جزيرة تافيوني · فيجي	شلالات في غابة مطيرة محمية.	Waterfalls in a protected rainforest.
-VU	Mele Cascades	Mele Cascades Vanuatu	Efate · Vanuatu	شلالات ميلي	جزيرة إيفاتي · فانواتو	مياه صافية تنحدر عبر برك متدرجة.	Clear water cascading through stepped pools.
-WS	Papapapaitai Falls	Papapapaitai waterfall Samoa	Upolu · Samoa	شلال باباباباياتاي	جزيرة أوبولو · ساموا	شلال يهوي في أخدود تكسوه الغابة.	A waterfall plunging into a forested gorge.
-UY	Palacio Salvo	Palacio Salvo Montevideo	Montevideo · Uruguay	قصر سالفو	مونتيفيديو · الأوروغواي	مبنى شهير من عشرينيات القرن العشرين يطل على ساحة الاستقلال.	A landmark 1920s tower overlooking Independence Square.
-HN	Pulhapanzak Falls	Pulhapanzak waterfall Honduras	Cortés · Honduras	شلال بولهابانزاك	كورتيس · هندوراس	شلال قوي وسط الخضرة قرب بحيرة يوخوا.	A powerful waterfall amid greenery near Lake Yojoa.
-HN	Lake Yojoa	Lago de Yojoa Honduras	Western Honduras	بحيرة يوخوا	غرب هندوراس	أكبر بحيرة طبيعية في البلاد، وتشتهر بتنوع طيورها.	The country's largest natural lake, known for its birdlife.
-NI	Masaya Volcano	Masaya volcano crater Nicaragua	Masaya · Nicaragua	بركان ماسايا	ماسايا · نيكاراغوا	بركان نشط يمكن الاقتراب من حافة فوهته.	An active volcano whose crater rim can be visited.
-NI	Leon Cathedral	Catedral de Leon Nicaragua roof	León · Nicaragua	كاتدرائية ليون	ليون · نيكاراغوا	مبنى ضخم ذو سطح أبيض مقبب، مدرج في التراث العالمي.	A massive building with white domed roofs, a World Heritage Site.
-SV	Tazumal	Tazumal ruins El Salvador	Chalchuapa · El Salvador	موقع تازومال	تشالتشوابا · السلفادور	أهرامات من حضارة المايا.	Pyramids of the Maya civilisation.
-BZ	Caracol	Caracol Maya ruins Belize Caana	Cayo · Belize	موقع كاراكول	كايو · بليز	مدينة ماياوية كبيرة وسط الغابة.	A large Maya city in the jungle.
-BZ	Lamanai	Lamanai temple Belize	Orange Walk · Belize	موقع لاماناي	أورانج ووك · بليز	معابد ماياوية على ضفة بحيرة النهر الجديد.	Maya temples beside the New River Lagoon.
-DO	Los Haitises National Park	Los Haitises National Park	Samaná Bay · Dominican Republic	منتزه لوس هايتيسيس	خليج سامانا · الدومينيكان	تلال جيرية تكسوها الخضرة وتبرز من البحر.	Green limestone hills rising from the sea.
-SR	Fort Zeelandia	Fort Zeelandia Paramaribo	Paramaribo · Suriname	حصن زيلانديا	باراماريبو · سورينام	حصن من الحقبة الاستعمارية على ضفة نهر سورينام.	A colonial-era fort on the Suriname River.
-BS	Queen's Staircase	Queen's Staircase Nassau	Nassau · Bahamas	درج الملكة	ناساو · الباهاما	درج منحوت في الحجر الجيري بأيدي المستعبدين في القرن الثامن عشر.	Steps cut into limestone by enslaved people in the eighteenth century.
-TT	Caroni Swamp	Caroni Swamp scarlet ibis	Caroni · Trinidad and Tobago	مستنقع كاروني	ترينيداد · ترينيداد وتوباغو	غابات أيكة ساحلية يبيت فيها طائر أبو منجل القرمزي.	Mangrove wetland where scarlet ibises roost.
-PW	Jellyfish Lake	Jellyfish Lake Palau	Eil Malk · Palau	بحيرة قناديل البحر	بالاو	بحيرة بحرية تعيش فيها أعداد كبيرة من القناديل.	A marine lake filled with jellyfish.
-FM	Sokehs Rock	Sokehs Rock Pohnpei	Pohnpei · Micronesia	صخرة سوكيس	جزيرة بونابي · ميكرونيزيا	جرف بركاني يشرف على مدينة كولونيا.	A volcanic cliff overlooking Kolonia town.
-CG	Loufoulakari Falls	Loufoulakari falls Congo Brazzaville	Pool · Republic of the Congo	شلالات لوفولاكاري	إقليم بول · جمهورية الكونغو	شلالات قرب التقاء النهر بنهر الكونغو.	Falls close to where the river joins the Congo.
-SO	Hargeisa	Hargeisa city Somalia view	Hargeisa	مدينة هرجيسا	شمال الصومال	كبرى مدن شمال الصومال، وتنتشر فيها المساجد والأسواق.	The largest city in the north, full of mosques and markets.
-SO	Mosque of Islamic Solidarity	Mosque of Islamic Solidarity Mogadishu	Mogadishu · Somalia	مسجد التضامن الإسلامي	مقديشو · الصومال	من أكبر مساجد الصومال.	One of the largest mosques in Somalia.
-BJ	Pendjari National Park	Pendjari National Park Benin	Atakora · Benin	منتزه بنجاري الوطني	أتاكورا · بنين	سافانا محمية تعيش فيها الأفيال والأسود.	Protected savanna with elephants and lions.
-TG	Kpalime Waterfalls	Cascade Kpalime Togo	Plateaux · Togo	شلالات كباليمي	إقليم الهضاب · توغو	شلالات في مرتفعات خضراء قرب مدينة كباليمي.	Waterfalls in the green highlands near Kpalimé.
-MW	Nyika Plateau	Nyika Plateau Malawi	Northern Malawi	هضبة نييكا	شمال ملاوي	مروج مرتفعة متموجة ضمن منتزه وطني.	Rolling highland grasslands within a national park.
-LS	Katse Dam	Katse Dam Lesotho	Thaba-Tseka · Lesotho	سد كاتسي	ثابا تسيكا · ليسوتو	سد خرساني مقوس بين جبال ليسوتو.	A concrete arch dam among the mountains of Lesotho.
-CV	Paul Valley	Santo Antao valley Paul Cape Verde	Santo Antão · Cape Verde	وادي باول	جزيرة سانتو أنتاو · الرأس الأخضر	واد أخضر تحيط به جبال شاهقة ومدرجات زراعية.	A green valley with farm terraces below steep mountains.
-LT	Hill of Crosses	Hill of Crosses Siauliai	Šiauliai · Lithuania	تل الصلبان	شياولياي · ليتوانيا	تل تغطيه آلاف الصلبان، ويقصده الزوار.	A hill covered with thousands of crosses, visited by pilgrims.
-BT	Buddha Dordenma	Buddha Dordenma Thimphu	Thimphu · Bhutan	تمثال بوذا دوردينما	تيمفو · بوتان	تمثال ضخم مذهب يطل على وادي العاصمة.	A giant gilded statue overlooking the capital's valley.
-HT	Sans-Souci Palace	Sans-Souci Palace Milot Haiti	Milot · Haiti	قصر سان سوسي	ميلو · هايتي	أطلال قصر ملكي من أوائل القرن التاسع عشر.	Ruins of an early nineteenth-century royal palace.
-ZM	Kalambo Falls	Kalambo Falls Zambia	Northern Province · Zambia	شلالات كالامبو	الإقليم الشمالي · زامبيا	شلال من أعلى شلالات أفريقيا ذات الانحدار الواحد.	One of Africa's tallest single-drop waterfalls.
-KM	Domoni	Domoni Anjouan mosque	Anjouan · Comoros	مدينة دوموني	جزيرة أنجوان · جزر القمر	مدينة ساحلية عتيقة بأزقتها ومساجدها.	An old coastal town of narrow lanes and mosques.
-KM	Itsandra Beach	Itsandra Comoros	Grande Comore · Comoros	إتساندرا	القمر الكبرى · جزر القمر	بلدة ساحلية ذات شاطئ رملي شمال موروني.	A seaside town with a sandy beach north of Moroni.
-NE	Air Mountains	Air Mountains Niger Timia	Agadez · Niger	جبال آير	أغاديز · النيجر	مرتفعات صخرية وسط الصحراء تتخللها واحات.	Rocky desert highlands dotted with oases.
-GN	Kinkon Falls	Chutes de Kinkon Guinea	Pita · Guinea	شلالات كينكون	بيتا · غينيا	شلالات في مرتفعات فوتا جالون.	Waterfalls in the Fouta Djallon highlands.
-XK	Gracanica Monastery	Gracanica Monastery Kosovo	Gračanica · Kosovo	دير غراتشانيتسا	غراتشانيتسا · كوسوفو	دير من القرن الرابع عشر مدرج في التراث العالمي.	A fourteenth-century monastery on the World Heritage List.
-XK	Imperial Mosque Pristina	Imperial Mosque Pristina	Pristina · Kosovo	المسجد السلطاني	بريشتينا · كوسوفو	مسجد عثماني من القرن الخامس عشر.	A fifteenth-century Ottoman mosque.
-CM	Waza National Park	Waza National Park Cameroon	Far North · Cameroon	منتزه وازا الوطني	أقصى الشمال · الكاميرون	سافانا تعيش فيها الأفيال والزرافات.	Savanna inhabited by elephants and giraffes.
-MU	Aapravasi Ghat	Aapravasi Ghat Port Louis	Port Louis · Mauritius	موقع أبرافاسي غات	بورت لويس · موريشيوس	محطة استقبال العمال المهاجرين، مدرجة في التراث العالمي.	A depot that received indentured labourers, now World Heritage.
-LA	Pha That Luang	Pha That Luang Vientiane	Vientiane · Laos	ستوبا فا ذات لوانغ	فيينتيان · لاوس	ستوبا مذهبة تعد من رموز البلاد.	A gilded stupa and a national symbol.
-GM	King Fahad Mosque	King Fahad Mosque Banjul	Banjul · Gambia	مسجد الملك فهد	بانجول · غامبيا	المسجد الكبير في العاصمة، بمئذنتين.	The capital's main mosque, with two minarets.
-DJ	Tadjourah	Tadjoura Djibouti town	Tadjourah · Djibouti	مدينة تاجورة	تاجورة · جيبوتي	مدينة ساحلية بيضاء عريقة على خليج تاجورة.	An old whitewashed port town on the Gulf of Tadjoura.
-BN	Royal Regalia Museum	Royal Regalia Museum Brunei	Bandar Seri Begawan · Brunei	متحف المقتنيات الملكية	بندر سري بكاوان · بروناي	متحف يعرض مقتنيات السلطنة ومراسمها.	A museum of the sultanate's regalia and ceremonies.
-OM	Wadi Dayqah Dam	Wadi Dayqah Dam Oman	Qurayyat · Oman	سد وادي ضيقة	قريات · سلطنة عمان	من أكبر سدود عمان، تحيط ببحيرته الجبال.	One of Oman's largest dams, its lake framed by mountains.
-KW	Sadu House	Sadu House Kuwait	Kuwait City	بيت السدو	مدينة الكويت	بيت تراثي يعنى بفن النسيج البدوي.	A heritage house devoted to Bedouin weaving.
-KZ	Mausoleum of Aisha Bibi	Aisha Bibi mausoleum	Zhambyl · Kazakhstan	ضريح عائشة بيبي	إقليم جامبيل · كازاخستان	ضريح من العصور الوسطى بزخارف دقيقة من الآجر.	A medieval mausoleum with fine terracotta ornament.
-BD	Bagha Mosque	Bagha Mosque Rajshahi	Rajshahi · Bangladesh	مسجد باغا	راجشاهي · بنغلاديش	مسجد من القرن السادس عشر بزخارف من الطين المحروق.	A sixteenth-century mosque with terracotta decoration.
-PH	Grand Mosque of Cotabato	Grand Mosque Cotabato	Cotabato · Philippines	المسجد الكبير في كوتاباتو	مينداناو · الفلبين	من أكبر مساجد الفلبين، بقباب مذهبة.	One of the largest mosques in the Philippines, with golden domes.
-MK	Sarena Dzamija Tetovo	Painted Mosque Tetovo	Tetovo · North Macedonia	المسجد الملون	تيتوفو · مقدونيا الشمالية	مسجد تزين واجهاته وداخله رسوم ملونة.	A mosque covered inside and out with painted decoration.
-SA	Wadi Disah	Wadi Al Disah Tabuk	Tabuk · Saudi Arabia	وادي الديسة	تبوك · السعودية	واد تحيط به جبال رملية شاهقة وتجري فيه المياه وسط النخيل.	A valley of towering sandstone walls with streams among palms.
-SA	Tarout Castle	Tarout Castle Qatif	Qatif · Saudi Arabia	قلعة تاروت	القطيف · السعودية	قلعة قديمة تتوسط البلدة التاريخية في جزيرة تاروت.	An old fort in the historic quarter of Tarout Island.
-OM	Mirani Fort	Al Mirani Fort Muscat	Muscat · Oman	قلعة الميراني	مسقط · سلطنة عمان	قلعة على صخر يشرف على ميناء مسقط القديم.	A fort on a crag overlooking old Muscat harbour.
-OM	Al Hazm Castle	Al Hazm Castle Rustaq	Rustaq · Oman	حصن الحزم	الرستاق · سلطنة عمان	حصن من أوائل القرن الثامن عشر بأبراج وأبواب محكمة.	An early eighteenth-century castle with sturdy towers and doors.
-QA	Al Koot Fort	Al Koot Fort Doha	Doha · Qatar	قلعة الكوت	الدوحة · قطر	قلعة صغيرة قرب سوق واقف.	A small fort near Souq Waqif.
-BH	Al Khamis Mosque	Khamis Mosque Bahrain minarets	Manama · Bahrain	مسجد الخميس	البحرين	من أقدم المساجد في البحرين، وتميزه مئذنتاه.	One of Bahrain's oldest mosques, marked by its twin minarets.
-JO	Qasr Al-Kharanah	Qasr Kharana desert castle	Eastern Desert · Jordan	قصر الحرانة	البادية الأردنية · الأردن	قصر أموي في الصحراء بجدران مدعمة بأبراج.	An Umayyad desert building with towered walls.
-JO	Mukawir Machaerus	Machaerus Mukawir Jordan	Madaba · Jordan	قلعة مكاور	مادبا · الأردن	تل أثري يطل على البحر الميت.	An ancient hilltop site overlooking the Dead Sea.
-LB	Moussa Castle	Moussa Castle Lebanon	Chouf · Lebanon	قلعة موسى	الشوف · لبنان	قلعة شيدها رجل واحد على مدى عقود في القرن العشرين.	A castle built over decades in the twentieth century by one man.
-LB	Our Lady of Lebanon Harissa	Our Lady of Lebanon Harissa	Harissa · Lebanon	سيدة لبنان	حريصا · لبنان	مزار يشرف على خليج جونيه.	A hilltop shrine overlooking the Bay of Jounieh.
-IQ	Al-Kadhimiya Mosque	Al Kadhimiya Mosque golden domes	Baghdad · Iraq	الصحن الكاظمي	بغداد · العراق	مجمع ديني بقبتين وأربع مآذن مذهبة.	A shrine complex with two golden domes and four golden minarets.
-SY	Qalaat Sheisar	Shaizar castle Syria	Hama · Syria	قلعة شيزر	حماة · سوريا	قلعة على نتوء صخري يشرف على نهر العاصي.	A castle on a rocky spur above the Orontes River.
-EG	Colored Canyon Sinai	Colored Canyon Sinai	South Sinai · Egypt	الوادي الملون	جنوب سيناء · مصر	ممر صخري ضيق بطبقات متعددة الألوان.	A narrow rock canyon with many-coloured layers.
-TN	Ksar Hadada	Ksar Hadada Tunisia	Tataouine · Tunisia	قصر حدادة	تطاوين · تونس	مخازن حبوب تقليدية متراصة من الطين والحجر.	Traditional stacked granaries of clay and stone.
-DZ	Taghit	Taghit oasis Algeria dunes	Béchar · Algeria	تاغيت	بشار · الجزائر	واحة وقصر قديم عند أقدام الكثبان الرملية.	An oasis and old fortified village below tall dunes.
-MA	Agdz Draa Valley	Draa Valley palm kasbah Agdz	Draa · Morocco	وادي درعة	جنوب شرق المغرب	واحات نخيل ممتدة تتخللها القصبات الطينية.	Long palm oases dotted with earthen kasbahs.
-MA	Legzira Beach	Legzira beach arch	Sidi Ifni · Morocco	شاطئ الكزيرة	سيدي إفني · المغرب	شاطئ تحده جروف حمراء وقوس صخري.	A beach with red cliffs and a natural rock arch.
+SL	Tacugama Chimpanzee Sanctuary	Tacugama sanctuary Sierra Leone	Freetown · Sierra Leone	محمية تاكوغاما	فريتاون · سيراليون	محمية في تلال الغابة تعتني بقردة الشمبانزي.	A forest sanctuary in the hills that cares for chimpanzees.
+SL	River Number Two Beach	River Number Two beach Sierra Leone	Western Area · Sierra Leone	شاطئ النهر رقم اثنين	شبه جزيرة فريتاون · سيراليون	شاطئ رملي أبيض يلتقي فيه نهر صغير بالمحيط.	A white sand beach where a small river meets the ocean.
+SS	Boma National Park	Boma National Park South Sudan	Jonglei · South Sudan	منتزه بوما الوطني	شرق البلاد · جنوب السودان	سهول واسعة تشهد هجرة كبيرة للظباء.	Vast plains that host a great antelope migration.
+SS	Imatong Mountains	Imatong Mountains South Sudan	Eastern Equatoria · South Sudan	جبال إيماتونغ	شرق الاستوائية · جنوب السودان	سلسلة جبلية خضراء فيها أعلى قمة في البلاد.	A green range holding the country's highest peak.
+GQ	Ureca Beach	Ureka Bioko beach	Bioko · Equatorial Guinea	شاطئ أوريكا	جزيرة بيوكو · غينيا الاستوائية	شاطئ بري جنوب الجزيرة تعشش فيه السلاحف البحرية.	A wild southern beach where sea turtles nest.
+GW	Orango National Park	Orango Bijagos Guinea-Bissau	Bijagós · Guinea-Bissau	منتزه أورانغو الوطني	أرخبيل بيجاغوس · غينيا بيساو	جزر وقنوات تشتهر بأفراس نهر تعيش قرب البحر.	Islands and channels known for hippos living near the sea.
+GW	Cacheu	Cacheu fort Guinea-Bissau	Cacheu · Guinea-Bissau	كاشيو	إقليم كاشيو · غينيا بيساو	بلدة نهرية قديمة فيها حصن من العهد البرتغالي.	An old river town with a Portuguese-era fort.
+SZ	Sibebe Rock	Sibebe Rock Eswatini	Hhohho · Eswatini	صخرة سيبيبي	قرب مبابان · إسواتيني	قبة غرانيتية ضخمة ترتفع فوق المراعي.	A huge granite dome rising above the grasslands.
+SZ	Malolotja Nature Reserve	Malolotja Nature Reserve	Hhohho · Eswatini	محمية مالولوتجا	شمال غرب إسواتيني	مرتفعات وأودية وشلالات في طبيعة جبلية.	Highlands, valleys and waterfalls in mountain scenery.
+CF	Ubangi River	Ubangi River Bangui	Bangui · Central African Republic	نهر أوبانغي	بانغي · أفريقيا الوسطى	نهر عريض يمر بالعاصمة، وهو من روافد نهر الكونغو.	A broad river passing the capital, a tributary of the Congo.
+CG	Odzala-Kokoua National Park	Odzala National Park Congo	Cuvette-Ouest · Republic of the Congo	منتزه أودزالا كوكوا	شمال غرب الكونغو	غابة مطيرة واسعة تعيش فيها الغوريلا وفيلة الغابات.	A vast rainforest home to gorillas and forest elephants.
+CG	Loufoulakari Falls	Loufoulakari falls Congo	Pool · Republic of the Congo	شلالات لوفولاكاري	إقليم بول · الكونغو	شلالات تصب قرب نهر الكونغو.	Waterfalls dropping near the Congo River.
+GA	Leconi Canyon	Leconi canyon Gabon	Haut-Ogooué · Gabon	أخدود ليكوني	أوغوي العليا · الغابون	أخدود من الرمال الحمراء وسط هضاب السافانا.	A red sand canyon among savanna plateaus.
+ST	Sao Sebastiao Fort	Fort São Sebastião São Tomé	São Tomé · São Tomé and Príncipe	حصن ساو سيباستياو	ساو تومي · ساو تومي وبرينسيب	حصن برتغالي على الساحل يضم متحفًا وطنيًا.	A coastal Portuguese fort housing the national museum.
+NE	Air Mountains	Aïr Mountains Niger	Agadez · Niger	جبال أيير	أغاديز · النيجر	جبال صخرية وواحات في قلب الصحراء الكبرى.	Rocky mountains and oases in the heart of the Sahara.
+NE	Tenere Desert	Ténéré desert dunes Niger	Agadez · Niger	صحراء تينيري	أغاديز · النيجر	بحر من الرمال شرق جبال أيير.	A sea of sand east of the Aïr Mountains.
+TG	Fazao-Malfakassa National Park	Fazao Togo landscape	Central Region · Togo	منتزه فازاو مالفاكاسا	وسط توغو	تلال وغابات تؤلف أكبر المناطق المحمية في البلاد.	Hills and woodlands forming a major protected area.
+BJ	Tanougou Falls	Tanougou falls Benin	Atakora · Benin	شلالات تانوغو	أتاكورا · بنين	شلال وحوض ماء عذب عند سفح سلسلة أتاكورا.	A waterfall and pool at the foot of the Atakora range.
+ZM	Kalambo Falls	Kalambo Falls Zambia	Northern Province · Zambia	شلالات كالامبو	الحدود مع تنزانيا · زامبيا	شلال شاهق على الحدود يصب نحو بحيرة تنجانيقا.	A tall border waterfall flowing toward Lake Tanganyika.
+ZM	Lumangwe Falls	Lumangwe Falls Zambia	Luapula · Zambia	شلالات لومانغوي	شمال زامبيا	ستارة ماء عريضة على نهر كالونغويشي.	A wide curtain of water on the Kalungwishi River.
+GN	Ditinn Falls	chute de Ditinn Guinée	Dalaba · Guinea	شلالات ديتين	دالابا · غينيا	شلال عالٍ ينحدر على جرف صخري في فوتا جالون.	A high fall down a rocky cliff in Fouta Djallon.
+SO	Daallo Mountain	Daallo mountain forest Somalia Sanaag	Sanaag · Somalia	جبال دالو	إقليم سناغ · الصومال	مرتفعات تكسوها الأشجار وتطل على خليج عدن.	Wooded highlands overlooking the Gulf of Aden.
+SO	Mogadishu Lido Beach	Lido beach Mogadishu	Mogadishu · Somalia	شاطئ ليدو	مقديشو · الصومال	شاطئ العاصمة المطل على المحيط الهندي.	The capital's beach on the Indian Ocean.
+DJ	Bankoualé	Bankoualé Djibouti	Tadjourah · Djibouti	بانكوالي	تاجورة · جيبوتي	واد أخضر وسط جبال غودا.	A green valley among the Goda Mountains.
+DJ	Tadjoura	Tadjoura town mosque sea Djibouti	Tadjourah · Djibouti	تاجورة	خليج تاجورة · جيبوتي	مدينة ساحلية قديمة ببيوت ومساجد بيضاء.	An old coastal town of white houses and mosques.
+DJ	Ghoubbet al-Kharab	Ghoubbet al-Kharab Djibouti	Arta · Djibouti	غبة الخراب	خليج تاجورة · جيبوتي	خليج داخلي تحيط به صخور بركانية سوداء.	An inner bay ringed by dark volcanic rock.
+KM	Domoni	Domoni Anjouan	Anjouan · Comoros	دوموني	جزيرة أنجوان · جزر القمر	مدينة قديمة على الساحل بأزقتها الضيقة ومساجدها.	An old coastal town with narrow lanes and mosques.
+KM	Itsandra Beach	Itsandra Comores	Grande Comore · Comoros	إتساندرا	القمر الكبرى · جزر القمر	بلدة ساحلية بشاطئ رملي قرب العاصمة.	A seaside town with a sandy beach near the capital.
+SD	Sanganeb Reef	Sanganeb lighthouse Sudan reef	Red Sea · Sudan	شعاب سنقنيب	البحر الأحمر · السودان	شعاب مرجانية تعلوها منارة قبالة بورتسودان.	A coral reef with a lighthouse off Port Sudan.
+SD	Nuri Pyramids	Nuri pyramids Sudan	Northern State · Sudan	أهرامات نوري	الولاية الشمالية · السودان	أهرامات ملوك كوش قرب الضفة الشرقية لمنعطف النيل.	Pyramids of Kushite rulers near a great bend of the Nile.
+SD	Sedeinga	Sedeinga temple pyramids Sudan	Northern State · Sudan	صادنقا	شمال السودان	بقايا معبد مصري قديم وجبانة بأهرامات صغيرة.	Remains of an ancient temple and a field of small pyramids.
+BH	Al Khamis Mosque	Al Khamis Mosque Bahrain	Khamis · Bahrain	مسجد الخميس	الخميس · البحرين	من أقدم مساجد البحرين، وتميزه مئذنتاه.	One of Bahrain's oldest mosques, known for its twin minarets.
+BH	Dilmun Burial Mounds	Aali burial mounds Bahrain	A'ali · Bahrain	تلال مدافن دلمون	عالي · البحرين	مدافن تعود إلى حضارة دلمون، مدرجة في التراث العالمي.	Burial mounds of the Dilmun civilisation, a World Heritage Site.
+LY	Arch of Marcus Aurelius	Arch of Marcus Aurelius Tripoli Libya	Tripoli · Libya	قوس ماركوس أوريليوس	طرابلس · ليبيا	قوس روماني باقٍ عند مدخل المدينة القديمة.	A Roman arch standing at the edge of the old city.
+LY	Ubari Lakes Umm al-Maa	Umm al-Maa lake Ubari	Fezzan · Libya	بحيرة أم الماء	رملة أوباري · ليبيا	بحيرة يحيط بها النخيل بين الكثبان.	A palm-fringed lake among the dunes.
+LY	Qasr al-Haj	Qasr al-Haj Libya granary	Nafusa Mountains · Libya	قصر الحاج	جبل نفوسة · ليبيا	مخزن حبوب محصن دائري بغرف متراصة.	A circular fortified granary with tiers of storage rooms.
+MR	Azougui	Azougui Mauritania oasis	Adrar · Mauritania	أزوكي	أدرار · موريتانيا	واحة قديمة قرب أطار ارتبطت بتاريخ المرابطين.	An old oasis near Atar linked to Almoravid history.
+MR	Ben Amera	Ben Amera monolith Mauritania	Adrar · Mauritania	صخرة بن عميرة	شمال موريتانيا	صخرة غرانيتية منفردة من أضخم صخور أفريقيا.	A lone granite monolith among the largest in Africa.
+KW	Sheikh Jaber Al-Ahmad Cultural Centre	Jaber Al-Ahmad Cultural Centre Kuwait	Kuwait City · Kuwait	مركز الشيخ جابر الأحمد الثقافي	مدينة الكويت · الكويت	صرح ثقافي بتصميم هندسي مستلهم من الفن الإسلامي.	A cultural landmark with geometric design inspired by Islamic art.
+KW	National Assembly Building	Kuwait National Assembly Building	Kuwait City · Kuwait	مبنى مجلس الأمة	مدينة الكويت · الكويت	صممه المعماري الدنماركي يورن أوتزون على هيئة تذكر بالخيمة.	Designed by Danish architect Jørn Utzon with a tent-like roof.
+QA	Imam Abdul Wahhab Mosque	Imam Muhammad ibn Abd al-Wahhab Mosque Doha	Doha · Qatar	جامع الإمام محمد بن عبدالوهاب	الدوحة · قطر	جامع الدولة الكبير بقبابه الكثيرة.	The state grand mosque with its many domes.
+QA	Msheireb Downtown	Msheireb Doha	Doha · Qatar	مشيرب قلب الدوحة	الدوحة · قطر	حي حديث يستلهم العمارة القطرية التقليدية.	A modern district inspired by traditional Qatari architecture.
+PS	Mount Gerizim	Mount Gerizim Nablus view	Nablus · Palestine	جبل جرزيم	نابلس · فلسطين	جبل يطل على مدينة نابلس من الجنوب.	A mountain overlooking Nablus from the south.
+PS	Nabi Musa	Maqam Nabi Musa Jericho	Jericho · Palestine	مقام النبي موسى	برية القدس · فلسطين	مجمع بقباب بيضاء شُيدت عمارته الحالية في العهد المملوكي.	A white-domed complex whose current buildings date to the Mamluk era.
+YE	Al-Ashrafiya Mosque	Ashrafiya Mosque Taiz	Taiz · Yemen	جامع الأشرفية	تعز · اليمن	جامع من العهد الرسولي بمئذنتين مزخرفتين.	A Rasulid mosque with two ornate minarets.
+YE	Al-Amiriya Madrasa	Amiriya Madrasa Rada	Rada · Yemen	المدرسة العامرية	رداع · اليمن	تحفة من العهد الطاهري بزخارفها الملونة.	A Tahirid-era masterpiece with painted decoration.
+LB	Shouf Cedar Reserve	Shouf Biosphere Reserve cedar	Chouf · Lebanon	محمية أرز الشوف	الشوف · لبنان	غابات أرز في أعالي جبال الشوف.	Cedar forests high in the Chouf mountains.
+LB	Faqra Roman Ruins	Faqra ruins Lebanon	Keserwan · Lebanon	آثار فقرا	كسروان · لبنان	معابد رومانية بين صخور الجبل.	Roman temples among mountain rocks.
+TN	Matmata	Matmata troglodyte house Tunisia	Gabès · Tunisia	مطماطة	ولاية قابس · تونس	بيوت محفورة في الأرض تقي من حر الصيف.	Underground homes dug to escape the summer heat.
+TN	Bulla Regia	Bulla Regia mosaic ruins	Jendouba · Tunisia	بلاريجيا	جندوبة · تونس	مدينة رومانية اشتهرت ببيوتها تحت الأرض وفسيفسائها.	A Roman city known for underground villas and mosaics.
+AE	Al Hosn	Qasr Al Hosn Abu Dhabi	Abu Dhabi · UAE	قصر الحصن	أبوظبي · الإمارات	أقدم مبنى حجري في أبوظبي.	The oldest stone building in Abu Dhabi.
 AE	Al Noor Mosque Sharjah	Al Noor Mosque Sharjah	Sharjah · UAE	مسجد النور	الشارقة · الإمارات	مسجد على الطراز العثماني يطل على بحيرة خالد.	An Ottoman-style mosque beside Khalid Lagoon.
-KW	Al Shaheed Park	Al Shaheed Park Kuwait	Kuwait City	حديقة الشهيد	مدينة الكويت	حديقة واسعة في قلب العاصمة.	A large park in the heart of the capital.
-UZ	Chashma-Ayub Mausoleum	Chashma Ayub Bukhara	Bukhara · Uzbekistan	ضريح جشمة أيوب	بخارى · أوزبكستان	مبنى قديم فوق عين ماء، تعلوه قبة مخروطية.	An old building over a spring, topped by a conical dome.
-IR	Soltaniyeh Dome	Dome of Soltaniyeh	Zanjan · Iran	قبة السلطانية	زنجان · إيران	ضريح من أوائل القرن الرابع عشر بقبة ضخمة من الآجر.	An early fourteenth-century mausoleum with a vast brick dome.
-PK	Rohtas Fort	Rohtas Fort Jhelum gate	Jhelum · Pakistan	قلعة روهتاس	جهلم · باكستان	حصن من القرن السادس عشر مدرج في التراث العالمي.	A sixteenth-century fortress on the World Heritage List.
-ID	Great Mosque of Demak	Masjid Agung Demak	Demak · Indonesia	المسجد الكبير في دمك	جاوة الوسطى · إندونيسيا	من أقدم مساجد إندونيسيا، بسقف خشبي متدرج.	One of Indonesia's oldest mosques, with a tiered wooden roof.
-MY	Kampung Laut Mosque	Kampung Laut Mosque Kelantan	Kelantan · Malaysia	مسجد كامبونغ لاوت	كلنتن · ماليزيا	مسجد خشبي تقليدي من أقدم مساجد ماليزيا.	A traditional timber mosque among Malaysia's oldest.
-TR	Great Mosque of Bursa	Ulu Camii Bursa	Bursa · Türkiye	الجامع الكبير في بورصة	بورصة · تركيا	مسجد من أواخر القرن الرابع عشر تعلوه عشرون قبة.	A late fourteenth-century mosque crowned by twenty domes.
-IN	Adhai Din Ka Jhonpra	Adhai Din Ka Jhonpra Ajmer	Ajmer · India	مسجد أدهائي دين كا جهونبرا	أجمر · الهند	مسجد من أواخر القرن الثاني عشر بأقواس منقوشة.	A late twelfth-century mosque with carved arches.
-AZ	Momine Khatun Mausoleum	Momine Khatun mausoleum Nakhchivan	Nakhchivan · Azerbaijan	ضريح مؤمنة خاتون	نخجوان · أذربيجان	برج ضريحي من القرن الثاني عشر بزخارف من الآجر.	A twelfth-century tomb tower with brick ornament.
-CY	Selimiye Mosque Nicosia	Selimiye Mosque Nicosia	Nicosia · Cyprus	جامع السليمية في نيقوسيا	نيقوسيا · قبرص	كاتدرائية قوطية تحولت إلى مسجد في العهد العثماني.	A Gothic cathedral converted into a mosque in Ottoman times.
-BG	Tombul Mosque	Tombul Mosque Shumen	Shumen · Bulgaria	جامع تومبول	شومن · بلغاريا	مسجد عثماني من القرن الثامن عشر بقبة كبيرة.	An eighteenth-century Ottoman mosque with a large dome.
-RS	Altun-Alem Mosque	Altun-Alem Mosque Novi Pazar	Novi Pazar · Serbia	مسجد ألتون علم	نوفي بازار · صربيا	مسجد عثماني من القرن السادس عشر.	A sixteenth-century Ottoman mosque.
-RU	Lala Tulpan Mosque	Lyalya-Tulpan mosque Ufa	Ufa · Russia	مسجد لالا تولبان	أوفا · روسيا	مسجد حديث تشبه مئذنتاه برعمي التوليب.	A modern mosque whose minarets resemble tulip buds.
-CN	Emin Minaret	Emin Minaret Turpan	Turpan · China	مئذنة أمين	توربان · الصين	مئذنة من القرن الثامن عشر مزخرفة بأشكال من الآجر.	An eighteenth-century minaret patterned in brick.
-KG	Ala-Kul Lake	Ala-Kul lake Kyrgyzstan	Issyk-Kul Region · Kyrgyzstan	بحيرة ألا كول	إقليم إيسيك كول · قيرغيزستان	بحيرة جبلية فيروزية قرب القمم الثلجية.	A turquoise mountain lake beneath snowy peaks.
-TJ	Alauddin Lakes	Alauddin lakes Fann	Sughd · Tajikistan	بحيرات علاء الدين	جبال فان · طاجيكستان	بحيرات صافية بين قمم جبال فان.	Clear lakes among the peaks of the Fann Mountains.
+DZ	Beni Hammad Fort	Kalaa des Beni Hammad minaret	M'Sila · Algeria	قلعة بني حماد	المسيلة · الجزائر	أطلال عاصمة حمادية، ومئذنتها باقية.	Ruins of a Hammadid capital whose minaret still stands.
+DZ	Great Mosque of Tlemcen	Great Mosque of Tlemcen	Tlemcen · Algeria	الجامع الكبير بتلمسان	تلمسان · الجزائر	جامع من العهد المرابطي بمحراب بديع النقش.	An Almoravid mosque with a finely carved mihrab.
+IQ	Abu Dulaf Mosque	Abu Dulaf Mosque Samarra	Samarra · Iraq	جامع أبي دلف	سامراء · العراق	جامع عباسي بمئذنة ملتوية.	An Abbasid mosque with a spiral minaret.
+IQ	Dukan Lake	Dukan Lake Iraq	Sulaymaniyah · Iraq	بحيرة دوكان	السليمانية · العراق	بحيرة سد تحيط بها الجبال.	A reservoir lake surrounded by mountains.
+SY	Shmemis Castle	Shmemis castle Syria	Hama · Syria	قلعة شميميس	السلمية · سوريا	قلعة فوق مخروط بركاني خامد.	A castle crowning an extinct volcanic cone.
+JO	Pella	Pella Jordan ruins	Irbid · Jordan	طبقة فحل	وادي الأردن · الأردن	موقع أثري تعاقبت عليه حضارات كثيرة.	An archaeological site occupied by many civilisations.
+AF	Qala-e-Bost	Qala-e-Bost arch Afghanistan	Helmand · Afghanistan	قوس قلعة بست	هلمند · أفغانستان	قوس مزخرف من العهد الغوري أو الغزنوي.	A decorated medieval arch from the Ghaznavid or Ghurid age.
+AF	Wakhan Corridor	Wakhan Corridor Afghanistan mountains	Badakhshan · Afghanistan	ممر واخان	بدخشان · أفغانستان	وادٍ جبلي طويل بين قمم البامير وهندوكوش.	A long mountain valley between the Pamir and Hindu Kush.
+BN	Tasek Lama	Tasek Lama waterfall Brunei	Bandar Seri Begawan · Brunei	منتزه تاسيك لاما	بندر سري بكاوان · بروناي	متنزه أخضر ببحيرة وشلال صغير في العاصمة.	A green park with a lake and small waterfall in the capital.
+TM	Ertugrul Gazi Mosque	Ertugrul Gazi Mosque Ashgabat	Ashgabat · Turkmenistan	مسجد أرطغرل غازي	عشق آباد · تركمانستان	مسجد أبيض على الطراز العثماني بأربع مآذن.	A white Ottoman-style mosque with four minarets.
+TM	Dehistan Ruins	Dehistan Misrian ruins Turkmenistan	Balkan · Turkmenistan	أطلال دهستان	ولاية بلخان · تركمانستان	مدينة وسيطة بقيت منها مئذنتان وبوابة.	A medieval city where minarets and a portal survive.
+TJ	Ismoil Somoni Monument	Ismoil Somoni monument Dushanbe	Dushanbe · Tajikistan	نصب إسماعيل الساماني	دوشنبه · طاجيكستان	نصب لمؤسس قوة الدولة السامانية تحت قوس مذهّب.	A monument to the great Samanid ruler under a gilded arch.
+TJ	Yamchun Fortress	Yamchun fortress Wakhan	Gorno-Badakhshan · Tajikistan	قلعة يامتشون	بدخشان · طاجيكستان	قلعة قديمة تطل على وادي واخان.	An ancient fortress overlooking the Wakhan Valley.
+KG	Sulaiman-Too	Sulaiman-Too mountain Osh	Osh · Kyrgyzstan	جبل سليمان	أوش · قيرغيزستان	جبل وسط مدينة أوش مدرج في التراث العالمي.	A mountain in the heart of Osh, a World Heritage Site.
+KG	Sary-Chelek Lake	Sary-Chelek lake	Jalal-Abad · Kyrgyzstan	بحيرة ساري تشيليك	جلال آباد · قيرغيزستان	بحيرة جبلية زرقاء تحفها الغابات.	A blue mountain lake framed by forests.
+UZ	Chorsu Bazaar	Chorsu Bazaar dome Tashkent	Tashkent · Uzbekistan	سوق تشورسو	طشقند · أوزبكستان	سوق تقليدي كبير تحت قبة فيروزية.	A great traditional market under a turquoise dome.
+UZ	Ak-Saray Palace	Ak-Saray Palace Shahrisabz	Shahrisabz · Uzbekistan	قصر آق سراي	شهرسبز · أوزبكستان	بقايا بوابة قصر تيمورلنك الشاهقة.	Remains of the towering portal of Timur's palace.
+AZ	Khinalug	Khinalug village Azerbaijan	Quba · Azerbaijan	قرية خيناليق	قوبا · أذربيجان	قرية جبلية عالية في القوقاز لأهلها لغتهم الخاصة.	A high Caucasus village whose people have their own language.
+ID	Great Mosque of West Sumatra	Masjid Raya Sumatera Barat Padang	Padang · Indonesia	المسجد الكبير بسومطرة الغربية	بادانغ · إندونيسيا	سقفه مستلهم من عمارة مينانغكابو.	Its roof is inspired by Minangkabau architecture.
+ID	Menara Kudus Mosque	Menara Kudus mosque	Central Java · Indonesia	مسجد منارة قدس	جاوة الوسطى · إندونيسيا	مسجد قديم تميزه منارة من الآجر الأحمر.	An old mosque known for its red brick tower.
+MY	Kota Kinabalu City Mosque	Kota Kinabalu City Mosque	Sabah · Malaysia	مسجد مدينة كوتا كينابالو	صباح · ماليزيا	مسجد تحيط به المياه فيبدو طافيًا عليها.	A mosque surrounded by water so it seems to float.
+BD	Kusumba Mosque	Kusumba Mosque Naogaon	Naogaon · Bangladesh	مسجد كوسومبا	ناوغاون · بنغلاديش	مسجد من القرن السادس عشر مكسو بالحجر.	A stone-faced mosque from the sixteenth century.
+AL	Llogara Pass	Llogara Pass view Albania	Vlorë · Albania	ممر لوغارا	فلورا · ألبانيا	طريق جبلي يطل على البحر الأيوني.	A mountain road overlooking the Ionian Sea.
+BA	Sulejmanija Mosque Travnik	Sulejmanija mosque Travnik	Travnik · Bosnia and Herzegovina	المسجد الملوّن	ترافنيك · البوسنة والهرسك	مسجد بواجهة مزخرفة بالألوان.	A mosque with a richly painted facade.
+XK	Germia Park	Germia park Pristina	Pristina · Kosovo	منتزه غيرميا	بريشتينا · كوسوفو	غابات ومروج على أطراف العاصمة.	Woods and meadows on the edge of the capital.
+GM	Bijilo Forest Park	Bijilo forest park Gambia	Kombo · Gambia	غابة بيجيلو	الساحل · غامبيا	غابة ساحلية صغيرة تعيش فيها القرود.	A small coastal forest home to monkeys.
+CV	Tarrafal Beach	Tarrafal beach Santiago Cape Verde	Santiago · Cabo Verde	شاطئ تارافال	جزيرة سانتياغو · الرأس الأخضر	خليج رملي هادئ تظلله أشجار النخيل.	A calm sandy bay shaded by palms.
+BI	Kasumo Source of the Nile	Source of the Nile Kasumo Burundi pyramid	Bururi · Burundi	منبع كاسومو	جنوب بوروندي	نبع يعد أقصى منابع النيل جنوبًا.	A spring regarded as the southernmost source of the Nile.
+MW	Cape Maclear	Cape Maclear Lake Malawi	Mangochi · Malawi	رأس ماكلير	بحيرة ملاوي · ملاوي	شاطئ وجزر صغيرة بمياه عذبة صافية.	A beach and islets with clear fresh water.
+AO	Serra da Leba	Serra da Leba road Angola	Huíla · Angola	طريق سيرا دا ليبا	ويلا · أنغولا	طريق متعرج يصعد الجبل بانعطافات حادة.	A winding road climbing the escarpment in tight bends.
+LS	Thaba Bosiu	Thaba Bosiu Lesotho	Maseru · Lesotho	ثابا بوسيو	ماسيرو · ليسوتو	هضبة محصنة كانت مقر الملك موشوشو الأول.	A fortified plateau that was King Moshoeshoe I's seat.
+CD	Wagenia Falls	Congo River Kisangani Wagenia falls	Kisangani · DR Congo	شلالات واغينيا	كيسانغاني · الكونغو الديمقراطية	يصيد فيها السكان السمك بسلال معلقة على أعمدة.	Fishers here hang large traps from wooden poles in the rapids.
+CM	Ekom-Nkam Falls	Ekom Nkam waterfalls Cameroon	Littoral · Cameroon	شلالات إيكوم نكام	الإقليم الساحلي · الكاميرون	شلال تحيط به غابة كثيفة.	A waterfall wrapped in dense forest.
+MD	Tipova Monastery	Tipova monastery Moldova	Rezina · Moldova	دير تيبوفا	نهر دنيستر · مولدوفا	دير محفور في الصخر فوق نهر دنيستر.	A rock-cut monastery above the Dniester River.
+UA	Synevyr Lake	Synevyr lake	Zakarpattia · Ukraine	بحيرة سينيفير	الكاربات · أوكرانيا	بحيرة جبلية تحيط بها أشجار التنوب.	A mountain lake ringed by spruce trees.
+LT	Vilnius Cathedral	Vilnius Cathedral square bell tower	Vilnius · Lithuania	كاتدرائية فيلنيوس	فيلنيوس · ليتوانيا	كاتدرائية كلاسيكية يقف برج جرسها منفصلًا عنها.	A classical cathedral with a separate bell tower.
+LV	Turaida Castle	Turaida Castle	Sigulda · Latvia	قلعة تورايدا	سيغولدا · لاتفيا	قلعة من الآجر الأحمر تطل على وادي نهر غاويا.	A red brick castle above the Gauja River valley.
+SK	Bojnice Castle	Bojnice Castle	Trenčín · Slovakia	قلعة بوينيتسه	غرب سلوفاكيا	قلعة بأبراج رشيقة تشبه قلاع الحكايات.	A castle of slender towers with a storybook look.
+SK	Orava Castle	Orava Castle	Orava · Slovakia	قلعة أورافا	شمال سلوفاكيا	قلعة على صخرة عالية فوق النهر.	A castle on a high rock above the river.
+LI	Old Rhine Bridge Vaduz	Alte Rheinbrücke Vaduz Sevelen	Vaduz · Liechtenstein	جسر الراين الخشبي	فادوز · ليختنشتاين	جسر خشبي مسقوف يصل إلى سويسرا.	A covered wooden bridge leading to Switzerland.
+AD	Pessons Lakes	Estanys de Pessons Andorra	Encamp · Andorra	بحيرات بيسونس	أندورا	بحيرات جبلية صافية في جبال البرانس.	Clear mountain lakes in the Pyrenees.
+BT	Dochula Pass	Dochula Pass chortens	Thimphu · Bhutan	ممر دوتشولا	تيمفو · بوتان	عشرات الأضرحة الصغيرة على ممر يطل على الهيمالايا.	Dozens of small stupas on a pass facing the Himalayas.
+TL	Cristo Rei Dili	Cristo Rei of Dili statue coast	Dili · Timor-Leste	ساحل كريستو ري	ديلي · تيمور الشرقية	رأس بحري بشاطئ يطل على خليج العاصمة.	A headland and beach overlooking the capital's bay.
+PY	Cerro Cora	Cerro Corá National Park Paraguay	Amambay · Paraguay	منتزه سيرو كورا	أمامباي · باراغواي	تلال صخرية وسط غابات وسهول.	Rocky hills amid forests and plains.
+UY	Punta del Este	Punta del Este coast aerial	Maldonado · Uruguay	بونتا ديل إستي	مالدونادو · أوروغواي	شبه جزيرة بشواطئ يلتقي عندها المحيط بمصب ريو دي لا بلاتا.	A beach peninsula where the Atlantic meets the Río de la Plata.
+HN	Lake Yojoa	Lake Yojoa Honduras	Cortés · Honduras	بحيرة يوخوا	وسط هندوراس	أكبر بحيرة طبيعية في البلاد.	The largest natural lake in the country.
+SV	Suchitoto	Suchitoto church	Cuscatlán · El Salvador	سوتشيتوتو	كوسكاتلان · السلفادور	بلدة استعمارية بشوارع حجرية وكنيسة بيضاء.	A colonial town with cobbled streets and a white church.
+DO	Salto El Limon	Salto El Limón waterfall Samaná	Samaná · Dominican Republic	شلال إل ليمون	سامانا · الدومينيكان	شلال عالٍ وسط غابة استوائية.	A tall waterfall in tropical forest.
+JM	Blue Mountains Jamaica	Blue Mountains Jamaica landscape	Portland · Jamaica	الجبال الزرقاء	شرق جامايكا	جبال يلفها الضباب وتشتهر بزراعة البن.	Misty mountains famed for coffee.
+BS	Hope Town Lighthouse	Elbow Reef Lighthouse Hope Town	Abaco · Bahamas	منارة هوب تاون	جزر أباكو · البهاما	منارة مخططة بالأحمر والأبيض.	A red and white striped lighthouse.
+TT	Maracas Falls	Maracas Falls Trinidad waterfall	Northern Range · Trinidad	شلالات ماراكاس	ترينيداد	شلال طويل رفيع في غابات السلسلة الشمالية.	A tall slender fall in the Northern Range forest.
+LC	Soufriere	Soufrière town bay Saint Lucia	Soufrière · Saint Lucia	بلدة سوفريير	سانت لوسيا	بلدة على خليج هادئ تحت القمم البركانية.	A town on a calm bay below volcanic peaks.
+VC	Fort Charlotte	Fort Charlotte Saint Vincent	Kingstown · Saint Vincent	حصن شارلوت	كينغستاون · سانت فنسنت	حصن على مرتفع يطل على العاصمة والبحر.	A hilltop fort overlooking the capital and sea.
+GD	Grand Anse Beach	Grand Anse Beach Grenada	Saint George · Grenada	شاطئ غراند أنس	غرينادا	شاطئ طويل برمال بيضاء قرب العاصمة.	A long white beach near the capital.
+GD	St. George's Harbour	Carenage St. George's Grenada harbour	Saint George's · Grenada	مرفأ سانت جورج	غرينادا	بيوت ملونة تحيط بمرفأ على شكل حدوة.	Colourful houses around a horseshoe harbour.
+TO	Haamonga a Maui	Haʻamonga ʻa Maui trilithon	Tongatapu · Tonga	بوابة هاأمونغا	تونغا	بوابة من ثلاثة أحجار مرجانية ضخمة.	A gateway of three massive coral limestone blocks.
+CK	Aitutaki Lagoon	Aitutaki lagoon	Aitutaki · Cook Islands	بحيرة أيتوتاكي	جزر كوك	بحيرة فيروزية تتناثر حولها جزر صغيرة.	A turquoise lagoon dotted with islets.
+NC	Isle of Pines	Isle of Pines New Caledonia bay	Isle of Pines · New Caledonia	جزيرة الصنوبر	كاليدونيا الجديدة	خلجان صافية تحرسها أشجار صنوبر عمودية.	Clear bays guarded by columnar pines.
+GL	Ilulissat Icefjord	Ilulissat Icefjord icebergs	Ilulissat · Greenland	مضيق إيلوليسات الجليدي	غرينلاند	جبال جليدية ضخمة تنساب نحو البحر، مدرجة في التراث العالمي.	Huge icebergs drifting to sea, a World Heritage Site.
+GL	Nuuk	Nuuk old harbour colorful houses	Nuuk · Greenland	نوك	غرينلاند	عاصمة ببيوت ملونة بين الجبال والبحر.	A capital of colourful houses between mountains and sea.
+FO	Gasadalur Waterfall	Múlafossur Gásadalur	Vágar · Faroe Islands	شلال مولافوسور	جزر فارو	شلال يهوي من الجرف إلى المحيط قرب قرية صغيرة.	A fall dropping from a cliff into the ocean beside a village.
+FO	Saksun	Saksun village Faroe	Streymoy · Faroe Islands	ساكسون	جزر فارو	بيوت مسقوفة بالعشب فوق خليج ضحل.	Turf-roofed houses above a shallow inlet.
+VA	St. Peter's Square	Saint Peter's Square Vatican panorama	Vatican City	ساحة القديس بطرس	الفاتيكان	ساحة واسعة تحيط بها أعمدة صممها برنيني.	A vast square embraced by Bernini's colonnades.
+CH	Rhine Falls	Rheinfall Schaffhausen	Schaffhausen · Switzerland	شلالات الراين	شافهاوزن · سويسرا	من أعرض شلالات أوروبا وأغزرها.	Among Europe's widest and most powerful waterfalls.
+SI	Piran	Piran town aerial	Piran · Slovenia	بيران	ساحل سلوفينيا	بلدة بحرية بسقوف حمراء على رأس في البحر الأدرياتي.	A red-roofed seaside town on an Adriatic headland.
+IS	Dettifoss	Dettifoss waterfall Iceland	North Iceland	شلال ديتيفوس	شمال آيسلندا	من أقوى شلالات أوروبا.	One of Europe's most powerful waterfalls.
+OM	Wadi Damm	Wadi Damm Oman	Ibri · Oman	وادي الضم	عبري · عمان	برك ماء صافية بين صخور الجبال.	Clear rock pools among the mountains.
+SA	Ibrahim Palace	Qasr Ibrahim Al-Ahsa	Al-Ahsa · Saudi Arabia	قصر إبراهيم	الأحساء · السعودية	قلعة تاريخية في الهفوف بداخلها مسجد ذو قبة.	A historic fort in Hofuf with a domed mosque inside.
+MA	Moulay Idriss Zerhoun	Moulay Idriss Zerhoun town	Meknes · Morocco	مولاي إدريس زرهون	قرب مكناس · المغرب	بلدة بيضاء على تلين تضم ضريح مؤسس الدولة الإدريسية.	A white hill town holding the shrine of the founder of the Idrisid state.
+MA	Tinmel Mosque	Tinmel Mosque	High Atlas · Morocco	مسجد تينمل	الأطلس الكبير · المغرب	جامع موحدي شُيد في القرن الثاني عشر.	An Almohad mosque built in the twelfth century.
+TR	Eski Mosque of Edirne	Eski Camii Edirne	Edirne · Türkiye	الجامع القديم في أدرنة	أدرنة · تركيا	جامع عثماني مبكر اشتهر بخطوطه الكبيرة.	An early Ottoman mosque known for its large calligraphy.
+TR	Eğirdir Lake	Eğirdir lake	Isparta · Türkiye	بحيرة إغيردير	إسبرطة · تركيا	بحيرة عذبة تتبدل ألوانها بين الجبال.	A freshwater lake of shifting colours among mountains.
+IR	Vakil Mosque	Vakil Mosque Shiraz prayer hall	Shiraz · Iran	مسجد وكيل	شيراز · إيران	قاعة صلاة تقوم على أعمدة حجرية حلزونية.	A prayer hall resting on spiral stone columns.
+PK	Katpana Desert	Katpana desert Skardu	Skardu · Pakistan	صحراء كاتبانا	سكردو · باكستان	كثبان رملية باردة تحيط بها قمم ثلجية.	Cold sand dunes ringed by snowy peaks.
+IN	Jama Masjid Ahmedabad	Jama Masjid Ahmedabad	Ahmedabad · India	المسجد الجامع في أحمد آباد	غوجارات · الهند	جامع من القرن الخامس عشر بمئات الأعمدة.	A fifteenth-century mosque with hundreds of pillars.
+CN	Karakul Lake Xinjiang	Karakul Lake Xinjiang Muztagh Ata	Xinjiang · China	بحيرة قراقول	شينجيانغ · الصين	بحيرة عالية تنعكس فيها قمة موزتاغ آتا.	A high lake mirroring Muztagh Ata.
+RU	Bolgar White Mosque	White Mosque Bolgar	Tatarstan · Russia	المسجد الأبيض في بلغار	تتارستان · روسيا	مسجد أبيض حديث قرب مدينة بلغار التاريخية.	A modern white mosque beside historic Bolgar.
+ET	Gheralta Mountains	Gheralta mountains Tigray	Tigray · Ethiopia	جبال جيرالتا	تيغراي · إثيوبيا	قمم رملية شاهقة فيها كنائس منحوتة.	Sandstone peaks holding rock-hewn churches.
+TZ	Chumbe Island	Chumbe Island Zanzibar	Zanzibar · Tanzania	جزيرة تشومبي	زنجبار · تنزانيا	جزيرة صغيرة محمية بشعاب مرجانية.	A small protected island with coral reefs.
+KE	Hell's Gate National Park	Hell's Gate National Park gorge Kenya	Nakuru · Kenya	منتزه بوابة الجحيم	وادي الصدع · كينيا	جروف شاهقة وأخاديد وينابيع حارة.	Towering cliffs, gorges and hot springs.
+GH	Boti Falls	Boti Falls Ghana	Eastern Region · Ghana	شلالات بوتي	الإقليم الشرقي · غانا	شلالان متجاوران وسط الغابة.	Twin falls in the forest.
+UG	Lake Mutanda	Lake Mutanda Uganda	Kisoro · Uganda	بحيرة موتاندا	كيسورو · أوغندا	بحيرة بجزر صغيرة تحت براكين فيرونغا.	An island-dotted lake below the Virunga volcanoes.
+IT	Civita di Bagnoregio	Civita di Bagnoregio	Lazio · Italy	تشيفيتا دي بانيوريجيو	لاتسيو · إيطاليا	قرية فوق هضبة هشة يُوصل إليها بجسر للمشاة.	A village on a fragile plateau reached by a footbridge.
+GB	Glenfinnan Viaduct	Glenfinnan Viaduct	Highlands · Scotland	جسر غلينفينان	مرتفعات اسكتلندا	جسر سكة حديد مقوس وسط الأودية.	A curved railway viaduct among the glens.
+FR	Gorges du Tarn	Gorges du Tarn	Lozère · France	أخاديد تارن	جنوب فرنسا	أخاديد عميقة حفرها نهر تارن.	Deep gorges carved by the Tarn River.
+ES	Setenil de las Bodegas	Setenil de las Bodegas	Cádiz · Spain	سيتينيل دي لاس بوديغاس	قادس · إسبانيا	بلدة بيوتها تحت صخور ضخمة.	A town whose houses sit beneath huge rocks.
+JP	Matsumoto Castle	Matsumoto Castle	Nagano · Japan	قلعة ماتسوموتو	ناغانو · اليابان	قلعة سوداء تنعكس في خندقها المائي.	A black castle reflected in its moat.
+US	White Sands	White Sands National Park dunes	New Mexico · USA	الرمال البيضاء	نيومكسيكو · الولايات المتحدة	كثبان ناصعة من الجبس.	Brilliant dunes of gypsum.
+CA	Emerald Lake	Emerald Lake Yoho	British Columbia · Canada	بحيرة الزمرد	منتزه يوهو · كندا	بحيرة خضراء زاهية بين جبال الروكي.	A vivid green lake in the Rockies.
+BR	Jalapão Dunes	Jalapão dunas Tocantins	Tocantins · Brazil	كثبان جالابوا	توكانتينس · البرازيل	رمال برتقالية وسط السافانا.	Orange dunes amid savanna.
+MX	Sumidero Canyon	Cañón del Sumidero	Chiapas · Mexico	أخدود سوميديرو	تشياباس · المكسيك	جدران صخرية شاهقة فوق نهر غريخالفا.	Towering walls above the Grijalva River.
+PE	Gocta Falls	Catarata Gocta	Amazonas · Peru	شلالات غوكتا	أمازوناس · بيرو	من أعلى شلالات البلاد وسط غابة ضبابية.	One of the country's tallest falls, in cloud forest.
