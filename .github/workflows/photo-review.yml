@@ -1,5 +1,5 @@
-# Contact sheets and Commons metadata of every photo added on a branch (compared with main), for a review by eye.
-# Runs when .github/photos/review.py changes; results go to the pre-release "photo-review" (replaced on every run).
+# Contact sheets of every photo added on a branch (compared with main), for a review by eye.
+# The work is split into parts of a few sheets each; every part adds its sheets to the pre-release "photo-review" as soon as it ends.
 name: photo-review
 on:
   push:
@@ -13,9 +13,24 @@ concurrency:
   group: photo-review-${{ github.ref }}
   cancel-in-progress: true
 jobs:
-  review:
+  release:
     runs-on: ubuntu-24.04
-    timeout-minutes: 90
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete photo-review -y --cleanup-tag -R "$GITHUB_REPOSITORY" || true
+          gh release create photo-review -R "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease \
+            --title "Photo review (${GITHUB_REF_NAME})" --notes "Contact sheets from run ${GITHUB_RUN_ID}. Replaced on every run."
+  sheets:
+    needs: release
+    runs-on: ubuntu-24.04
+    timeout-minutes: 58
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        first: [1, 6, 11, 16, 21, 26, 31, 36]
     steps:
       - uses: actions/checkout@v4
         with:
@@ -24,11 +39,15 @@ jobs:
         with:
           python-version: '3.12'
       - run: pip install pillow==11.0.0
-      - run: python .github/photos/review.py
-      - name: Publish as the release photo-review
+      - name: Draw this part's sheets
+        timeout-minutes: 50
+        continue-on-error: true
+        env:
+          FIRST_SHEET: ${{ matrix.first }}
+          SKIP_META: '1'
+        run: LAST_SHEET=$((FIRST_SHEET + 4)) python .github/photos/review.py
+      - name: Add the sheets to the release photo-review
+        if: always()
         env:
           GH_TOKEN: ${{ github.token }}
-        run: |
-          gh release delete photo-review -y --cleanup-tag -R "$GITHUB_REPOSITORY" || true
-          gh release create photo-review review/* -R "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease \
-            --title "Photo review (${GITHUB_REF_NAME})" --notes "Contact sheets and review.json from run ${GITHUB_RUN_ID}. Replaced on every run."
+        run: ls review/*.jpg && gh release upload photo-review review/*.jpg --clobber -R "$GITHUB_REPOSITORY"

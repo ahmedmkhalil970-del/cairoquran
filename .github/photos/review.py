@@ -40,7 +40,9 @@ old = {e['p'] for e in main}
 new = [(i, e) for i, e in enumerate(cur) if e['p'] not in old]
 os.makedirs(OUT, exist_ok=True)
 info = {}
-titles = sorted({name_of(e['p']) for _, e in new})
+FIRST, LAST = int(os.environ.get('FIRST_SHEET', '1')), int(os.environ.get('LAST_SHEET', '999'))
+new = new[(FIRST - 1) * 24:LAST * 24]
+titles = [] if os.environ.get('SKIP_META') else sorted({name_of(e['p']) for _, e in new})
 for k in range(0, len(titles), 20):
     q = {'action': 'query', 'format': 'json', 'prop': 'imageinfo', 'iiprop': 'size|url|extmetadata', 'iiurlwidth': 330, 'iiextmetadatafilter': 'Artist|LicenseShortName',
          'titles': '|'.join('File:' + t for t in titles[k:k + 20])}
@@ -58,10 +60,11 @@ for i, e in new:
     r = {'i': i, 'k': e['k'], 'c': e['c'], 'p': e['p'], 'by': e['by'], 'lic': e['lic'], 'ar': e['ar'], 'en': e['en']}
     r['commons'] = info.get(name_of(e['p']).replace('_', ' '), {'missing': True})
     rows.append(r)
-json.dump(rows, open(os.path.join(OUT, 'review.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+json.dump(rows, open(os.path.join(OUT, 'review-%02d.json' % FIRST), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 TW, TH2, HEAD, GAP, COLS, PER = 330, 220, 26, 8, 6, 24
 f = font(15)
 for n in range(0, len(rows), PER):
+    num = FIRST + n // PER
     g = rows[n:n + PER]
     img = Image.new('RGB', (COLS * (TW + GAP) + GAP, 4 * (HEAD + TH2 + GAP) + GAP), (12, 14, 30)); d = ImageDraw.Draw(img)
     for j, r in enumerate(g):
@@ -73,6 +76,6 @@ for n in range(0, len(rows), PER):
         except Exception as ex:
             print('thumb failed', r['i'], ex); d.rectangle([x, y + HEAD, x + TW, y + HEAD + TH2], outline=(200, 60, 60))
         time.sleep(0.3)
-    img.save(os.path.join(OUT, 'review-%02d.jpg' % (n // PER + 1)), quality=82)
-    print('sheet', n // PER + 1)
+    img.save(os.path.join(OUT, 'review-%02d.jpg' % num), quality=82)
+    print('sheet', num)
 print('entries', len(rows), 'sheets', (len(rows) + PER - 1) // PER)
