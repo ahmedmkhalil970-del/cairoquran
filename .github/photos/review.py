@@ -1,21 +1,21 @@
 # Contact sheets of the photos already added on a branch (compared with main), for a second look by eye,
 # plus each file's author and licence as Commons reports them now (review.json).
-import json, os, re, subprocess, sys, time, urllib.parse, urllib.request
+import functools, json, os, re, subprocess, sys, time, urllib.parse, urllib.request
 from io import BytesIO
 from PIL import Image, ImageDraw, ImageFont
+print = functools.partial(print, flush=True)
 OUT = 'review'; TH = 'https://upload.wikimedia.org/wikipedia/commons/thumb/'
 API = 'https://commons.wikimedia.org/w/api.php'
 UA = 'CairoQuranPhotoReview/1.0 (slideshow photo review; github.com/' + os.environ.get('GITHUB_REPOSITORY', 'cairoquran') + ')'
 
-def get(url, tries=6):
+def get(url, tries=4):
     for a in range(tries):
         try:
-            with urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': UA}), timeout=40) as r:
+            with urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': UA}), timeout=30) as r:
                 return r.read()
         except Exception as e:
             if a == tries - 1: raise
-            after = (e.headers.get('Retry-After') or '') if getattr(e, 'headers', None) else ''
-            time.sleep(min(int(after), 120) if after.isdigit() else 10 * (a + 1))
+            time.sleep(4 * (a + 1))
 
 def entries(js):
     return json.loads(subprocess.run(['node', '-e', 'global.window={};eval(require("fs").readFileSync(0,"utf8"));console.log(JSON.stringify(window.PLACES_DATA))'],
@@ -42,7 +42,7 @@ os.makedirs(OUT, exist_ok=True)
 info = {}
 titles = sorted({name_of(e['p']) for _, e in new})
 for k in range(0, len(titles), 40):
-    q = {'action': 'query', 'format': 'json', 'prop': 'imageinfo', 'iiprop': 'size|extmetadata', 'iiextmetadatafilter': 'Artist|LicenseShortName',
+    q = {'action': 'query', 'format': 'json', 'prop': 'imageinfo', 'iiprop': 'size|url|extmetadata', 'iiurlwidth': 330, 'iiextmetadatafilter': 'Artist|LicenseShortName',
          'titles': '|'.join('File:' + t for t in titles[k:k + 40])}
     d = json.loads(get(API + '?' + urllib.parse.urlencode(q)))
     norm = {x['to']: x['from'] for x in (d['query'].get('normalized') or [])}
@@ -50,7 +50,7 @@ for k in range(0, len(titles), 40):
         t = norm.get(pg['title'], pg['title'])[5:]
         ii = (pg.get('imageinfo') or [{}])[0]; m = ii.get('extmetadata') or {}
         txt = lambda v: re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', '', (m.get(v) or {}).get('value', ''))).strip()
-        info[t] = {'missing': 'missing' in pg, 'w': ii.get('width'), 'by': txt('Artist')[:100], 'lic': txt('LicenseShortName')}
+        info[t] = {'thumb': ii.get('thumburl'), 'missing': 'missing' in pg, 'w': ii.get('width'), 'by': txt('Artist')[:100], 'lic': txt('LicenseShortName')}
     time.sleep(1)
 rows = []
 for i, e in new:
@@ -67,10 +67,11 @@ for n in range(0, len(rows), PER):
         x = GAP + (j % COLS) * (TW + GAP); y = GAP + (j // COLS) * (HEAD + TH2 + GAP)
         d.text((x, y + 4), ('%d %s %s' % (r['i'], r['c'], r['k']))[:38], fill=(232, 194, 122), font=f)
         try:
-            t = Image.open(BytesIO(get(thumb(r['p'])))).convert('RGB'); t.thumbnail((TW, TH2))
+            t = Image.open(BytesIO(get(r['commons'].get('thumb') or thumb(r['p'])))).convert('RGB'); t.thumbnail((TW, TH2))
             img.paste(t, (x + (TW - t.width) // 2, y + HEAD + (TH2 - t.height) // 2))
         except Exception as ex:
             print('thumb failed', r['i'], ex); d.rectangle([x, y + HEAD, x + TW, y + HEAD + TH2], outline=(200, 60, 60))
-        time.sleep(0.6)
+        time.sleep(0.3)
     img.save(os.path.join(OUT, 'review-%02d.jpg' % (n // PER + 1)), quality=82)
+    print('sheet', n // PER + 1)
 print('entries', len(rows), 'sheets', (len(rows) + PER - 1) // PER)
