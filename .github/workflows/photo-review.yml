@@ -1,0 +1,34 @@
+# Contact sheets and Commons metadata of every photo added on a branch (compared with main), for a review by eye.
+# Runs when .github/photos/review.py changes; results go to the pre-release "photo-review" (replaced on every run).
+name: photo-review
+on:
+  push:
+    paths:
+      - '.github/photos/review.py'
+      - '.github/workflows/photo-review.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: photo-review-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  review:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pillow==11.0.0
+      - run: python .github/photos/review.py
+      - name: Publish as the release photo-review
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete photo-review -y --cleanup-tag -R "$GITHUB_REPOSITORY" || true
+          gh release create photo-review review/* -R "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease \
+            --title "Photo review (${GITHUB_REF_NAME})" --notes "Contact sheets and review.json from run ${GITHUB_RUN_ID}. Replaced on every run."
