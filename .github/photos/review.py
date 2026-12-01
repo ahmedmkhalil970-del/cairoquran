@@ -15,7 +15,7 @@ def get(url, tries=4):
                 return r.read()
         except Exception as e:
             if a == tries - 1: raise
-            time.sleep(4 * (a + 1))
+            time.sleep((15 if getattr(e, 'code', 0) == 429 else 4) * (a + 1))
 
 def entries(js):
     return json.loads(subprocess.run(['node', '-e', 'global.window={};eval(require("fs").readFileSync(0,"utf8"));console.log(JSON.stringify(window.PLACES_DATA))'],
@@ -41,17 +41,18 @@ new = [(i, e) for i, e in enumerate(cur) if e['p'] not in old]
 os.makedirs(OUT, exist_ok=True)
 info = {}
 titles = sorted({name_of(e['p']) for _, e in new})
-for k in range(0, len(titles), 40):
+for k in range(0, len(titles), 20):
     q = {'action': 'query', 'format': 'json', 'prop': 'imageinfo', 'iiprop': 'size|url|extmetadata', 'iiurlwidth': 330, 'iiextmetadatafilter': 'Artist|LicenseShortName',
-         'titles': '|'.join('File:' + t for t in titles[k:k + 40])}
-    d = json.loads(get(API + '?' + urllib.parse.urlencode(q)))
+         'titles': '|'.join('File:' + t for t in titles[k:k + 20])}
+    try: d = json.loads(get(API + '?' + urllib.parse.urlencode(q), tries=6))
+    except Exception as ex: print('metadata failed', k, ex); time.sleep(30); continue
     norm = {x['to']: x['from'] for x in (d['query'].get('normalized') or [])}
     for pg in d['query']['pages'].values():
         t = norm.get(pg['title'], pg['title'])[5:]
         ii = (pg.get('imageinfo') or [{}])[0]; m = ii.get('extmetadata') or {}
         txt = lambda v: re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', '', (m.get(v) or {}).get('value', ''))).strip()
         info[t] = {'thumb': ii.get('thumburl'), 'missing': 'missing' in pg, 'w': ii.get('width'), 'by': txt('Artist')[:100], 'lic': txt('LicenseShortName')}
-    time.sleep(1)
+    time.sleep(3)
 rows = []
 for i, e in new:
     r = {'i': i, 'k': e['k'], 'c': e['c'], 'p': e['p'], 'by': e['by'], 'lic': e['lic'], 'ar': e['ar'], 'en': e['en']}
