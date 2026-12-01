@@ -16,14 +16,19 @@ UA = 'CairoQuranPhotoCandidates/1.0 (slideshow photo search; github.com/' + os.e
 API = 'https://commons.wikimedia.org/w/api.php'
 FREE = re.compile(r'^(CC BY(-SA)? [0-9.]+( [A-Za-z]{2,})?|CC0( 1\.0)?|Public domain|PD.*)$', re.I)
 
-def get(url, tries=4):
+def get(url, tries=6):
     for a in range(tries):
         try:
             with urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': UA}), timeout=40) as r:
                 return r.read()
         except Exception as e:
             if a == tries - 1: raise
-            time.sleep(4 * (a + 1))
+            # Commons answers 429 when asked too fast: wait as long as it says, or longer each time
+            wait = 4 * (a + 1)
+            if getattr(e, 'code', None) == 429:
+                after = (e.headers.get('Retry-After') or '') if e.headers else ''
+                wait = min(int(after), 120) if after.isdigit() else 15 * (a + 1)
+            time.sleep(wait)
 
 def text(v):
     return html.unescape(re.sub(r'<[^>]+>', '', v or '')).strip()
@@ -95,7 +100,7 @@ def main():
             except Exception as e: print('search failed', i, k, e)
         print('%3d %-3s %-40s %d' % (i, c, q[:40], len(cands)))
         places.append({'row': i, 'c': c, 'k': k, 'q': q, 'candidates': cands})
-        time.sleep(0.5)
+        time.sleep(2)
     json.dump(places, open(os.path.join(OUT, 'candidates.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     sheets(places)
     print('places', len(places), 'with candidates', sum(1 for p in places if p['candidates']))
