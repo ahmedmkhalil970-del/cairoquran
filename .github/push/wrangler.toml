@@ -1,0 +1,21 @@
+# Cairo Quran prayer alerts (Cloudflare Workers, free plan). Deployed by .github/workflows/push-worker.yml,
+# which fills in the database id. Nothing here is secret.
+name = "cairoquran-push"
+main = "src/index.js"
+compatibility_date = "2025-10-01"
+workers_dev = true
+
+[triggers]
+crons = ["* * * * *"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "cairoquran-push"
+database_id = "DATABASE_ID"
+
+[[services]]
+binding = "SELF"
+service = "cairoquran-push"
+
+[observability]
+enabled = true

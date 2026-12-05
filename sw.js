@@ -1,5 +1,6 @@
 /* Cairo Quran service worker.
-   It only makes the site installable as a home-screen app and shows a short notice when there is no internet.
+   It makes the site installable as a home-screen app, shows a short notice when there is no internet, and shows
+   the prayer alerts the visitor turned on (sent by the alert server at each prayer's time; see .github/push).
    Nothing is cached, so every visit always gets the latest version of the site, and audio streams,
    images and other requests never pass through here. */
 const OFFLINE = '<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">' +
@@ -11,4 +12,22 @@ self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
 self.addEventListener('fetch', e => {
   if (e.request.mode !== 'navigate') return;
   e.respondWith(fetch(e.request).catch(() => new Response(OFFLINE, { headers: { 'content-type': 'text/html; charset=utf-8' } })));
+});
+
+// Prayer alert from the alert server: { t: title, b: text, tag, lang, dir }.
+self.addEventListener('push', e => {
+  let d = {};
+  try { d = e.data ? e.data.json() : {}; } catch (x) {}
+  e.waitUntil(self.registration.showNotification(d.t || 'Cairo Quran', {
+    body: d.b || '', tag: d.tag || 'prayer', renotify: true, lang: d.lang || 'ar', dir: d.dir || 'rtl',
+    icon: 'icon-192.png', badge: 'icon-192.png', data: { url: './' },
+  }));
+});
+// Tapping the alert opens the site, or brings an open one to the front.
+self.addEventListener('notificationclick', e => {
+  e.notification.close();
+  e.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(list => {
+    for (const c of list) if ('focus' in c) return c.focus();
+    return self.clients.openWindow ? self.clients.openWindow('./') : null;
+  }));
 });
