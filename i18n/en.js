@@ -102,6 +102,11 @@
     pickerCitySub: 'Your city is set automatically from your location; you can pick another',
     settings: 'Settings',
     // side menu (website)
+    alertsTitle: 'Prayer alerts on your phone', alertsOn: 'Alerts are on for this phone, even when the site is closed.',
+    alertsIos: 'On iPhone: add the site to your home screen first (Share, then "Add to Home Screen"), then turn alerts on from there.',
+    alertsNo: 'This browser does not support alerts. Try Chrome on Android, or Safari on iPhone after adding the site to the home screen.',
+    alertsBlocked: 'Alerts are blocked for this site. Allow them in your browser settings, then try again.',
+    alertsAsk: 'Alerts are not allowed yet. Choose "Allow" when asked.', alertsFail: 'Could not turn alerts on right now. Check your connection and try again.',
     menuTitle: 'Menu', menuClose: 'Close menu', menuShow: 'Show on screen', menuSaved: 'Your choices are saved on this device',
     mCity: 'City', mQibla: 'Qibla', mPhotos: 'Photo library', mAdhan: 'Adhan', mSleep: 'Sleep timer', mLang: 'Language',
     mOff: 'Off', mMinutes: function (n) { return n + ' min'; },
