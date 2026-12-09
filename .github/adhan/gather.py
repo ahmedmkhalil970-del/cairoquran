@@ -1,62 +1,39 @@
-"""Second pass of the adhan review: list every recording in the adhan collections found in the first pass,
-search the Internet Archive for Sheikh Muhammad Rifat's adhan, and download those recordings.
-Writes out/<id>.mp3 and out/candidates.json (and out/names.txt with every file name seen)."""
-import json, os, re, subprocess, urllib.parse, urllib.request
+"""Builds the adhan sounds of the site from their sources on the Internet Archive, for a listening review:
+loudness-normalized, mono 64 kb/s MP3, leading silence trimmed, a short fade at the end.
+Writes out/adhan-<id>.mp3 and out/sources.json. The takbir clip is the first phrase of the Makkah adhan."""
+import json, os, subprocess, urllib.parse, urllib.request
 
 UA = {'User-Agent': 'CairoQuranAdhan/1.0 (https://cairoquran.com)'}
 OUT = 'out'; os.makedirs(OUT, exist_ok=True)
-
-def get(url, binary=False, timeout=60):
-    req = urllib.request.Request(url, headers=UA)
-    with urllib.request.urlopen(req, timeout=timeout) as r:
-        data = r.read()
-    return data if binary else json.loads(data)
-
-items = ['athan_sound', 'adhan_202303', 'TvQurancom__Athan', 'AdhaN_M_upbymuslem', 'Islamic_Tape34_uP_bY_mUSLEm',
-         '90azan90azanmanysoundmp3alazan', 'Athan_586', 'Athan_15', 'Athan_584']
-for q in ['رفعت أذان', 'رفعت الأذان', 'رفعت الاذان', 'refaat adhan', 'refaat azan', 'rifat azan', 'rifaat adhan',
-          'mohamed refaat', 'muhammad rifat', 'محمد رفعت']:
-    try:
-        docs = get('https://archive.org/advancedsearch.php?q=' + urllib.parse.quote(q) +
-                   '&fl[]=identifier&fl[]=title&rows=40&output=json')['response']['docs']
-        for d in docs:
-            if d['identifier'] not in items: items.append(d['identifier'])
-    except Exception as e:
-        print('search fail', q, e)
-
-names, cands = [], {}
-RX = re.compile(r'r[ae]+f[ae]*a?t|rifat|rifaat|refat|رفعت', re.I)
-for ident in items:
-    try:
-        md = get('https://archive.org/metadata/' + ident)
-    except Exception as e:
-        print('md fail', ident, e); continue
-    title = str((md.get('metadata') or {}).get('title', ''))
-    for f in md.get('files', []):
-        name = f.get('name', '')
-        if not name.lower().endswith('.mp3'): continue
-        names.append(f'{ident}\t{title}\t{name}\t{f.get("length", "")}')
-        hay = title + ' ' + name
-        is_adhan = re.search(r'adhan|azan|athan|أذان|اذان|الأذان|الاذان', hay, re.I)
-        if RX.search(hay) and is_adhan or (RX.search(name) and ident in items[:9]):
-            try: dur = float(f.get('length') or 0)
-            except Exception: dur = 0
-            if dur and dur > 600: continue
-            key = 'r' + re.sub(r'\W', '', ident)[:24] + '_' + re.sub(r'\W', '', name)[:24]
-            cands[key] = dict(title=f'{title} / {name}', url=f'https://archive.org/download/{ident}/' + urllib.parse.quote(name),
-                              page='https://archive.org/details/' + ident)
-open(os.path.join(OUT, 'names.txt'), 'w').write('\n'.join(names))
-print(len(items), 'items', len(names), 'names', len(cands), 'rifat candidates')
-for k, c in list(cands.items())[:40]:
+SRC = {   # id: (archive item, file name)
+    'makkah':     ('adhan_202303', 'adhan-alharam-almakaa.mp3'),
+    'madinah':    ('adhan_202303', 'alharam-almudnaa.mp3'),
+    'refaat':     ('hasan_20190421', 'اذان المغرب لفضيلة الشيخ محمد رفعت رحمة الله.mp3'),
+    'abdulbaset': ('adhan_202303', 'eabd-albasit-eabdalsamad.mp3'),
+    'naqshbandi': ('adhan_202303', 'sayid-alnaqshabandaa.mp3'),
+    'alafasy':    ('adhan_202303', 'musharaa-bin rashid-aleafasaa.mp3'),
+    'tablawi':    ('adhan_202303', 'mahmud-muhamad-altablawi.mp3'),
+}
+def run(*a): return subprocess.run(a, check=True, capture_output=True, text=True, timeout=600)
+def dur(f): return float(run('ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', f).stdout.strip())
+info = {}
+for k, (item, name) in SRC.items():
+    url = f'https://archive.org/download/{item}/' + urllib.parse.quote(name)
     raw = os.path.join(OUT, k + '.src')
-    try:
-        open(raw, 'wb').write(get(c['url'], binary=True, timeout=120))
-        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', raw, '-t', '420', '-vn', '-ac', '1', '-ar', '44100', '-b:a', '64k',
-                        os.path.join(OUT, k + '.mp3')], check=True, timeout=300)
-        c['dur'] = float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0',
-                         os.path.join(OUT, k + '.mp3')], capture_output=True, text=True).stdout.strip() or 0)
-    except Exception as e:
-        print('dl fail', k, e); c['fail'] = str(e)
-    finally:
-        if os.path.exists(raw): os.remove(raw)
-json.dump(cands, open(os.path.join(OUT, 'candidates.json'), 'w'), ensure_ascii=False, indent=1)
+    with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=180) as r:
+        open(raw, 'wb').write(r.read())
+    tmp = os.path.join(OUT, k + '.wav')
+    run('ffmpeg', '-v', 'error', '-y', '-i', raw, '-ac', '1', '-ar', '44100',
+        '-af', 'silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse,loudnorm=I=-16:TP=-1.5:LRA=11', tmp)
+    d = dur(tmp)
+    run('ffmpeg', '-v', 'error', '-y', '-i', tmp, '-af', f'afade=t=out:st={max(0, d - 1.5):.2f}:d=1.5', '-b:a', '64k', os.path.join(OUT, f'adhan-{k}.mp3'))
+    info[k] = dict(item=item, name=name, page=f'https://archive.org/details/{item}', dur=round(dur(os.path.join(OUT, f'adhan-{k}.mp3')), 1))
+    if k == 'makkah':   # first phrase: «الله أكبر، الله أكبر», up to the first pause
+        out = run('ffmpeg', '-hide_banner', '-i', tmp, '-af', 'silencedetect=n=-35dB:d=0.8', '-f', 'null', '-').stderr
+        cut = next((float(l.split('silence_start: ')[1].split()[0]) for l in out.splitlines() if 'silence_start: ' in l and float(l.split('silence_start: ')[1].split()[0]) > 4), 12.0)
+        run('ffmpeg', '-v', 'error', '-y', '-i', tmp, '-t', f'{cut + 0.6:.2f}', '-af', f'afade=t=out:st={cut - 0.4:.2f}:d=1.0', '-b:a', '64k',
+            os.path.join(OUT, 'adhan-takbir.mp3'))
+        info['takbir'] = dict(item=item, name=name + f' (0-{cut:.1f}s)', page=info[k]['page'], dur=round(dur(os.path.join(OUT, 'adhan-takbir.mp3')), 1))
+    os.remove(raw); os.remove(tmp)
+json.dump(info, open(os.path.join(OUT, 'sources.json'), 'w'), ensure_ascii=False, indent=1)
+print(json.dumps(info, ensure_ascii=False, indent=1))
