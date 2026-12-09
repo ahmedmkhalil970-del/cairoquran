@@ -1,0 +1,26 @@
+# Gathers adhan recordings for a listening review (branch work only; nothing is published to the site).
+name: adhan-sounds
+on:
+  push:
+    branches: ['claude/adhan-sounds']
+    paths:
+      - '.github/adhan/**'
+      - '.github/workflows/adhan-sounds.yml'
+  workflow_dispatch:
+jobs:
+  gather:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+      - run: pip install -q faster-whisper==1.1.1
+      - run: python .github/adhan/gather.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: adhan-candidates
+          path: out/
+          retention-days: 14
