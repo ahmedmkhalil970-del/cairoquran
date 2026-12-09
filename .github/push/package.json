@@ -1,0 +1,8 @@
+{
+  "name": "cairoquran-push",
+  "private": true,
+  "type": "module",
+  "scripts": { "test": "node test/test.mjs" },
+  "dependencies": { "adhan": "4.4.3" },
+  "devDependencies": { "wrangler": "4.42.0", "http_ece": "1.2.0" }
+}

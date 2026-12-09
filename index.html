@@ -406,7 +406,9 @@ html.tv .menu-btn .menu-key{display:block;width:1.3vw;height:1.3vw;color:var(--g
 html[dir="ltr"] .menu-btn .menu-key{transform:scaleX(-1)}
 html.tv .side-menu{width:25vw;font-size:1.15vw;padding:2.6vh 1.6vw}
 html.tv .sm-item:focus{outline:3px solid var(--gold);outline-offset:2px;background:rgba(232,194,122,.16)}
-html:not(.tv) .tv-only,html.tv #smQibla{display:none}
+html:not(.tv) .tv-only,html.tv #smQibla,html.tv .web-only{display:none}
+.sm-list.alerts .sm-item[aria-disabled="true"]{opacity:.45}
+.sm-alert-note{margin:.4vh 0 0;font-size:.75em;line-height:1.5;color:var(--ink-soft)}
 .sm-hint{margin:0;padding-top:1vh;border-top:1px solid var(--edge);font-size:.8em;color:var(--ink-soft);text-align:center}
 .side-scrim{position:fixed;inset:0;z-index:18;background:rgba(3,5,14,.45)}
 .side-menu{position:fixed;top:0;bottom:0;inset-inline-start:0;z-index:19;width:23vw;min-width:320px;max-width:92vw;box-sizing:border-box;
@@ -525,6 +527,15 @@ html.hide-prayers #prayers,html.hide-wx #wx,html.hide-hijri #hijri,html.hide-rcd
     <button class="sm-item" type="button" role="switch" aria-checked="true" id="smAdhkar"><span data-i18n="sAdhkar">الأذكار</span><i class="sw" aria-hidden="true"></i></button>
     <button class="sm-item" type="button" role="switch" aria-checked="true" data-show="place"><span data-i18n="sCaption">نبذة الصورة</span><i class="sw" aria-hidden="true"></i></button>
   </div>
+  <div class="sm-group web-only" id="smAlertsHead" data-i18n="alertsTitle" hidden>تنبيهات الصلاة على الهاتف</div>
+  <div class="sm-list show alerts web-only" id="smAlerts" hidden>
+    <button class="sm-item" type="button" role="switch" aria-checked="false" data-alert="fajr"><span></span><i class="sw" aria-hidden="true"></i></button>
+    <button class="sm-item" type="button" role="switch" aria-checked="false" data-alert="dhuhr"><span></span><i class="sw" aria-hidden="true"></i></button>
+    <button class="sm-item" type="button" role="switch" aria-checked="false" data-alert="asr"><span></span><i class="sw" aria-hidden="true"></i></button>
+    <button class="sm-item" type="button" role="switch" aria-checked="false" data-alert="maghrib"><span></span><i class="sw" aria-hidden="true"></i></button>
+    <button class="sm-item" type="button" role="switch" aria-checked="false" data-alert="isha"><span></span><i class="sw" aria-hidden="true"></i></button>
+  </div>
+  <p class="sm-alert-note web-only" id="smAlertNote" role="status" hidden></p>
   <p class="sm-note" data-i18n="menuSaved">تُحفظ اختياراتك على هذا الجهاز</p>
   <p class="sm-hint tv-only" data-i18n="menuHintTv">▲ ▼ للتنقل · OK للاختيار · Back للإغلاق</p>
 </nav>
@@ -667,8 +678,8 @@ html.hide-prayers #prayers,html.hide-wx #wx,html.hide-hijri #hijri,html.hide-rcd
 </div>
 
 <audio id="radio" preload="none"></audio>
-<script src="i18n/ar.js?v=4"></script>
-<script src="i18n/en.js?v=4"></script>
+<script src="i18n/ar.js?v=5"></script>
+<script src="i18n/en.js?v=5"></script>
 <script src="data/places.js?v=2"></script>
 
 <script>/* adhan-js 4.4.3 · MIT License · github.com/batoulapps/adhan-js */
@@ -1123,11 +1134,13 @@ html.hide-prayers #prayers,html.hide-wx #wx,html.hide-hijri #hijri,html.hide-rcd
     cityPicked = true;
     buildDateFormats(); todayKey = ''; currentPeriod = '';
     closePicker(); tick(); showWeather();
+    if (window.__alertsResync) window.__alertsResync();
   }
   function applyCity(c) {                          // automatic location: shown, never saved
     CITY = c;
     buildDateFormats(); todayKey = ''; currentPeriod = '';
     tick();
+    if (window.__alertsResync) window.__alertsResync();
   }
   function useAutoCity() {                         // back to the location of the connection
     cityPicked = false;
@@ -2295,6 +2308,7 @@ html.hide-prayers #prayers,html.hide-wx #wx,html.hide-hijri #hijri,html.hide-rcd
     try { localStorage.setItem('qtv-lang', code); } catch (e) {}
     const h = document.documentElement; h.lang = code; h.dir = t('dir') || 'ltr';
     refreshLang();
+    window.__alertsResync();
   }
   function refreshLang() {
     applyStatic(); showLangBtn(); tvChips(); showGateText();
@@ -2330,6 +2344,7 @@ html.hide-prayers #prayers,html.hide-wx #wx,html.hide-hijri #hijri,html.hide-rcd
     $('smPlayText').textContent = wantPlay ? t('mPause') : t('mPlay');
     setSwitch($('smAdhan'), ADHAN_ON); setSwitch($('smAdhkar'), ADHKAR_ON);
     document.querySelectorAll('#sideMenu [data-show]').forEach(b => setSwitch(b, !screenHidden.has(b.dataset.show)));
+    syncAlerts();
   }
   function openMenu() {
     if (!seenMenus.menu) { seenMenus.menu = 1; try { localStorage.setItem('qtv-seen', JSON.stringify(seenMenus)); } catch (e) {} showMenuBadges(); }
@@ -2380,6 +2395,93 @@ html.hide-prayers #prayers,html.hide-wx #wx,html.hide-hijri #hijri,html.hide-rcd
     syncMenu();
   }));
 
+  /* ---------- Prayer alerts on the phone (web push) ----------
+     The visitor picks the prayers; the phone subscribes to push, and a small server (Cloudflare Workers, source in
+     .github/push) sends each alert at the prayer's time for this city, even when the site is closed. Only the push
+     address, the city and the chosen prayers go to the server. iPhone needs the site added to the home screen first.
+     Not on the TV app. */
+  const PUSH_URL = 'https://cairoquran-push.ahmedmkhalil970.workers.dev';   // the alert server; empty hides the section
+  const ALERT_KEYS = ['fajr', 'dhuhr', 'asr', 'maghrib', 'isha'];
+  let alertSet = new Set();
+  try { (localStorage.getItem('qtv-alerts') || '').split(',').forEach(k => { if (ALERT_KEYS.indexOf(k) >= 0) alertSet.add(k); }); } catch (e) {}
+  const PUSH_OK = !NATIVE && !!PUSH_URL && location.protocol === 'https:' && 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
+  const ALERTS_NEED_HOME = !NATIVE && !!PUSH_URL && IS_IOS && !STANDALONE;   // iPhone: only from the home-screen app
+  let alertMsg = '', alertBusy = false;
+  function alertNote(key, ...a) { alertMsg = key ? t(key, ...a) : ''; syncAlerts(); }
+  function syncAlerts() {
+    const show = !!PUSH_URL && !NATIVE;
+    $('smAlertsHead').hidden = $('smAlerts').hidden = !show;
+    if (!show) { $('smAlertNote').hidden = true; return; }
+    const usable = PUSH_OK && !ALERTS_NEED_HOME;
+    document.querySelectorAll('#smAlerts [data-alert]').forEach(b => {
+      b.querySelector('span').textContent = pname(b.dataset.alert);
+      setSwitch(b, alertSet.has(b.dataset.alert));
+      b.setAttribute('aria-disabled', usable ? 'false' : 'true');
+    });
+    let note = alertMsg;
+    if (!note && ALERTS_NEED_HOME) note = t('alertsIos');
+    else if (!note && !PUSH_OK) note = t('alertsNo');
+    else if (!note && 'Notification' in window && Notification.permission === 'denied') note = t('alertsBlocked');
+    $('smAlertNote').textContent = note;
+    $('smAlertNote').hidden = !note;
+  }
+  function alertCity() {
+    return { lat: CITY.lat, lng: CITY.lng, method: CITY.method, madhab: CITY.madhab || 'Shafi', tz: CITY.tz, name: cityName(CITY) };
+  }
+  function alertSig() { const c = alertCity(); return [c.lat, c.lng, c.method, c.madhab, c.tz, c.name, LANG, [...alertSet].sort().join(',')].join('|'); }
+  function urlKey(s) { s = s.replace(/-/g, '+').replace(/_/g, '/'); while (s.length % 4) s += '='; return Uint8Array.from(atob(s), ch => ch.charCodeAt(0)); }
+  // Brings the server in line with the choices on this phone (subscribe, change, or stop).
+  async function pushAlerts() {
+    const reg = await navigator.serviceWorker.register('sw.js');
+    await navigator.serviceWorker.ready;
+    let sub = await reg.pushManager.getSubscription();
+    if (!alertSet.size) {
+      if (sub) { await fetch(PUSH_URL + '/unsubscribe', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ endpoint: sub.endpoint }) }).catch(() => {}); await sub.unsubscribe().catch(() => {}); }
+      try { localStorage.removeItem('qtv-alerts-sig'); } catch (e) {}
+      return;
+    }
+    if (!sub) {
+      const v = await (await fetch(PUSH_URL + '/vapid')).json();
+      sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: urlKey(v.key) });
+    }
+    const r = await fetch(PUSH_URL + '/subscribe', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ sub: sub.toJSON(), prayers: [...alertSet], city: alertCity(), lang: LANG }) });
+    if (!r.ok) throw new Error('subscribe ' + r.status);
+    try { localStorage.setItem('qtv-alerts-sig', alertSig() + '|' + Math.floor(Date.now() / 864e5)); } catch (e) {}
+  }
+  function saveAlerts() { try { alertSet.size ? localStorage.setItem('qtv-alerts', [...alertSet].join(',')) : localStorage.removeItem('qtv-alerts'); } catch (e) {} }
+  async function toggleAlert(k) {
+    if (!PUSH_OK || ALERTS_NEED_HOME || alertBusy) { syncAlerts(); return; }
+    const turnOn = !alertSet.has(k);
+    // the permission prompt must come straight from the tap
+    const perm = turnOn && Notification.permission !== 'granted' ? Notification.requestPermission() : Promise.resolve(Notification.permission);
+    if (turnOn) alertSet.add(k); else alertSet.delete(k);
+    syncAlerts();
+    alertBusy = true;
+    try {
+      if (turnOn && (await perm) !== 'granted') { alertSet.delete(k); alertNote(Notification.permission === 'denied' ? 'alertsBlocked' : 'alertsAsk'); return; }
+      await pushAlerts();
+      saveAlerts();
+      alertNote(alertSet.size ? 'alertsOn' : '');
+    } catch (e) {
+      if (turnOn) alertSet.delete(k); else alertSet.add(k);
+      alertNote('alertsFail');
+    } finally { alertBusy = false; }
+  }
+  document.querySelectorAll('#smAlerts [data-alert]').forEach(b => b.addEventListener('click', () => toggleAlert(b.dataset.alert)));
+  // After a change of city or language, and once every few days, the server is updated quietly.
+  let resyncTimer = 0;
+  window.__alertsResync = () => {
+    if (!PUSH_OK || ALERTS_NEED_HOME || !alertSet.size || Notification.permission !== 'granted') return;
+    clearTimeout(resyncTimer);
+    resyncTimer = setTimeout(() => {
+      let last = ''; try { last = localStorage.getItem('qtv-alerts-sig') || ''; } catch (e) {}
+      const day = Math.floor(Date.now() / 864e5), cut = last.lastIndexOf('|');
+      if (last.slice(0, cut) === alertSig() && day - Number(last.slice(cut + 1)) < 3) return;
+      pushAlerts().catch(() => {});
+    }, 4000);
+  };
+
   /* ---------- Boot ---------- */
   applyStatic(); showLangBtn(); tvChips(); showGateText(); setStatus('idle', () => tk('st', 'ready'));
   if (TOUCH) $('gateHint').textContent = t('gateHintTouch');
@@ -2395,6 +2497,7 @@ html.hide-prayers #prayers,html.hide-wx #wx,html.hide-hijri #hijri,html.hide-rcd
   });
   setInterval(showWeather, WX_EVERY);
   setTimeout(checkUpdate, 20000); setInterval(checkUpdate, 6 * 3600000);
+  setTimeout(window.__alertsResync, 6000);
   let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { drawScene(front, PAL[currentPeriod], variant * 7919); }, 300); });
   $('play').focus();
 })();

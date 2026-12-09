@@ -1,0 +1,57 @@
+# Prayer alerts server (Cloudflare Workers + D1, free plan): tests, then deploys when the Cloudflare secrets exist.
+# Secret (set once in the repository settings): CLOUDFLARE_API_TOKEN. The account ID is not secret and is written below.
+# The database is created on the first run; the server makes its own VAPID key and keeps it in the database.
+name: push-worker
+on:
+  push:
+    branches: [main, claude/prayer-push]
+    paths:
+      - '.github/push/**'
+      - '.github/workflows/push-worker.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: push-worker
+  cancel-in-progress: false
+jobs:
+  deploy:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: .github/push
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID || '9e166043fb784de498aed97ed3baf4d3' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci --no-audit --no-fund
+      - name: Unit tests
+        run: npm test
+      - name: Deploy
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ]; then
+            echo "::notice::Cloudflare secrets are not set yet; tests passed, nothing deployed."
+            exit 0
+          fi
+          id() { npx wrangler d1 list --json 2>/dev/null | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{const a=JSON.parse(s.slice(s.indexOf("[")));const d=a.find(x=>x.name==="cairoquran-push");console.log(d?d.uuid:"")})'; }
+          DB=$(id)
+          if [ -z "$DB" ]; then npx wrangler d1 create cairoquran-push; DB=$(id); fi
+          [ -n "$DB" ] || { echo "::error::could not create or find the D1 database"; exit 1; }
+          sed -i "s/DATABASE_ID/$DB/" wrangler.toml
+          npx wrangler d1 execute cairoquran-push --remote --file schema.sql
+          # The first deploy cannot bind the worker to itself (it does not exist yet): deploy once without that binding.
+          if ! npx wrangler deploy > deploy.log 2>&1; then
+            cat deploy.log
+            sed '/\[\[services\]\]/,/^service = /d' wrangler.toml > first.toml
+            npx wrangler deploy --config first.toml
+            npx wrangler deploy > deploy.log 2>&1 || { cat deploy.log; exit 1; }
+          fi
+          cat deploy.log
+          URL=$(grep -o 'https://[a-z0-9.-]*workers\.dev' deploy.log | head -1)
+          echo "Alert server: $URL" >> "$GITHUB_STEP_SUMMARY"
+          [ -n "$URL" ] && curl -fsS "$URL/vapid" > /dev/null && echo "server answers: $URL"
