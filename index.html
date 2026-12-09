@@ -515,6 +515,7 @@ html.hide-prayers #prayers,html.hide-wx #wx,html.hide-hijri #hijri,html.hide-rcd
     <button class="sm-item" id="smQibla" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M14.8 9.2l-1.6 4-4 1.6 1.6-4z"/></svg><span data-i18n="mQibla">القبلة</span><b></b></button>
     <button class="sm-item" id="smPhotos" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M21 16l-5-5-8 8"/></svg><span data-i18n="mPhotos">مكتبة الصور</span><b id="smPhotosVal"></b></button>
     <button class="sm-item" id="smAdhan" type="button" role="switch" aria-checked="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><span data-i18n="mAdhan">الأذان</span><i class="sw" aria-hidden="true"></i></button>
+    <button class="sm-item" id="smSound" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg><span data-i18n="mSound">صوت الأذان</span><b id="smSoundVal"></b></button>
     <button class="sm-item" id="smSleep" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><span data-i18n="mSleep">المؤقّت</span><b id="smSleepVal"></b></button>
     <button class="sm-item" id="smLang" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18z"/></svg><span data-i18n="mLang">اللغة</span><b id="smLangVal"></b></button>
   </div>
@@ -678,8 +679,8 @@ html.hide-prayers #prayers,html.hide-wx #wx,html.hide-hijri #hijri,html.hide-rcd
 </div>
 
 <audio id="radio" preload="none"></audio>
-<script src="i18n/ar.js?v=5"></script>
-<script src="i18n/en.js?v=5"></script>
+<script src="i18n/ar.js?v=6"></script>
+<script src="i18n/en.js?v=6"></script>
 <script src="data/places.js?v=2"></script>
 
 <script>/* adhan-js 4.4.3 · MIT License · github.com/batoulapps/adhan-js */
@@ -1685,14 +1686,39 @@ html.hide-prayers #prayers,html.hide-wx #wx,html.hide-hijri #hijri,html.hide-rcd
   }
   showStation();
 
-  /* ---------- Prayer-time alert (a short chime, then the radio resumes) ---------- */
-  const ADHAN_SRC = 'prayer-chime.mp3';
+  /* ---------- Prayer-time alert (the chosen sound, then the radio resumes) ---------- */
+  // The visitor picks the sound in the menu; max = the longest it may play, in seconds.
+  const ADHAN_SOUNDS = [
+    { id: 'chime',   src: 'prayer-chime.mp3',         max: 15 },
+    { id: 'takbir',  src: 'sounds/adhan-takbir.mp3',  max: 30 },
+    { id: 'makkah',  src: 'sounds/adhan-makkah.mp3',  max: 360 },
+    { id: 'madinah', src: 'sounds/adhan-madinah.mp3', max: 360 },
+    { id: 'refaat',  src: 'sounds/adhan-refaat.mp3',  max: 360 },
+  ];
+  let ADHAN_SOUND = 'chime';
+  try { ADHAN_SOUND = localStorage.getItem('qtv-adhan-sound') || 'chime'; } catch (e) {}
+  function adhanSound() { return ADHAN_SOUNDS.find(x => x.id === ADHAN_SOUND) || ADHAN_SOUNDS[0]; }
+  function soundName(id) { return t('snd_' + (id || adhanSound().id)); }
+  const previewAudio = new Audio(); previewAudio.preload = 'none';
+  let previewTimer = 0;
+  function stopPreview() { clearTimeout(previewTimer); try { previewAudio.pause(); } catch (e) {} }
+  function cycleSound() {                      // menu: next sound, with a short preview of it
+    const i = ADHAN_SOUNDS.indexOf(adhanSound());
+    ADHAN_SOUND = ADHAN_SOUNDS[(i + 1) % ADHAN_SOUNDS.length].id;
+    try { localStorage.setItem('qtv-adhan-sound', ADHAN_SOUND); } catch (e) {}
+    stopPreview();
+    if (adhanActive) return;
+    previewAudio.src = adhanSound().src;
+    try { previewAudio.currentTime = 0; } catch (e) {}
+    const p = previewAudio.play(); if (p && p.catch) p.catch(() => {});
+    previewTimer = setTimeout(stopPreview, 7000);
+  }
   const ALERT_MS = 40000;                      // how long the notice stays on screen
   let ADHAN_ON = true;
   try { ADHAN_ON = localStorage.getItem('qtv-adhan') !== '0'; } catch (e) {}
   function toggleAdhan() { ADHAN_ON = !ADHAN_ON; try { localStorage.setItem('qtv-adhan', ADHAN_ON ? '1' : '0'); } catch (e) {} if (!ADHAN_ON && adhanActive) endAdhan(); }
   const adhanAudio = new Audio(); adhanAudio.preload = 'auto';
-  let adhanKey = '', adhanActive = false, chimePlaying = false, resumeAfterAdhan = false, adhanFailsafe = 0, chimeFailsafe = 0, adhanDone = '', adhanReturn = null;
+  let adhanKey = '', adhanActive = false, adhanTap = false, pendingAlert = '', chimePlaying = false, resumeAfterAdhan = false, adhanFailsafe = 0, chimeFailsafe = 0, adhanDone = '', adhanReturn = null;
   function quietStop() {                       // stop the stream for the chime without showing the start screen
     wantPlay = false; clearTimeout(retryTimer); clearTimeout(nativeTimer);
     if (NATIVE) { try { NATIVE.stop(); } catch (e) {} }
@@ -1705,9 +1731,12 @@ html.hide-prayers #prayers,html.hide-wx #wx,html.hide-hijri #hijri,html.hide-rcd
     try { adhanAudio.pause(); } catch (e) {}
     if (resumeAfterAdhan) { resumeAfterAdhan = false; start(); }
   }
-  function startAdhan(k) {
+  // fromAlert: opened by tapping a phone alert; if the browser blocks sound, the notice asks for a tap to play.
+  function startAdhan(k, fromAlert) {
     if (adhanActive) return;
-    adhanActive = true; chimePlaying = true; adhanReturn = document.activeElement;
+    stopPreview();
+    const snd = adhanSound();
+    adhanActive = true; chimePlaying = true; adhanTap = false; adhanReturn = document.activeElement;
     if (window.followHide) window.followHide();
     resumeAfterAdhan = wantPlay;
     if (wantPlay) quietStop();
@@ -1715,13 +1744,20 @@ html.hide-prayers #prayers,html.hide-wx #wx,html.hide-hijri #hijri,html.hide-rcd
     adhanKey = k; $('adhanName').textContent = t('prayerOf', pname(k));
     $('adhanHint').textContent = NATIVE ? t('adhanHintTv') : t('adhanHintWeb');
     $('adhanOv').hidden = false;
-    clearTimeout(adhanFailsafe); adhanFailsafe = setTimeout(endAdhan, ALERT_MS);
-    clearTimeout(chimeFailsafe); chimeFailsafe = setTimeout(chimeDone, 15000);   // never keep the radio silent long
-    adhanAudio.onended = chimeDone; adhanAudio.onerror = chimeDone;
+    clearTimeout(adhanFailsafe); adhanFailsafe = setTimeout(endAdhan, Math.max(ALERT_MS, snd.max * 1000));
+    clearTimeout(chimeFailsafe); chimeFailsafe = setTimeout(chimeDone, snd.max * 1000);   // never keep the radio silent long
+    adhanAudio.onended = () => {               // a full adhan ended: the notice closes shortly after
+      chimeDone();
+      if (snd.max > 60 && adhanActive) { clearTimeout(adhanFailsafe); adhanFailsafe = setTimeout(endAdhan, 8000); }
+    };
+    adhanAudio.onerror = chimeDone;
+    adhanAudio.src = snd.src;
     try { adhanAudio.currentTime = 0; } catch (e) {}
-    adhanAudio.src = ADHAN_SRC;
     const p = adhanAudio.play();
-    if (p && p.catch) p.catch(chimeDone);      // sound blocked: resume at once, the notice still shows
+    if (p && p.catch) p.catch(() => {          // sound blocked
+      if (fromAlert && chimePlaying) { adhanTap = true; $('adhanHint').textContent = t('adhanTapPlay'); }
+      else chimeDone();                        // resume at once, the notice still shows
+    });
   }
   function endAdhan() {
     if (!adhanActive) return;
@@ -1731,8 +1767,29 @@ html.hide-prayers #prayers,html.hide-wx #wx,html.hide-hijri #hijri,html.hide-rcd
     if (!wantPlay) setStatus('idle', everPlayed ? () => tk('st', 'paused') : () => tk('st', 'ready'));
     if (adhanReturn && adhanReturn.focus) adhanReturn.focus();
   }
-  $('adhanOv').addEventListener('click', endAdhan);
+  $('adhanOv').addEventListener('click', () => {
+    if (!adhanTap) { endAdhan(); return; }
+    adhanTap = false; $('adhanHint').textContent = NATIVE ? t('adhanHintTv') : t('adhanHintWeb');
+    const p = adhanAudio.play(); if (p && p.catch) p.catch(chimeDone);
+  });
+  // A tapped phone alert opens the site with ?adhan=<prayer> (or messages an open page): play that prayer's adhan
+  // if its time is within the last half hour.
+  if (!NATIVE) {
+    try {
+      const q = new URLSearchParams(location.search).get('adhan');
+      if (q) { pendingAlert = q; history.replaceState(null, '', location.pathname + location.hash); }
+    } catch (e) {}
+    if ('serviceWorker' in navigator) navigator.serviceWorker.addEventListener('message', e => {
+      if (e.data && typeof e.data.adhan === 'string') pendingAlert = e.data.adhan;
+    });
+  }
   function checkAdhan(nowMin) {
+    if (pendingAlert && times) {
+      const k = pendingAlert; pendingAlert = '';
+      if (times[k] !== undefined && nowMin >= times[k] - 1 && nowMin < times[k] + 30 && !adhanActive) {
+        adhanDone = todayKey + k; startAdhan(k, true); return;
+      }
+    }
     for (const k of ['fajr', 'dhuhr', 'asr', 'maghrib', 'isha']) {
       const key = todayKey + k;
       if (nowMin >= times[k] && nowMin < times[k] + 1) {
@@ -2339,6 +2396,7 @@ html.hide-prayers #prayers,html.hide-wx #wx,html.hide-hijri #hijri,html.hide-rcd
     $('smCityVal').textContent = cityName(CITY);
     $('smPhotosVal').textContent = photosValue();
     $('smSleepVal').textContent = sleepMin ? t('mMinutes', num(sleepMin)) : t('mOff');
+    $('smSoundVal').textContent = soundName();
     $('smLangVal').textContent = (I18N[nextLang()] || {}).name || '';
     $('smLang').hidden = nextLang() === LANG;
     $('smPlayText').textContent = wantPlay ? t('mPause') : t('mPlay');
@@ -2359,7 +2417,7 @@ html.hide-prayers #prayers,html.hide-wx #wx,html.hide-hijri #hijri,html.hide-rcd
     if (next) { next.focus(); next.scrollIntoView({ block: 'nearest' }); }
   }
   function closeMenu() {
-    menuOpen = false; $('sideMenu').hidden = true; $('sideScrim').hidden = true;
+    menuOpen = false; $('sideMenu').hidden = true; $('sideScrim').hidden = true; stopPreview();
     $('menuBtn').setAttribute('aria-expanded', 'false'); $('menuBtn').focus();
   }
   // the key toward the side the menu opens from (Right in Arabic, Left in English); back=true gives the opposite key
@@ -2385,6 +2443,7 @@ html.hide-prayers #prayers,html.hide-wx #wx,html.hide-hijri #hijri,html.hide-rcd
   $('smQibla').addEventListener('click', openQibla);
   $('smAdhan').addEventListener('click', () => { toggleAdhan(); syncMenu(); });
   $('smSleep').addEventListener('click', () => { cycleSleep(); syncMenu(); });
+  $('smSound').addEventListener('click', () => { cycleSound(); syncMenu(); });
   $('smLang').addEventListener('click', () => setLang(nextLang()));
   $('smAdhkar').addEventListener('click', () => { toggleAdhkar(); syncMenu(); });
   document.querySelectorAll('#sideMenu [data-show]').forEach(b => b.addEventListener('click', () => {
