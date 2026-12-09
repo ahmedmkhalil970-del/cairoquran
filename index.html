@@ -2400,7 +2400,7 @@ html.hide-prayers #prayers,html.hide-wx #wx,html.hide-hijri #hijri,html.hide-rcd
      .github/push) sends each alert at the prayer's time for this city, even when the site is closed. Only the push
      address, the city and the chosen prayers go to the server. iPhone needs the site added to the home screen first.
      Not on the TV app. */
-  const PUSH_URL = '';                             // the alert server, set once it is deployed; empty hides the section
+  const PUSH_URL = 'https://cairoquran-push.ahmedmkhalil970.workers.dev';   // the alert server; empty hides the section
   const ALERT_KEYS = ['fajr', 'dhuhr', 'asr', 'maghrib', 'isha'];
   let alertSet = new Set();
   try { (localStorage.getItem('qtv-alerts') || '').split(',').forEach(k => { if (ALERT_KEYS.indexOf(k) >= 0) alertSet.add(k); }); } catch (e) {}
