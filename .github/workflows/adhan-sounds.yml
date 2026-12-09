@@ -7,6 +7,8 @@ on:
       - '.github/adhan/**'
       - '.github/workflows/adhan-sounds.yml'
   workflow_dispatch:
+permissions:
+  contents: write
 jobs:
   gather:
     runs-on: ubuntu-24.04
@@ -19,8 +21,10 @@ jobs:
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
       - run: pip install -q faster-whisper==1.1.1
       - run: python .github/adhan/gather.py
-      - uses: actions/upload-artifact@v4
-        with:
-          name: adhan-candidates
-          path: out/
-          retention-days: 14
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete adhan-review -y --cleanup-tag -R "$GITHUB_REPOSITORY" || true
+          gh release create adhan-review -R "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease \
+            --title "Adhan review (${GITHUB_REF_NAME})" --notes "Candidate adhan recordings from run ${GITHUB_RUN_ID}. Replaced on every run."
+          gh release upload adhan-review -R "$GITHUB_REPOSITORY" out/*
