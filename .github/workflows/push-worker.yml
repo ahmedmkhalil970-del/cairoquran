@@ -1,5 +1,5 @@
 # Prayer alerts server (Cloudflare Workers + D1, free plan): tests, then deploys when the Cloudflare secrets exist.
-# Secrets (set once in the repository settings): CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID.
+# Secret (set once in the repository settings): CLOUDFLARE_API_TOKEN. The account ID is not secret and is written below.
 # The database is created on the first run; the server makes its own VAPID key and keeps it in the database.
 name: push-worker
 on:
@@ -23,7 +23,7 @@ jobs:
         working-directory: .github/push
     env:
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID || '9e166043fb784de498aed97ed3baf4d3' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -34,7 +34,7 @@ jobs:
         run: npm test
       - name: Deploy
         run: |
-          if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
+          if [ -z "$CLOUDFLARE_API_TOKEN" ]; then
             echo "::notice::Cloudflare secrets are not set yet; tests passed, nothing deployed."
             exit 0
           fi
