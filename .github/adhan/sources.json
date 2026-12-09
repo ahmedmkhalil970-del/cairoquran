@@ -1,0 +1,50 @@
+{
+ "makkah": {
+  "item": "adhan_202303",
+  "name": "adhan-alharam-almakaa.mp3",
+  "page": "https://archive.org/details/adhan_202303",
+  "dur": 200.2
+ },
+ "takbir": {
+  "item": "adhan_202303",
+  "name": "adhan-alharam-almakaa.mp3 (0-11.1s)",
+  "page": "https://archive.org/details/adhan_202303",
+  "dur": 11.8
+ },
+ "madinah": {
+  "item": "adhan_202303",
+  "name": "alharam-almudnaa.mp3",
+  "page": "https://archive.org/details/adhan_202303",
+  "dur": 233.6
+ },
+ "refaat": {
+  "item": "hasan_20190421",
+  "name": "اذان المغرب لفضيلة الشيخ محمد رفعت رحمة الله.mp3",
+  "page": "https://archive.org/details/hasan_20190421",
+  "dur": 233.8
+ },
+ "abdulbaset": {
+  "item": "adhan_202303",
+  "name": "eabd-albasit-eabdalsamad.mp3",
+  "page": "https://archive.org/details/adhan_202303",
+  "dur": 238.7
+ },
+ "naqshbandi": {
+  "item": "adhan_202303",
+  "name": "sayid-alnaqshabandaa.mp3",
+  "page": "https://archive.org/details/adhan_202303",
+  "dur": 142.9
+ },
+ "alafasy": {
+  "item": "adhan_202303",
+  "name": "musharaa-bin rashid-aleafasaa.mp3",
+  "page": "https://archive.org/details/adhan_202303",
+  "dur": 157.2
+ },
+ "tablawi": {
+  "item": "adhan_202303",
+  "name": "mahmud-muhamad-altablawi.mp3",
+  "page": "https://archive.org/details/adhan_202303",
+  "dur": 187.6
+ }
+}
