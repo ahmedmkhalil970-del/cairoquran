@@ -1699,8 +1699,8 @@ html.hide-prayers #prayers,html.hide-wx #wx,html.hide-hijri #hijri,html.hide-rcd
     { id: 'naqshbandi', src: 'sounds/adhan-naqshbandi.mp3', max: 360 },
     { id: 'alafasy', src: 'sounds/adhan-alafasy.mp3', max: 360 },
   ];
-  // The TV app carries the page and the chime inside it; the other sounds come from the site, to keep the app small.
-  const soundSrc = x => (NATIVE && x.id !== 'chime') ? 'https://cairoquran.com/' + x.src : x.src;
+  // The TV app carries these files inside it (assets/sounds), so the same relative paths work there and offline.
+  const soundSrc = x => x.src;
   let ADHAN_SOUND = 'chime';
   try { ADHAN_SOUND = localStorage.getItem('qtv-adhan-sound') || 'chime'; } catch (e) {}
   function adhanSound() { return ADHAN_SOUNDS.find(x => x.id === ADHAN_SOUND) || ADHAN_SOUNDS[0]; }
