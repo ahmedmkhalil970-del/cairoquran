@@ -679,8 +679,8 @@ html.hide-prayers #prayers,html.hide-wx #wx,html.hide-hijri #hijri,html.hide-rcd
 </div>
 
 <audio id="radio" preload="none"></audio>
-<script src="i18n/ar.js?v=6"></script>
-<script src="i18n/en.js?v=6"></script>
+<script src="i18n/ar.js?v=7"></script>
+<script src="i18n/en.js?v=7"></script>
 <script src="data/places.js?v=2"></script>
 
 <script>/* adhan-js 4.4.3 · MIT License · github.com/batoulapps/adhan-js */
@@ -1694,7 +1694,13 @@ html.hide-prayers #prayers,html.hide-wx #wx,html.hide-hijri #hijri,html.hide-rcd
     { id: 'makkah',  src: 'sounds/adhan-makkah.mp3',  max: 360 },
     { id: 'madinah', src: 'sounds/adhan-madinah.mp3', max: 360 },
     { id: 'refaat',  src: 'sounds/adhan-refaat.mp3',  max: 360 },
+    { id: 'abdulbaset', src: 'sounds/adhan-abdulbaset.mp3', max: 360 },
+    { id: 'tablawi', src: 'sounds/adhan-tablawi.mp3', max: 360 },
+    { id: 'naqshbandi', src: 'sounds/adhan-naqshbandi.mp3', max: 360 },
+    { id: 'alafasy', src: 'sounds/adhan-alafasy.mp3', max: 360 },
   ];
+  // The TV app carries the page and the chime inside it; the other sounds come from the site, to keep the app small.
+  const soundSrc = x => (NATIVE && x.id !== 'chime') ? 'https://cairoquran.com/' + x.src : x.src;
   let ADHAN_SOUND = 'chime';
   try { ADHAN_SOUND = localStorage.getItem('qtv-adhan-sound') || 'chime'; } catch (e) {}
   function adhanSound() { return ADHAN_SOUNDS.find(x => x.id === ADHAN_SOUND) || ADHAN_SOUNDS[0]; }
@@ -1708,7 +1714,7 @@ html.hide-prayers #prayers,html.hide-wx #wx,html.hide-hijri #hijri,html.hide-rcd
     try { localStorage.setItem('qtv-adhan-sound', ADHAN_SOUND); } catch (e) {}
     stopPreview();
     if (adhanActive) return;
-    previewAudio.src = adhanSound().src;
+    previewAudio.src = soundSrc(adhanSound());
     try { previewAudio.currentTime = 0; } catch (e) {}
     const p = previewAudio.play(); if (p && p.catch) p.catch(() => {});
     previewTimer = setTimeout(stopPreview, 7000);
@@ -1751,7 +1757,7 @@ html.hide-prayers #prayers,html.hide-wx #wx,html.hide-hijri #hijri,html.hide-rcd
       if (snd.max > 60 && adhanActive) { clearTimeout(adhanFailsafe); adhanFailsafe = setTimeout(endAdhan, 8000); }
     };
     adhanAudio.onerror = chimeDone;
-    adhanAudio.src = snd.src;
+    adhanAudio.src = soundSrc(snd);
     try { adhanAudio.currentTime = 0; } catch (e) {}
     const p = adhanAudio.play();
     if (p && p.catch) p.catch(() => {          // sound blocked

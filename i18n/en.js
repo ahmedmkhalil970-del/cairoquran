@@ -108,7 +108,7 @@
     alertsBlocked: 'Alerts are blocked for this site. Allow them in your browser settings, then try again.',
     alertsAsk: 'Alerts are not allowed yet. Choose "Allow" when asked.', alertsFail: 'Could not turn alerts on right now. Check your connection and try again.',
     menuTitle: 'Menu', menuClose: 'Close menu', menuShow: 'Show on screen', menuSaved: 'Your choices are saved on this device',
-    mSound: 'Adhan sound', snd_chime: 'Tone', snd_takbir: 'Takbir only', snd_makkah: 'Makkah', snd_madinah: 'Madinah', snd_refaat: 'Sheikh Muhammad Rifat',
+    mSound: 'Adhan sound', snd_chime: 'Tone', snd_takbir: 'Takbir only', snd_makkah: 'Makkah', snd_madinah: 'Madinah', snd_refaat: 'Sheikh Muhammad Rifat', snd_abdulbaset: 'Sheikh Abdul Basit', snd_tablawi: 'Sheikh Al-Tablawi', snd_naqshbandi: 'Sheikh Al-Naqshbandi', snd_alafasy: 'Sheikh Mishary Alafasy',
     adhanTapPlay: 'Tap to play the adhan',
     mCity: 'City', mQibla: 'Qibla', mPhotos: 'Photo library', mAdhan: 'Adhan', mSleep: 'Sleep timer', mLang: 'Language',
     mOff: 'Off', mMinutes: function (n) { return n + ' min'; },
