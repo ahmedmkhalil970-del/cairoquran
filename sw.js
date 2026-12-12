@@ -23,11 +23,14 @@ self.addEventListener('push', e => {
     icon: 'icon-192.png', badge: 'icon-192.png', data: { url: './' },
   }));
 });
-// Tapping the alert opens the site, or brings an open one to the front.
+// Tapping a prayer alert opens the site (or brings an open one to the front) and plays the adhan sound
+// the visitor chose; the page receives the prayer as ?adhan=<prayer> or as a message.
 self.addEventListener('notificationclick', e => {
   e.notification.close();
+  const m = /^prayer-(fajr|dhuhr|asr|maghrib|isha)$/.exec(e.notification.tag || '');
+  const k = m ? m[1] : '';
   e.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(list => {
-    for (const c of list) if ('focus' in c) return c.focus();
-    return self.clients.openWindow ? self.clients.openWindow('./') : null;
+    for (const c of list) if ('focus' in c) { if (k) c.postMessage({ adhan: k }); return c.focus(); }
+    return self.clients.openWindow ? self.clients.openWindow(k ? './?adhan=' + k : './') : null;
   }));
 });
