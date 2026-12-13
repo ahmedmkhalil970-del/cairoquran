@@ -14,7 +14,7 @@
   var h = document.documentElement;
   h.lang = L; h.dir = L === 'ar' ? 'rtl' : 'ltr';
   if (typeof window.QuranTV === 'object' && window.QuranTV) h.classList.add('tv');   // the TV app: no Qibla, lighter menus
-  try { (localStorage.getItem('qtv-hide') || '').split(',').forEach(function (k) { if (/^(prayers|wx|hijri|rcd|place)$/.test(k)) h.classList.add('hide-' + k); }); } catch (e) {}   // what the visitor hid from the screen (side menu)
+  try { (localStorage.getItem('qtv-hide') || '').split(',').forEach(function (k) { if (/^(prayers|wx|hijri|rcd|place|country)$/.test(k)) h.classList.add('hide-' + k); }); } catch (e) {}   // what the visitor hid from the screen (side menu)
   if (L !== 'ar') h.className += ' i18n-wait';
   setTimeout(function () { h.className = h.className.replace(' i18n-wait', ''); }, 4000);   // never stay hidden
 })();
@@ -342,6 +342,13 @@ body.picker-open .ph.show,body.picker-open .scene{animation-play-state:paused}
 .place-where{flex:none;font-size:1vw;color:var(--ink-soft);white-space:nowrap}
 .place-fact{margin:.8vh 0 0;font-size:1.35vw;line-height:1.75;color:var(--ink)}
 .place-credit{margin-top:.8vh;font-size:.72vw;color:var(--ink-faint);direction:rtl}
+/* about the country: shown in the caption's place with some of its photos */
+.cty-facts{display:grid;grid-template-columns:1fr 1fr;gap:.5vh 1.4vw;margin:1vh 0 0;font-size:1.05vw;line-height:1.5}
+.cty-facts div{display:flex;gap:.5vw;min-width:0}.cty-facts dt{color:var(--ink-soft);flex:none}.cty-facts dd{margin:0;color:var(--ink);overflow-wrap:anywhere}
+.cty-known{display:flex;flex-wrap:wrap;gap:.6vh .5vw;margin:1.1vh 0 0;padding:0;list-style:none}
+.cty-known li{padding:.25vh .75vw;border:1px solid var(--edge);border-radius:2vw;font-size:1.02vw;line-height:1.5;color:var(--gold);background:rgba(8,10,24,.35)}
+.country .place-fact{margin-top:1.1vh;font-size:1.2vw;line-height:1.7}
+@media (max-width:700px){.cty-facts{font-size:2.9vw;gap:.2vh 3vw;margin-top:.5vh;line-height:1.45}.cty-facts div{gap:1.5vw}.cty-known{gap:.5vh 1.5vw;margin-top:.8vh}.cty-known li{font-size:2.8vw;padding:0 2vw;border-radius:5vw}.country .place-fact{font-size:3.2vw;line-height:1.6;margin-top:.8vh}}
 @media (max-width:700px){.place{width:auto;left:4vw;right:4vw;bottom:34vh}.place-name{font-size:5.5vw}.place-where{font-size:3vw}.place-fact{font-size:3.6vw}.place-credit{font-size:2.4vw}}
 @media (prefers-reduced-motion:reduce){.ph.show{animation:none}}
 
@@ -440,7 +447,7 @@ html[dir="ltr"] .sm-item b::after{content:"›"}
 .sm-item[aria-checked="true"] .sw::after{inset-inline-start:1.1em;background:#1a1410}
 .sm-note{margin:auto 0 0;padding-top:1vh;font-size:.75em;color:var(--ink-faint);text-align:center}
 /* What the visitor hid from the screen, and the buttons the menu replaces on the website */
-html.hide-prayers #prayers,html.hide-wx #wx,html.hide-hijri #hijri,html.hide-rcd #ramadanCd,html.hide-place #place{display:none!important}
+html.hide-prayers #prayers,html.hide-wx #wx,html.hide-hijri #hijri,html.hide-rcd #ramadanCd,html.hide-place #place,html.hide-country #country{display:none!important}
 #langBtn,.p-tools,html:not(.tv) #sleepBtn:not(.on){display:none!important}
 @media (max-width:700px){
   .brand-row{gap:2.4vw}
@@ -459,6 +466,12 @@ html.hide-prayers #prayers,html.hide-wx #wx,html.hide-hijri #hijri,html.hide-rcd
   <div class="place-top"><div class="place-name" id="placeName"></div><div class="place-where" id="placeWhere"></div></div>
   <p class="place-fact" id="placeFact"></p>
   <div class="place-credit" id="placeCredit"></div>
+</aside>
+<aside class="place country out" id="country" hidden aria-live="polite">
+  <div class="place-top"><div class="place-name" id="ctyName"></div><div class="place-where" id="ctyLabel" data-i18n="ctyAbout">عن البلد</div></div>
+  <dl class="cty-facts" id="ctyFacts"></dl>
+  <ul class="cty-known" id="ctyKnown"></ul>
+  <p class="place-fact" id="ctyPeople"></p>
 </aside>
 
 <aside class="follow out" id="follow" hidden aria-hidden="true">
@@ -527,6 +540,7 @@ html.hide-prayers #prayers,html.hide-wx #wx,html.hide-hijri #hijri,html.hide-rcd
     <button class="sm-item" type="button" role="switch" aria-checked="true" data-show="rcd"><span data-i18n="sRamadan">عدّاد رمضان</span><i class="sw" aria-hidden="true"></i></button>
     <button class="sm-item" type="button" role="switch" aria-checked="true" id="smAdhkar"><span data-i18n="sAdhkar">الأذكار</span><i class="sw" aria-hidden="true"></i></button>
     <button class="sm-item" type="button" role="switch" aria-checked="true" data-show="place"><span data-i18n="sCaption">نبذة الصورة</span><i class="sw" aria-hidden="true"></i></button>
+    <button class="sm-item" type="button" role="switch" aria-checked="true" data-show="country"><span data-i18n="sCountry">تعريف البلد</span><i class="sw" aria-hidden="true"></i></button>
   </div>
   <div class="sm-group web-only" id="smAlertsHead" data-i18n="alertsTitle" hidden>تنبيهات الصلاة على الهاتف</div>
   <div class="sm-list show alerts web-only" id="smAlerts" hidden>
@@ -679,8 +693,8 @@ html.hide-prayers #prayers,html.hide-wx #wx,html.hide-hijri #hijri,html.hide-rcd
 </div>
 
 <audio id="radio" preload="none"></audio>
-<script src="i18n/ar.js?v=7"></script>
-<script src="i18n/en.js?v=7"></script>
+<script src="i18n/ar.js?v=8"></script>
+<script src="i18n/en.js?v=8"></script>
 <script src="data/places.js?v=2"></script>
 
 <script>/* adhan-js 4.4.3 · MIT License · github.com/batoulapps/adhan-js */
@@ -1225,7 +1239,7 @@ html.hide-prayers #prayers,html.hide-wx #wx,html.hide-hijri #hijri,html.hide-rcd
   function cardsAbove() {
     const b = document.querySelector('.frame > .bottom'), wide = !(PHONE && PHONE.matches);
     const y = b && wide ? Math.round(innerHeight - b.getBoundingClientRect().top + innerHeight * 0.016) + 'px' : '';
-    ['place', 'follow'].forEach(id => { const el = $(id); if (el && el.style.bottom !== y) el.style.bottom = y; });
+    ['place', 'country', 'follow'].forEach(id => { const el = $(id); if (el && el.style.bottom !== y) el.style.bottom = y; });
   }
   function layoutFit() { verseFit(); cardsAbove(); }
   addEventListener('resize', () => { layoutFit(); pickerPos = null; });
@@ -1522,11 +1536,12 @@ html.hide-prayers #prayers,html.hide-wx #wx,html.hide-hijri #hijri,html.hide-rcd
   function setPhotoMode(on) {
     photoMode = on;
     $('photos').classList.toggle('on', on);
-    if (!on) $('place').classList.add('out');
+    if (!on) { $('place').classList.add('out'); hideCountry(); }
   }
   function showCaption(x) {
     const box = $('place');
     box.classList.add('out');
+    hideCountry(); planCountry(x);
     setTimeout(() => {
       const [name, where, fact] = placeText(x);
       $('placeName').textContent = name;
@@ -1536,6 +1551,73 @@ html.hide-prayers #prayers,html.hide-wx #wx,html.hide-hijri #hijri,html.hide-rcd
       box.classList.remove('out');
     }, photoMode ? 1700 : 0);
   }
+  /* ---------- About the country: a short card in the caption's place, with some of the country's photos ----------
+     It replaces the caption 20 s into a photo, until the next photo. At most one card every 3 minutes, and a country
+     at most once in 12 hours, so the photos stay the main thing. The texts (data/countries.js) load only when needed. */
+  const CTY_AFTER = 20000, CTY_GAP = 3 * 60e3, CTY_REPEAT = 12 * 3600e3;
+  let ctyTimer = 0, ctyLast = 0, ctySeen = {}, ctyLoading = false;
+  try { ctySeen = JSON.parse(localStorage.getItem('qtv-cty') || '{}') || {}; } catch (e) {}
+  function loadCountryInfo() {
+    if (window.COUNTRY_INFO || ctyLoading) return;
+    ctyLoading = true;
+    const s = document.createElement('script');
+    s.src = NATIVE ? 'data/countries.js' : 'data/countries.js?v=1';
+    s.onerror = () => { ctyLoading = false; };
+    document.head.appendChild(s);
+  }
+  function hideCountry() {
+    clearTimeout(ctyTimer);
+    const c = $('country'); if (c && !c.hidden) c.classList.add('out');
+  }
+  function planCountry(x) {
+    const now = Date.now();
+    if (!x || !x.c || screenHidden.has('country') || now - ctyLast < CTY_GAP || now - (ctySeen[x.c] || 0) < CTY_REPEAT) return;
+    loadCountryInfo();
+    ctyTimer = setTimeout(() => showCountry(x), CTY_AFTER);
+  }
+  function popText(n) {
+    const ar = LANG === 'ar', r = (v, d) => String(+v.toFixed(d));
+    let s;
+    if (n >= 1e9) s = r(n / 1e9, 1) + (ar ? ' مليار' : ' billion');
+    else if (n >= 1e6) s = r(n / 1e6, n < 1e7 ? 1 : 0) + (ar ? ' مليون' : ' million');
+    else if (n >= 1e4) s = Math.round(n / 1e3) + (ar ? ' ألف' : ',000');
+    else s = String(n >= 1000 ? Math.round(n / 100) * 100 : Math.round(n / 10) * 10);
+    return t('ctyAboutN', s);
+  }
+  function showCountry(x) {
+    const info = window.COUNTRY_INFO && window.COUNTRY_INFO[x.c];
+    if (!info || curPlace !== x || phase !== 'photos' || !photoMode || screenHidden.has('country') || menuOpen ||
+        (typeof adhanActive !== 'undefined' && adhanActive)) return;
+    const text = info[LANG] || info.en, i = LANG === 'ar' ? 0 : 1;
+    const dig = s => t('digits') ? String(s).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]) : String(s);
+    $('ctyName').textContent = countryLabel(x.c);
+    const rows = [['ctyCap', info.cap && info.cap[i]], ['ctyPop', dig(popText(info.pop))], ['ctyLang', info.lang && info.lang[i]], ['ctyCur', info.cur && info.cur[i]]];
+    const dl = $('ctyFacts'); dl.textContent = '';
+    rows.forEach(([k, v]) => {
+      if (!v) return;
+      const d = document.createElement('div'), dt = document.createElement('dt'), dd = document.createElement('dd');
+      dt.textContent = t(k); dd.textContent = v; d.append(dt, dd); dl.appendChild(d);
+    });
+    const ul = $('ctyKnown'); ul.textContent = '';
+    text.k.forEach(k => { const li = document.createElement('li'); li.textContent = dig(k); ul.appendChild(li); });
+    $('ctyPeople').textContent = dig(text.p);
+    $('place').classList.add('out');
+    const box = $('country'); box.hidden = false; void box.offsetWidth; box.classList.remove('out');
+    ctyLast = Date.now(); ctySeen[x.c] = ctyLast;
+    for (const k in ctySeen) if (ctyLast - ctySeen[k] > CTY_REPEAT) delete ctySeen[k];
+    try { localStorage.setItem('qtv-cty', JSON.stringify(ctySeen)); } catch (e) {}
+    cardsAbove(); fitCountry();
+  }
+  // small screens: if the card would reach the header, it drops the line about the people, then the last item
+  function fitCountry() {
+    const box = $('country'), head = document.querySelector('.frame > .top'), lis = $('ctyKnown').children;
+    $('ctyPeople').hidden = false; for (const li of lis) li.hidden = false;
+    if (!head) return;
+    const clear = () => box.getBoundingClientRect().top >= head.getBoundingClientRect().bottom + 6;
+    if (!clear()) $('ctyPeople').hidden = true;
+    for (let i = lis.length - 1; i >= 2 && !clear(); i--) lis[i].hidden = true;
+  }
+
   function startPhotoPhase() {
     clearTimeout(photoTimer);
     if (!PLACES.length) { startVersePhase(); return; }   // no photo list: verses only
@@ -2408,7 +2490,7 @@ html.hide-prayers #prayers,html.hide-wx #wx,html.hide-hijri #hijri,html.hide-rcd
      paint (<head>). The menu button itself can never be hidden. TV: the arrow toward the menu opens it, ▲▼ move, OK chooses,
      Back or the opposite arrow closes; OK outside the menu plays/pauses. */
   var menuOpen = false, pickerFrom = null;      // pickerFrom: the menu item that opened a list, focused again when it closes
-  const SHOW_KEYS = ['prayers', 'wx', 'hijri', 'rcd', 'place'];
+  const SHOW_KEYS = ['prayers', 'wx', 'hijri', 'rcd', 'place', 'country'];
   const screenHidden = new Set(SHOW_KEYS.filter(k => document.documentElement.classList.contains('hide-' + k)));
   function setSwitch(b, on) { if (b) b.setAttribute('aria-checked', on ? 'true' : 'false'); }
   function syncMenu() {

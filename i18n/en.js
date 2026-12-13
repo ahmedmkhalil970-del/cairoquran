@@ -110,6 +110,8 @@
     menuTitle: 'Menu', menuClose: 'Close menu', menuShow: 'Show on screen', menuSaved: 'Your choices are saved on this device',
     mSound: 'Adhan sound', snd_chime: 'Tone', snd_takbir: 'Takbir only', snd_makkah: 'Makkah', snd_madinah: 'Madinah', snd_refaat: 'Sheikh Muhammad Rifat', snd_abdulbaset: 'Sheikh Abdul Basit', snd_tablawi: 'Sheikh Al-Tablawi', snd_naqshbandi: 'Sheikh Al-Naqshbandi', snd_alafasy: 'Sheikh Mishary Alafasy',
     adhanTapPlay: 'Tap to play the adhan',
+    sCountry: 'About the country', ctyAbout: 'About the country', ctyCap: 'Capital', ctyPop: 'Population', ctyLang: 'Language', ctyCur: 'Currency',
+    ctyAboutN: function (s) { return 'about ' + s; },
     mCity: 'City', mQibla: 'Qibla', mPhotos: 'Photo library', mAdhan: 'Adhan', mSleep: 'Sleep timer', mLang: 'Language',
     mOff: 'Off', mMinutes: function (n) { return n + ' min'; },
     mPause: 'Pause', mPlay: 'Play', menuHintTv: '▲ ▼ to move · OK to select · Back to close',

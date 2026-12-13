@@ -55,6 +55,8 @@
     menuTitle: 'القائمة', menuClose: 'إغلاق القائمة', menuShow: 'الظاهر على الشاشة', menuSaved: 'تُحفظ اختياراتك على هذا الجهاز',
     mSound: 'صوت الأذان', snd_chime: 'نغمة', snd_takbir: 'تكبير فقط', snd_makkah: 'الحرم المكي', snd_madinah: 'المسجد النبوي', snd_refaat: 'الشيخ محمد رفعت', snd_abdulbaset: 'الشيخ عبد الباسط', snd_tablawi: 'الشيخ الطبلاوي', snd_naqshbandi: 'الشيخ النقشبندي', snd_alafasy: 'الشيخ مشاري العفاسي',
     adhanTapPlay: 'اضغط لتشغيل الأذان',
+    sCountry: 'تعريف البلد', ctyAbout: 'عن البلد', ctyCap: 'العاصمة', ctyPop: 'السكان', ctyLang: 'اللغة', ctyCur: 'العملة',
+    ctyAboutN: function (s) { return 'نحو ' + s; },
     mCity: 'المدينة', mQibla: 'القبلة', mPhotos: 'مكتبة الصور', mAdhan: 'الأذان', mSleep: 'المؤقّت', mLang: 'اللغة',
     mOff: 'متوقف', mMinutes: function (n) { return n + ' دقيقة'; },
     mPause: 'إيقاف مؤقت', mPlay: 'تشغيل', menuHintTv: '▲ ▼ للتنقل · OK للاختيار · Back للإغلاق',
