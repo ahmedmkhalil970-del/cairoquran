@@ -1705,19 +1705,31 @@ html.hide-prayers #prayers,html.hide-wx #wx,html.hide-hijri #hijri,html.hide-rcd
   try { ADHAN_SOUND = localStorage.getItem('qtv-adhan-sound') || 'chime'; } catch (e) {}
   function adhanSound() { return ADHAN_SOUNDS.find(x => x.id === ADHAN_SOUND) || ADHAN_SOUNDS[0]; }
   function soundName(id) { return t('snd_' + (id || adhanSound().id)); }
+  // Choosing a sound plays it in full. The radio pauses meanwhile (on the TV the stream would otherwise take the
+  // sound back after a moment) and comes back when the sound ends, or when the radio is started by hand.
   const previewAudio = new Audio(); previewAudio.preload = 'none';
-  let previewTimer = 0;
-  function stopPreview() { clearTimeout(previewTimer); try { previewAudio.pause(); } catch (e) {} }
-  function cycleSound() {                      // menu: next sound, with a short preview of it
+  let previewTimer = 0, previewResume = false;
+  function stopPreview(resume) {
+    clearTimeout(previewTimer);
+    try { previewAudio.pause(); } catch (e) {}
+    if (previewResume && resume !== false) { previewResume = false; start(); }
+    if (resume === false) previewResume = false;
+  }
+  previewAudio.onended = () => stopPreview();
+  previewAudio.onerror = () => stopPreview();
+  function cycleSound() {                      // menu: next sound, played in full
     const i = ADHAN_SOUNDS.indexOf(adhanSound());
     ADHAN_SOUND = ADHAN_SOUNDS[(i + 1) % ADHAN_SOUNDS.length].id;
     try { localStorage.setItem('qtv-adhan-sound', ADHAN_SOUND); } catch (e) {}
-    stopPreview();
+    clearTimeout(previewTimer);
+    try { previewAudio.pause(); } catch (e) {}
     if (adhanActive) return;
-    previewAudio.src = soundSrc(adhanSound());
+    const snd = adhanSound();
+    if (wantPlay) { previewResume = true; quietStop(); }
+    previewAudio.src = soundSrc(snd);
     try { previewAudio.currentTime = 0; } catch (e) {}
-    const p = previewAudio.play(); if (p && p.catch) p.catch(() => {});
-    previewTimer = setTimeout(stopPreview, 7000);
+    const p = previewAudio.play(); if (p && p.catch) p.catch(() => stopPreview());
+    previewTimer = setTimeout(stopPreview, snd.max * 1000);   // never keep the radio silent long
   }
   const ALERT_MS = 40000;                      // how long the notice stays on screen
   let ADHAN_ON = true;
@@ -1740,11 +1752,12 @@ html.hide-prayers #prayers,html.hide-wx #wx,html.hide-hijri #hijri,html.hide-rcd
   // fromAlert: opened by tapping a phone alert; if the browser blocks sound, the notice asks for a tap to play.
   function startAdhan(k, fromAlert) {
     if (adhanActive) return;
-    stopPreview();
+    const hadPreview = previewResume;
+    stopPreview(false);
     const snd = adhanSound();
     adhanActive = true; chimePlaying = true; adhanTap = false; adhanReturn = document.activeElement;
     if (window.followHide) window.followHide();
-    resumeAfterAdhan = wantPlay;
+    resumeAfterAdhan = wantPlay || hadPreview;
     if (wantPlay) quietStop();
     setStatus('idle', () => tk('st', 'prayerTime', pname(k)));
     adhanKey = k; $('adhanName').textContent = t('prayerOf', pname(k));
@@ -1824,6 +1837,7 @@ html.hide-prayers #prayers,html.hide-wx #wx,html.hide-hijri #hijri,html.hide-rcd
     b.setAttribute('aria-label', wantPlay ? t('stopAria') : t('playAria'));
   }
   function start() {
+    try { stopPreview(false); } catch (e) {}   // the radio takes over from a sound being tried in the menu
     wantPlay = true; everPlayed = true;
     $('gate').classList.add('hide');
     syncPlayBtn();
@@ -2423,7 +2437,7 @@ html.hide-prayers #prayers,html.hide-wx #wx,html.hide-hijri #hijri,html.hide-rcd
     if (next) { next.focus(); next.scrollIntoView({ block: 'nearest' }); }
   }
   function closeMenu() {
-    menuOpen = false; $('sideMenu').hidden = true; $('sideScrim').hidden = true; stopPreview();
+    menuOpen = false; $('sideMenu').hidden = true; $('sideScrim').hidden = true;
     $('menuBtn').setAttribute('aria-expanded', 'false'); $('menuBtn').focus();
   }
   // the key toward the side the menu opens from (Right in Arabic, Left in English); back=true gives the opposite key
