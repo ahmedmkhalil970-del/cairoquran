@@ -1,0 +1,25 @@
+# Basic country facts from Wikidata for the country cards (branch work only; nothing is published to the site).
+name: country-facts
+on:
+  push:
+    branches: ['claude/country-cards']
+    paths:
+      - '.github/countries/**'
+      - '.github/workflows/country-facts.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  facts:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 .github/countries/facts.py
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete country-facts -y --cleanup-tag -R "$GITHUB_REPOSITORY" || true
+          gh release create country-facts -R "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease \
+            --title "Country facts (${GITHUB_REF_NAME})" --notes "Wikidata facts for review, run ${GITHUB_RUN_ID}. Replaced on every run."
+          gh release upload country-facts -R "$GITHUB_REPOSITORY" out/*
