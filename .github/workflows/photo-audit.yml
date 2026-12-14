@@ -1,0 +1,40 @@
+# Audit of a group of ~100 photos added on a branch: contact sheets (review-NN.jpg, each photo labelled with its index,
+# country and key) and review-01.json (texts, author, licence, and what Commons reports now). Request: push
+# .github/photos/audit.txt with one photo path (p) per line. Results: pre-release "photo-audit", replaced on every run.
+name: photo-audit
+on:
+  push:
+    paths:
+      - '.github/photos/audit.txt'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: photo-audit-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pillow==11.0.0
+      - name: Draw the sheets
+        env:
+          ONLY_FILE: .github/photos/audit.txt
+          FIRST_SHEET: '1'
+          LAST_SHEET: '8'
+        run: python .github/photos/review.py
+      - name: Publish to the release photo-audit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete photo-audit -y --cleanup-tag -R "$GITHUB_REPOSITORY" || true
+          gh release create photo-audit -R "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease \
+            --title "Photo audit (${GITHUB_REF_NAME})" --notes "Audit sheets from run ${GITHUB_RUN_ID}. Replaced on every run."
+          gh release upload photo-audit review/* --clobber -R "$GITHUB_REPOSITORY"
