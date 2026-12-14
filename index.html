@@ -1552,10 +1552,11 @@ html.hide-prayers #prayers,html.hide-wx #wx,html.hide-hijri #hijri,html.hide-rcd
     }, photoMode ? 1700 : 0);
   }
   /* ---------- About the country: a short card in the caption's place, with some of the country's photos ----------
-     It replaces the caption 20 s into a photo, until the next photo. At most one card every 3 minutes, and a country
-     at most once in 12 hours, so the photos stay the main thing. The texts (data/countries.js) load only when needed. */
-  const CTY_AFTER = 20000, CTY_GAP = 3 * 60e3, CTY_REPEAT = 12 * 3600e3;
-  let ctyTimer = 0, ctyLast = 0, ctySeen = {}, ctyLoading = false;
+     It replaces the caption 20 s into a photo, until the next photo: one card every 10 photos (Ahmed's choice), and a
+     country at most once in 12 hours (if it was, the next photo's country takes its turn). The texts (data/countries.js)
+     load only when needed. */
+  const CTY_AFTER = 20000, CTY_EVERY = 10, CTY_REPEAT = 12 * 3600e3;
+  let ctyTimer = 0, ctyLast = 0, ctyPhotos = 0, ctyLastAt = 0, ctySeen = {}, ctyLoading = false;
   try { ctySeen = JSON.parse(localStorage.getItem('qtv-cty') || '{}') || {}; } catch (e) {}
   function loadCountryInfo() {
     if (window.COUNTRY_INFO || ctyLoading) return;
@@ -1570,9 +1571,10 @@ html.hide-prayers #prayers,html.hide-wx #wx,html.hide-hijri #hijri,html.hide-rcd
     const c = $('country'); if (c && !c.hidden) c.classList.add('out');
   }
   function planCountry(x) {
-    const now = Date.now();
-    if (!x || !x.c || screenHidden.has('country') || now - ctyLast < CTY_GAP || now - (ctySeen[x.c] || 0) < CTY_REPEAT) return;
-    loadCountryInfo();
+    if (!x) return;
+    ctyPhotos++;
+    if (ctyPhotos - ctyLastAt >= CTY_EVERY - 1) loadCountryInfo();   // fetch the texts one photo ahead
+    if (!x.c || screenHidden.has('country') || ctyPhotos - ctyLastAt < CTY_EVERY || Date.now() - (ctySeen[x.c] || 0) < CTY_REPEAT) return;
     ctyTimer = setTimeout(() => showCountry(x), CTY_AFTER);
   }
   function popText(n) {
@@ -1603,7 +1605,7 @@ html.hide-prayers #prayers,html.hide-wx #wx,html.hide-hijri #hijri,html.hide-rcd
     $('ctyPeople').textContent = dig(text.p);
     $('place').classList.add('out');
     const box = $('country'); box.hidden = false; void box.offsetWidth; box.classList.remove('out');
-    ctyLast = Date.now(); ctySeen[x.c] = ctyLast;
+    ctyLast = Date.now(); ctyLastAt = ctyPhotos; ctySeen[x.c] = ctyLast;
     for (const k in ctySeen) if (ctyLast - ctySeen[k] > CTY_REPEAT) delete ctySeen[k];
     try { localStorage.setItem('qtv-cty', JSON.stringify(ctySeen)); } catch (e) {}
     cardsAbove(); fitCountry();
