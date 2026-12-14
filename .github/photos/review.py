@@ -38,6 +38,9 @@ main = entries(subprocess.run(['git', 'show', 'origin/main:data/places.js'], cap
 cur = entries(open('data/places.js', encoding='utf-8').read())
 old = {e['p'] for e in main}
 new = [(i, e) for i, e in enumerate(cur) if e['p'] not in old]
+if os.environ.get('ONLY_FILE'):   # audit: only the photos listed (one path p per line)
+    want = {l.strip() for l in open(os.environ['ONLY_FILE'], encoding='utf-8') if l.strip()}
+    new = [(i, e) for i, e in new if e['p'] in want]
 os.makedirs(OUT, exist_ok=True)
 info = {}
 FIRST, LAST = int(os.environ.get('FIRST_SHEET', '1')), int(os.environ.get('LAST_SHEET', '999'))
