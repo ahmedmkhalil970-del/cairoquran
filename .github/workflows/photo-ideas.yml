@@ -24,10 +24,14 @@ jobs:
           python-version: '3.12'
       - run: pip install pillow==11.0.0
       - name: Place ideas from Wikidata
+        timeout-minutes: 25
         run: python3 .github/photos/ideas.py
       - name: The ideas as request lines
         run: python3 .github/photos/ideas_request.py
       - name: Candidate photos for every idea
+        timeout-minutes: 55
+        env:
+          BUDGET_MIN: '40'   # searching stops after 40 minutes; what was found is published
         run: python3 .github/photos/candidates.py out/request.tsv
       - name: Publish (photo-candidates)
         env:

@@ -4,6 +4,7 @@
 # country code per line, optionally "XX 15" for how many ideas). Writes out/ideas.tsv: c, qid, English label,
 # Arabic label, Commons category, sitelinks, kind.
 import json, os, re, subprocess, time, urllib.parse, urllib.request
+from concurrent.futures import ThreadPoolExecutor
 
 UA = 'CairoQuranPhotoIdeas/1.0 (slideshow place ideas; github.com/' + os.environ.get('GITHUB_REPOSITORY', 'cairoquran') + ')'
 API = 'https://www.wikidata.org/w/api.php'
@@ -40,21 +41,22 @@ os.makedirs('out', exist_ok=True)
 out = ['c\tqid\ten\tar\tcategory\tsitelinks\tkind']
 cls_kind = {q: k for q, k in KINDS.items() if k not in SKIP}
 PER_KIND = 4   # at most this many ideas of one kind per country, for variety (islands: 2)
-for row in lines:
+def country_ideas(row):
+    res_lines = []
     cc, n = row[0].upper(), int(row[1]) if len(row) > 1 else 50
     try:
         hit = api(action='query', list='search', srsearch='haswbstatement:P297=' + cc, srlimit=1)['query']['search']
         country = hit[0]['title'] if hit else None
     except Exception as e:
-        print('failed', cc, e); continue
-    if not country: print('no country item', cc); continue
+        print('failed', cc, e); return res_lines
+    if not country: print('no country item', cc); return res_lines
     ors = '|'.join('P31=' + q for q in cls_kind)
     try:
         res = api(action='query', list='search', srlimit=500, srsort='incoming_links_desc', srprop='',
                   srsearch='haswbstatement:P17=%s haswbstatement:"%s" haswbstatement:P18 haswbstatement:P373' % (country, ors))
         ids = [x['title'] for x in res['query']['search']]
     except Exception as e:
-        print('failed', cc, e); continue
+        print('failed', cc, e); return res_lines
     found = []
     for i in range(0, len(ids), 50):
         ents = api(action='wbgetentities', ids='|'.join(ids[i:i + 50]), props='labels|claims|sitelinks', languages='en|ar')['entities']
@@ -73,10 +75,17 @@ for row in lines:
         if not en or not cat or per.get(kind, 0) >= (2 if kind == 'island' else PER_KIND): continue
         if norm(en) in have or any(norm(en) in h or h in norm(en) for h in have if len(h) > 6): continue
         per[kind] = per.get(kind, 0) + 1
-        out.append('\t'.join([cc, qid, en, ar, cat, str(links), kind]))
+        res_lines.append('\t'.join([cc, qid, en, ar, cat, str(links), kind]))
         kept += 1
         if kept >= n: break
-    print(cc, country, len(ids), 'found,', kept, 'new', per)
-    time.sleep(2)
+    print(cc, country, len(ids), 'found,', kept, 'new', per, flush=True)
+    return res_lines
+def safe(row):
+    try: return country_ideas(row)
+    except Exception as e: print('failed', row, e, flush=True); return []
+t0 = time.time()
+with ThreadPoolExecutor(3) as ex:   # three countries at once; results kept in the order asked
+    for ls in ex.map(safe, lines): out.extend(ls)
+print('ideas gathered in %d s' % (time.time() - t0))
 open('out/ideas.tsv', 'w', encoding='utf-8').write('\n'.join(out) + '\n')
 print('ideas', len(out) - 1)
