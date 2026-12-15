@@ -32,27 +32,36 @@ lines = [l.split() for l in open('.github/photos/ideas.txt', encoding='utf-8') i
 os.makedirs('out', exist_ok=True)
 out = ['c\tqid\ten\tar\tcategory\tsitelinks\tkind']
 vals = ' '.join('wd:' + q for q, k in KINDS.items() if k not in SKIP)
-for row in lines:
-    cc, n = row[0].upper(), int(row[1]) if len(row) > 1 else 50
-    q = '''SELECT ?item ?en ?ar ?cat ?links ?cls WHERE {
-      ?country wdt:P297 "%s" . ?item wdt:P17 ?country ; wdt:P373 ?cat ; wdt:P18 ?img ; wdt:P31 ?cls ; wikibase:sitelinks ?links .
-      VALUES ?cls { %s }
+# The Wikidata query service may allow only one query a minute: a few countries per query, and a pause between them.
+want = {r[0].upper(): (int(r[1]) if len(r) > 1 else 50) for r in lines}
+codes = list(want)
+for g in range(0, len(codes), 6):
+    group = codes[g:g + 6]
+    q = '''SELECT ?code ?item ?en ?ar ?cat ?links ?cls WHERE {
+      VALUES ?code { %s } ?country wdt:P297 ?code . ?item wdt:P17 ?country ; wdt:P373 ?cat ; wdt:P18 ?img ; wikibase:sitelinks ?links .
+      { ?item wdt:P31 ?cls . VALUES ?cls { %s } } UNION { ?item wdt:P1435 ?heritage . BIND(wd:Q0 AS ?cls) }
+      FILTER(?links >= 2)
       OPTIONAL { ?item rdfs:label ?en FILTER(lang(?en)="en") } OPTIONAL { ?item rdfs:label ?ar FILTER(lang(?ar)="ar") }
-    } ORDER BY DESC(?links) LIMIT %d''' % (cc, vals, n * 3)
-    try:
-        rows = json.loads(get('https://query.wikidata.org/sparql?format=json&query=' + urllib.parse.quote(q)))['results']['bindings']
-    except Exception as e:
-        print('failed', cc, e); continue
-    seen, kept = set(), 0
+    } ORDER BY DESC(?links) LIMIT 6000''' % (' '.join('"%s"' % c for c in group), vals)
+    rows = None
+    for attempt in range(4):
+        try:
+            rows = json.loads(get('https://query.wikidata.org/sparql?format=json&query=' + urllib.parse.quote(q), tries=1))['results']['bindings']
+            break
+        except Exception as e:
+            print('retry', group, e); time.sleep(70)
+    if rows is None: print('failed', group); continue
+    seen, kept = set(), {c: 0 for c in group}
     for r in rows:
         v = lambda k: r[k]['value'] if k in r else ''
-        qid, en = v('item').rsplit('/', 1)[-1], v('en')
-        if qid in seen or not en or norm(en) in have or any(norm(en) in h or h in norm(en) for h in have if len(h) > 6): continue
+        cc, qid, en = v('code'), v('item').rsplit('/', 1)[-1], v('en')
+        if qid in seen or not en or kept[cc] >= want[cc]: continue
+        if norm(en) in have or any(norm(en) in h or h in norm(en) for h in have if len(h) > 6): continue
         seen.add(qid)
-        out.append('\t'.join([cc, qid, en, v('ar'), v('cat'), v('links'), KINDS.get(v('cls').rsplit('/', 1)[-1], '')]))
-        kept += 1
-        if kept >= n: break
-    print(cc, len(rows), 'found,', kept, 'new')
-    time.sleep(2)
+        kind = KINDS.get(v('cls').rsplit('/', 1)[-1], 'heritage')
+        out.append('\t'.join([cc, qid, en, v('ar'), v('cat'), v('links'), kind]))
+        kept[cc] += 1
+    print(group, len(rows), 'found,', kept)
+    time.sleep(65)
 open('out/ideas.tsv', 'w', encoding='utf-8').write('\n'.join(out) + '\n')
 print('ideas', len(out) - 1)
