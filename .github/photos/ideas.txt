@@ -1,5 +1,2 @@
-EG 15
-MA 15
-PK 15
-FR 15
-IT 15
+SA 8
+TR 8
