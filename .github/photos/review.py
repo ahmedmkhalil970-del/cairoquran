@@ -56,7 +56,7 @@ for k in range(0, len(titles), 20):
         t = norm.get(pg['title'], pg['title'])[5:]
         ii = (pg.get('imageinfo') or [{}])[0]; m = ii.get('extmetadata') or {}
         txt = lambda v: re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', '', (m.get(v) or {}).get('value', ''))).strip()
-        info[t] = {'thumb': ii.get('thumburl'), 'missing': 'missing' in pg, 'w': ii.get('width'), 'by': txt('Artist')[:100], 'lic': txt('LicenseShortName')}
+        info[t.replace('_', ' ')] = {'thumb': ii.get('thumburl'), 'missing': 'missing' in pg, 'w': ii.get('width'), 'by': txt('Artist')[:100], 'lic': txt('LicenseShortName')}
     time.sleep(3)
 rows = []
 for i, e in new:

@@ -1,0 +1,28 @@
+# Place ideas per country from Wikidata (landmarks with a photo and a Commons category), for the photo batches.
+# Request: push .github/photos/ideas.txt (country codes). Result: out/ideas.tsv in the pre-release "photo-ideas".
+name: photo-ideas
+on:
+  push:
+    paths:
+      - '.github/photos/ideas.txt'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: photo-ideas-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  ideas:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 .github/photos/ideas.py
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name == 'claude/photos-test' && 'photo-ideas-test' || 'photo-ideas' }}
+        run: |
+          gh release delete "$TAG" -y --cleanup-tag -R "$GITHUB_REPOSITORY" || true
+          gh release create "$TAG" -R "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease \
+            --title "Photo ideas (${GITHUB_REF_NAME})" --notes "Place ideas from run ${GITHUB_RUN_ID}. Replaced on every run."
+          gh release upload "$TAG" out/ideas.tsv --clobber -R "$GITHUB_REPOSITORY"

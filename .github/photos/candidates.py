@@ -1,6 +1,8 @@
 # Candidate photos for the slideshow, found on Wikimedia Commons without anyone's computer.
-# Reads .github/photos/request.tsv (one place per line: c, k, q, en_where, ar_name, ar_where, ar_fact, en_fact),
-# searches Commons for each query q, keeps free-licensed landscape photos at least 1600 px wide, and writes to out/:
+# Reads .github/photos/request.tsv (one place per line: c, k, q, en_where, ar_name, ar_where, ar_fact, en_fact, and an
+# optional 9th column: the place's Commons category, e.g. from photo-ideas), looks for photos in that category first,
+# then searches Commons for q, then for the place name k, then in the category Wikidata gives for k; keeps free-licensed
+# landscape photos at least 1600 px wide, and writes to out/:
 #   candidates.json  every place with its numbered candidates (title, size, author, licence, thumbnail)
 #   sheet-NN.jpg     contact sheets: 4 places per sheet, 6 candidates each (24 per sheet), numbered "row.letter"
 # Picking is done by eye from the sheets; the chosen "row.letter" lines then become entries in data/places.js.
@@ -33,12 +35,19 @@ def get(url, tries=6):
 def text(v):
     return html.unescape(re.sub(r'<[^>]+>', '', v or '')).strip()
 
-def search(q):
-    p = {'action': 'query', 'format': 'json', 'generator': 'search', 'gsrsearch': q + ' filetype:bitmap', 'gsrnamespace': 6,
-         'gsrlimit': 30, 'prop': 'imageinfo', 'iiprop': 'url|size|mime|extmetadata', 'iiurlwidth': 330,
-         'iiextmetadatafilter': 'Artist|LicenseShortName|Credit'}
+def search(q, cat=None):
+    if cat:   # the files of a Commons category (the place's own photos, so they rarely show another place)
+        p = {'action': 'query', 'format': 'json', 'generator': 'categorymembers', 'gcmtitle': 'Category:' + cat, 'gcmtype': 'file',
+             'gcmlimit': 100, 'prop': 'imageinfo', 'iiprop': 'url|size|mime|extmetadata', 'iiurlwidth': 330,
+             'iiextmetadatafilter': 'Artist|LicenseShortName|Credit'}
+    else:
+        p = {'action': 'query', 'format': 'json', 'generator': 'search', 'gsrsearch': q + ' filetype:bitmap', 'gsrnamespace': 6,
+             'gsrlimit': 50, 'prop': 'imageinfo', 'iiprop': 'url|size|mime|extmetadata', 'iiurlwidth': 330,
+             'iiextmetadatafilter': 'Artist|LicenseShortName|Credit'}
     d = json.loads(get(API + '?' + urllib.parse.urlencode(p)))
     pages = sorted((d.get('query') or {}).get('pages', {}).values(), key=lambda x: x.get('index', 0))
+    if cat:   # largest photos first: in a category they come in name order
+        pages.sort(key=lambda x: -((x.get('imageinfo') or [{}])[0].get('width', 0) or 0))
     out = []
     for pg in pages:
         ii = (pg.get('imageinfo') or [{}])[0]
@@ -51,6 +60,19 @@ def search(q):
         out.append({'title': pg['title'][5:], 'w': w, 'h': h, 'by': re.sub(r'\s+', ' ', by)[:80], 'lic': lic, 'thumb': ii.get('thumburl')})
         if len(out) == PER_PLACE: break
     return out
+
+WD = 'https://www.wikidata.org/w/api.php'
+def wikidata_category(k, country):
+    """The Commons category Wikidata records (P373) for the place named k, if its description names the country."""
+    d = json.loads(get(WD + '?' + urllib.parse.urlencode({'action': 'wbsearchentities', 'format': 'json', 'language': 'en',
+                                                          'type': 'item', 'limit': 7, 'search': k})))
+    for hit in d.get('search', []):
+        desc = (hit.get('description') or '') + ' ' + (hit.get('label') or '')
+        if country and country.lower() not in desc.lower(): continue
+        e = json.loads(get(WD + '?' + urllib.parse.urlencode({'action': 'wbgetentities', 'format': 'json', 'ids': hit['id'], 'props': 'claims'})))
+        cl = (e.get('entities', {}).get(hit['id'], {}).get('claims') or {}).get('P373') or []
+        if cl: return cl[0]['mainsnak']['datavalue']['value']
+    return None
 
 def font(size):
     for f in ('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf', '/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf'):
@@ -91,13 +113,19 @@ def main():
     places = []
     for i, r in enumerate(rows):
         c, k, q = r[0], r[1], r[2]
-        try: cands = search(q)
-        except Exception as e: print('search failed', i, q, e); cands = []
-        if len(cands) < 3 and k.lower() != q.lower():          # a narrow query found little: try the place name alone
-            try:
-                seen = {x['title'] for x in cands}
-                cands += [x for x in search(k) if x['title'] not in seen][:PER_PLACE - len(cands)]
-            except Exception as e: print('search failed', i, k, e)
+        cat = r[8].strip() if len(r) > 8 and r[8].strip() else None
+        country = (r[3].split('·')[-1].strip() if len(r) > 3 else '')
+        cands, seen = [], set()
+        def add(found):
+            for x in found:
+                if x['title'] not in seen and len(cands) < PER_PLACE: seen.add(x['title']); cands.append(x)
+        steps = [('category', lambda: search(None, cat) if cat else [])]
+        steps += [('query', lambda: search(q)), ('name', lambda: search(k) if k.lower() != q.lower() else [])]
+        steps += [('wikidata', lambda: (lambda w: search(None, w) if w and w != cat else [])(wikidata_category(k, country)))]
+        for name, fn in steps:
+            if len(cands) >= 4: break          # enough to choose from
+            try: add(fn())
+            except Exception as e: print('search failed', i, name, k, e)
         print('%3d %-3s %-40s %d' % (i, c, q[:40], len(cands)))
         places.append({'row': i, 'c': c, 'k': k, 'q': q, 'candidates': cands})
         time.sleep(2)
