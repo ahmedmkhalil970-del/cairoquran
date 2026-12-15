@@ -1,5 +1,7 @@
-# Place ideas per country from Wikidata (landmarks with a photo and a Commons category), for the photo batches.
-# Request: push .github/photos/ideas.txt (country codes). Result: out/ideas.tsv in the pre-release "photo-ideas".
+# One step for a photo batch: place ideas per country from Wikidata (landmarks with a photo and a Commons category),
+# then candidate photos for every idea, searched first in the place's own Commons category. Request: push
+# .github/photos/ideas.txt (country codes, e.g. "EG 15"). Results, in the pre-release "photo-candidates":
+# ideas.tsv, request.tsv (the ideas as request lines), candidates.json and the contact sheets sheet-NN.jpg.
 name: photo-ideas
 on:
   push:
@@ -12,17 +14,26 @@ concurrency:
   group: photo-ideas-${{ github.ref }}
   cancel-in-progress: true
 jobs:
-  ideas:
+  gather:
     runs-on: ubuntu-24.04
-    timeout-minutes: 70
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
-      - run: python3 .github/photos/ideas.py
-      - env:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pillow==11.0.0
+      - name: Place ideas from Wikidata
+        run: python3 .github/photos/ideas.py
+      - name: The ideas as request lines
+        run: python3 .github/photos/ideas_request.py
+      - name: Candidate photos for every idea
+        run: python3 .github/photos/candidates.py out/request.tsv
+      - name: Publish (photo-candidates)
+        env:
           GH_TOKEN: ${{ github.token }}
-          TAG: ${{ github.ref_name == 'claude/photos-test' && 'photo-ideas-test' || 'photo-ideas' }}
+          TAG: ${{ github.ref_name == 'claude/photos-test' && 'photo-candidates-test' || 'photo-candidates' }}
         run: |
           gh release delete "$TAG" -y --cleanup-tag -R "$GITHUB_REPOSITORY" || true
-          gh release create "$TAG" -R "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease \
-            --title "Photo ideas (${GITHUB_REF_NAME})" --notes "Place ideas from run ${GITHUB_RUN_ID}. Replaced on every run."
-          gh release upload "$TAG" out/ideas.tsv --clobber -R "$GITHUB_REPOSITORY"
+          gh release create "$TAG" out/* -R "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease \
+            --title "Photo candidates from ideas (${GITHUB_REF_NAME})" --notes "Ideas, request lines, candidates.json and contact sheets from run ${GITHUB_RUN_ID}. Replaced on every run."
