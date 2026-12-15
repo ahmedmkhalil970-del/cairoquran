@@ -48,7 +48,7 @@ def country_ideas(row):
         hit = api(action='query', list='search', srsearch='haswbstatement:P297=' + cc, srlimit=1)['query']['search']
         country = hit[0]['title'] if hit else None
     except Exception as e:
-        print('failed', cc, e); return res_lines
+        raise
     if not country: print('no country item', cc); return res_lines
     ors = '|'.join('P31=' + q for q in cls_kind)
     try:
@@ -56,7 +56,7 @@ def country_ideas(row):
                   srsearch='haswbstatement:P17=%s haswbstatement:"%s" haswbstatement:P18 haswbstatement:P373' % (country, ors))
         ids = [x['title'] for x in res['query']['search']]
     except Exception as e:
-        print('failed', cc, e); return res_lines
+        raise
     found = []
     for i in range(0, len(ids), 50):
         ents = api(action='wbgetentities', ids='|'.join(ids[i:i + 50]), props='labels|claims|sitelinks', languages='en|ar')['entities']
@@ -80,12 +80,17 @@ def country_ideas(row):
         if kept >= n: break
     print(cc, country, len(ids), 'found,', kept, 'new', per, flush=True)
     return res_lines
+failed = []
 def safe(row):
     try: return country_ideas(row)
-    except Exception as e: print('failed', row, e, flush=True); return []
+    except Exception as e: print('failed', row, e, flush=True); failed.append(row[0]); return None
 t0 = time.time()
 with ThreadPoolExecutor(3) as ex:   # three countries at once; results kept in the order asked
-    for ls in ex.map(safe, lines): out.extend(ls)
+    got = list(ex.map(safe, lines))
+for k, row in enumerate(lines):     # a second try, one at a time, for countries refused (usually HTTP 429)
+    if got[k] is None:
+        time.sleep(20); got[k] = safe(row) or []
+for ls in got: out.extend(ls)
 print('ideas gathered in %d s' % (time.time() - t0))
 open('out/ideas.tsv', 'w', encoding='utf-8').write('\n'.join(out) + '\n')
 print('ideas', len(out) - 1)

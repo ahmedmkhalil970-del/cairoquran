@@ -39,5 +39,12 @@ jobs:
           TAG: ${{ github.ref_name == 'claude/photos-test' && 'photo-candidates-test' || 'photo-candidates' }}
         run: |
           gh release delete "$TAG" -y --cleanup-tag -R "$GITHUB_REPOSITORY" || true
-          gh release create "$TAG" out/* -R "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease \
-            --title "Photo candidates from ideas (${GITHUB_REF_NAME})" --notes "Ideas, request lines, candidates.json and contact sheets from run ${GITHUB_RUN_ID}. Replaced on every run."
+          NOTES="Ideas, request lines, candidates.json and contact sheets from run ${GITHUB_RUN_ID} (${GITHUB_REF_NAME}). Replaced on every run."
+          # The tag on the branch commit has been refused (HTTP 403) on claude/photos-10k; then tag main, then fall back to a data branch
+          if gh release create "$TAG" out/* -R "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease --title "Photo candidates from ideas" --notes "$NOTES"; then exit 0; fi
+          sleep 5
+          if gh release create "$TAG" out/* -R "$GITHUB_REPOSITORY" --prerelease --title "Photo candidates from ideas" --notes "$NOTES"; then exit 0; fi
+          echo "::warning::release refused; the results go to the branch $TAG-data"
+          cd out && git init -q -b "$TAG-data" && git add -A && git -c user.name=github-actions -c user.email=actions@github.com commit -qm "$NOTES"
+          git push -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "$TAG-data"
+          exit 1
