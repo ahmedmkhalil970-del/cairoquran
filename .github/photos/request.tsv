@@ -1,134 +1,89 @@
-MA	Jorf El Yahoudi	Ouarzazate El Mansour Eddahbi reservoir Morocco	Drâa-Tafilalet · Morocco	سد المنصور الذهبي	ورزازات · المغرب	بحيرة سد كبيرة تحيط بها هضاب قاحلة قرب ورزازات.	A large reservoir framed by arid hills near Ouarzazate.
-DZ	Hammam Debagh	Hammam Meskhoutine waterfall Guelma Algeria	Guelma · Algeria	حمام دباغ	قالمة · الجزائر	شلال من الترسبات الكلسية كوّنته ينابيع حارة.	A cascade of limestone deposits formed by hot springs.
-DZ	Sefar	Tassili rock forest Sefar Algeria	Djanet · Algeria	سيفار	جانت · الجزائر	غابة من الصخور في طاسيلي تضم رسوماً صخرية قديمة.	A forest of rock in the Tassili with ancient rock art.
-TN	Jebil National Park	Jebil desert dunes Tunisia	Kebili · Tunisia	صحراء جبيل	قبلي · تونس	كثبان رملية واسعة في جنوب تونس.	Wide sand dunes in southern Tunisia.
-OM	Jebel Harim	Jebel Harim Musandam Oman	Musandam · Oman	جبل حارم	مسندم · عُمان	أعلى قمم مسندم، وتشرف على أودية عميقة.	The highest peak of Musandam, overlooking deep valleys.
-OM	Al Ayjah	Al Ayjah Sur watchtowers Oman	Sur · Oman	العيجة	صور · عُمان	بلدة ساحلية ببيوت بيضاء وأبراج مراقبة على خور صور.	A coastal town of white houses and watchtowers on Sur's lagoon.
-OM	Sharqiya Sugar Dunes	Al Khaluf white sands Oman	Al Wusta · Oman	رمال الخلوف البيضاء	الوسطى · عُمان	كثبان بيضاء ناعمة تمتد حتى بحر العرب.	Soft white dunes reaching the Arabian Sea.
-SA	Al Lith Coast	Al Uqair castle Saudi Arabia	Eastern Province · Saudi Arabia	ميناء العقير	المنطقة الشرقية · السعودية	ميناء تاريخي على الخليج العربي تحفظ مبانيه طابع المنطقة.	A historic Gulf port whose buildings keep the region's character.
-TR	Great Mosque of Erzurum	Cifte Minareli Medrese Erzurum	Erzurum · Türkiye	المدرسة ذات المئذنتين	أرضروم · تركيا	مدرسة سلجوقية بمئذنتين مزخرفتين.	A Seljuk college with two ornamented minarets.
-TR	Lake Cildir	Lake Cildir Turkey	Ardahan · Türkiye	بحيرة تشلدر	أرداهان · تركيا	بحيرة مرتفعة في أقصى الشمال الشرقي تتجمد شتاءً.	A high lake in the far northeast that freezes in winter.
-TR	Karagol Borcka	Borcka Karagol lake Artvin	Artvin · Türkiye	البحيرة السوداء في بورتشكا	أرتفين · تركيا	بحيرة تحتضنها غابات كثيفة في جبال أرتفين.	A lake embraced by dense forest in the Artvin mountains.
-TR	Savsat Karagol	Savsat Karagol Artvin	Artvin · Türkiye	بحيرة شافشات	أرتفين · تركيا	بحيرة صغيرة بين غابات الصنوبر.	A small lake among pine forests.
-TR	Koprulu Canyon	Koprulu Canyon Turkey river	Antalya · Türkiye	أخدود كوبرولو	أنطاليا · تركيا	أخدود يجري فيه نهر فيروزي تعلوه جسور رومانية.	A canyon with a turquoise river spanned by Roman bridges.
-IR	Latun Waterfall	Latun waterfall Gilan Iran	Gilan · Iran	شلال لاتون	كيلان · إيران	شلال مرتفع وسط غابات كيلان.	A tall waterfall amid the forests of Gilan.
-IR	Masjed-e Jame Kerman	Jameh Mosque of Kerman	Kerman · Iran	المسجد الجامع في كرمان	كرمان · إيران	مسجد تاريخي تزينه بلاطات زرقاء.	A historic mosque adorned with blue tilework.
-PK	Sheikh Zayed Gwadar	Gwadar hammerhead coast Pakistan	Balochistan · Pakistan	ساحل جوادر	بلوشستان · باكستان	مدينة ساحلية يمتد بينها وبين البحر لسان صخري.	A coastal town beside a rocky headland on the sea.
-IN	Phugtal Monastery	Zanskar valley river Ladakh	Ladakh · India	وادي زانسكار	لداخ · الهند	وادٍ جبلي ناءٍ يجري فيه نهر بين قمم شاهقة.	A remote mountain valley with a river among high peaks.
-IN	Cheraman Juma Mosque	Cheraman Juma Mosque Kodungallur	Kerala · India	مسجد تشيرامان	كيرلا · الهند	من أقدم مساجد الهند، بعمارة محلية من كيرلا.	One of India's oldest mosques, in Kerala's local style.
-YT	Dziani Dzaha	Dziani Dzaha crater lake Mayotte	Petite-Terre · Mayotte	بحيرة دزياني دزاها	الجزيرة الصغرى · مايوت	بحيرة خضراء في فوهة بركانية.	A green lake in a volcanic crater.
-ES	Castle of Banos de la Encina	Castillo de Zorita de los Canes	Guadalajara · Spain	حصن صوريتا	وادي الحجارة · إسبانيا	حصن أندلسي الأصل على تل فوق نهر تاجة.	A castle of Andalusi origin above the Tagus.
-ES	Sierra Nevada	Sierra Nevada Spain Mulhacen landscape	Granada · Spain	جبال سييرا نيفادا	غرناطة · إسبانيا	سلسلة جبلية تضم أعلى قمة في البر الإسباني.	A range holding mainland Spain's highest summit.
-IT	Favara Castle Palermo	Castello della Cuba Palermo	Sicily · Italy	قصر القُبّة	صقلية · إيطاليا	قصر من العهد النورماني بطراز متأثر بالعمارة الإسلامية.	A Norman-era palace shaped by Islamic architecture.
-DE	Konigstein Fortress	Festung Königstein Elbe	Saxony · Germany	حصن كونيغشتاين	ساكسونيا · ألمانيا	حصن ضخم على هضبة صخرية فوق نهر إلبه.	A huge fortress on a rock plateau above the Elbe.
-FR	Josselin Castle	Château de Josselin	Brittany · France	قلعة جوسلان	بريتاني · فرنسا	قلعة بأبراج مخروطية على ضفة قناة.	A castle of conical towers on a canal.
-FR	Conques	Conques Aveyron village	Aveyron · France	كونك	أفيرون · فرنسا	قرية حجرية من العصور الوسطى في وادٍ أخضر.	A medieval stone village in a green valley.
-FR	Eguisheim	Eguisheim village Alsace	Alsace · France	إيغيسهايم	الألزاس · فرنسا	قرية ببيوت خشبية ملونة وأزقة دائرية.	A village of colourful timbered houses and circular lanes.
-IT	Sorapis	Lago di Sorapis	Veneto · Italy	بحيرة سورابيس	الدولوميت · إيطاليا	بحيرة بلون الحليب الأزرق تحت قمم صخرية.	A milky-blue lake beneath rocky peaks.
-IT	Castello di Fenis	Castello di Fénis	Aosta Valley · Italy	قلعة فينيس	وادي أوستا · إيطاليا	قلعة بأسوار مزدوجة وأبراج عديدة.	A castle with double walls and many towers.
-IT	Tropea	Tropea Santa Maria dell'Isola	Calabria · Italy	تروبيا	كالابريا · إيطاليا	بلدة على جرف فوق شاطئ فيروزي.	A clifftop town above a turquoise beach.
-IT	Rocca Calascio	Rocca Calascio	Abruzzo · Italy	قلعة روكا كالاشيو	أبروتسو · إيطاليا	قلعة جبلية تشرف على قمم الأبينيني.	A mountain fortress facing the Apennine peaks.
-ES	Castle of Loarre	Castillo de Loarre	Aragon · Spain	حصن لواري	أراغون · إسبانيا	حصن رومانيسكي على نتوء صخري.	A Romanesque fortress on a rocky spur.
-ES	Castle of Coca	Castillo de Coca	Segovia · Spain	قلعة كوكا	سيغوفيا · إسبانيا	قلعة من الآجر بطراز المدجنين.	A brick castle in the Mudéjar style.
-ES	Zahara de la Sierra	Zahara de la Sierra reservoir	Cádiz · Spain	الزهراء الجبلية	قادس · إسبانيا	قرية بيضاء تعلوها أطلال برج أندلسي فوق بحيرة.	A white village under a Moorish-era tower above a lake.
-ES	Lagunas de Ruidera	Lagunas de Ruidera	Castilla-La Mancha · Spain	بحيرات رويديرا	لا مانشا · إسبانيا	سلسلة بحيرات متدرجة وسط أرض جافة.	A chain of terraced lakes in dry country.
-ES	Morella	Morella town walls Castellón	Valencian Community · Spain	مورة	قشتلون · إسبانيا	بلدة مسورة تتوجها قلعة على صخرة.	A walled town crowned by a castle on a rock.
-GB	Dunnottar Castle	Dunnottar Castle	Scotland · United Kingdom	قلعة دونوتار	اسكتلندا · المملكة المتحدة	أطلال قلعة على رأس صخري في بحر الشمال.	Castle ruins on a headland in the North Sea.
-GB	Carreg Cennen	Carreg Cennen Castle	Wales · United Kingdom	قلعة كاريغ كينين	ويلز · المملكة المتحدة	أطلال قلعة على جرف كلسي وسط الريف.	Castle ruins on a limestone crag in the countryside.
-GB	Dark Hedges	Dark Hedges Northern Ireland	Northern Ireland · United Kingdom	ممر الأشجار المتشابكة	أيرلندا الشمالية · المملكة المتحدة	طريق تظلله أشجار زان متشابكة.	A road arched over by interlaced beech trees.
-TR	Horma Canyon	Valla canyon Kastamonu	Kastamonu · Türkiye	أخدود فالّا	قسطموني · تركيا	أخدود عميق تكسو جانبيه الغابات.	A deep canyon with forested sides.
-TR	Gideros Bay	Gideros bay Cide	Kastamonu · Türkiye	خليج غيدروس	البحر الأسود · تركيا	خليج صغير هادئ على البحر الأسود.	A small calm cove on the Black Sea.
-TR	Odunpazari	Odunpazarı houses Eskişehir	Eskişehir · Türkiye	أودون بازاري	إسكي شهير · تركيا	حي من البيوت العثمانية الملونة.	A quarter of colourful Ottoman houses.
-TR	Aphrodisias	Aphrodisias tetrapylon	Aydın · Türkiye	أفروديسياس	أيدين · تركيا	مدينة أثرية ببوابة رخامية ذات أعمدة.	An ancient city with a columned marble gateway.
-PK	Gojal Hussaini Bridge	Hussaini suspension bridge	Gilgit-Baltistan · Pakistan	جسر الحسيني المعلق	جوجال · باكستان	جسر خشبي معلق فوق نهر هونزا.	A wooden suspension bridge over the Hunza River.
-IN	Gandikota	Gandikota gorge Pennar	Andhra Pradesh · India	أخدود غانديكوتا	أندرا براديش · الهند	أخدود من الصخور الحمراء يشقه النهر.	A red-rock gorge cut by a river.
-IN	Spiti Key Monastery	Key Monastery Spiti	Himachal Pradesh · India	وادي سبيتي	هيماجل براديش · الهند	دير على تل في وادٍ جبلي قاحل.	A hilltop monastery in an arid mountain valley.
-JP	Motonosumi	Lake Kawaguchi Fuji autumn	Yamanashi · Japan	بحيرة كاواغوتشي	ياماناشي · اليابان	بحيرة تطل على جبل فوجي.	A lake facing Mount Fuji.
-JP	Bitchu Matsuyama Castle	Bitchū Matsuyama Castle	Okayama · Japan	قلعة بيتشو ماتسوياما	أوكاياما · اليابان	قلعة جبلية صغيرة وسط الغابة.	A small mountain castle in the forest.
-JP	Oirase Stream	Oirase stream	Aomori · Japan	جدول أويراسي	أوموري · اليابان	جدول ينساب بين صخور مغطاة بالطحالب.	A stream flowing among mossy rocks.
-KR	Juwangsan	Juwangsan national park	North Gyeongsang · South Korea	جبل جووانغ	غيونغسانغ · كوريا الجنوبية	جبل بجروف صخرية وشلالات.	A mountain of rock cliffs and falls.
-US	Palouse Falls	Palouse Falls	Washington · United States	شلالات بالوس	واشنطن · الولايات المتحدة	شلال يهوي في أخدود من البازلت.	A fall plunging into a basalt canyon.
-US	Cathedral Cove Sedona	Cathedral Rock Sedona	Arizona · United States	صخور سيدونا	أريزونا · الولايات المتحدة	قمم من الصخر الأحمر فوق وادٍ أخضر.	Red rock spires above a green valley.
-MX	Tolantongo	Grutas de Tolantongo pools	Hidalgo · Mexico	تولانتونغو	هيدالغو · المكسيك	برك مياه دافئة على سفح الأخدود.	Warm pools on the canyon side.
-MA	Aguinane	Aït Mansour oasis Tafraoute	Souss-Massa · Morocco	واحة آيت منصور	تافراوت · المغرب	واحة نخيل في وادٍ بين صخور حمراء.	A palm oasis in a valley of red rock.
-DE	Monschau	Monschau half-timbered Rur	North Rhine-Westphalia · Germany	مونشاو	الراين الشمالي · ألمانيا	بلدة ببيوت خشبية على ضفتي نهر رور.	A town of timbered houses along the Rur.
-DE	Ramsau Hintersee	Ramsau Hintersee Berchtesgaden	Bavaria · Germany	رامساو	بافاريا · ألمانيا	قرية جبلية بجدول صافٍ تحت قمم الألب.	A mountain village with a clear stream below the Alps.
-DE	Triberg Falls	Triberg waterfalls Black Forest	Baden-Württemberg · Germany	شلالات تريبرغ	الغابة السوداء · ألمانيا	شلالات متدرجة وسط الغابة السوداء.	Cascades in the Black Forest.
-DE	Quedlinburg	Quedlinburg castle hill old town	Saxony-Anhalt · Germany	كفيدلينبورغ	ساكسونيا أنهالت · ألمانيا	مدينة قديمة ببيوت خشبية يعلوها تل القلعة.	An old timber-framed town below a castle hill.
-AT	Schloss Ort	Schloss Ort Gmunden Traunsee	Upper Austria · Austria	قصر أورت	غموندن · النمسا	قصر على جزيرة صغيرة في بحيرة تراون.	A castle on an islet in Lake Traun.
-CH	Gruyeres	Gruyères castle village	Fribourg · Switzerland	غرويير	فريبورغ · سويسرا	بلدة على تل بقلعة وسط المراعي.	A hill town with a castle among pastures.
-FR	Beynac	Beynac-et-Cazenac Dordogne	Dordogne · France	بينك	دوردوني · فرنسا	قرية وقلعة على جرف فوق نهر دوردوني.	A village and castle on a cliff above the Dordogne.
-FR	Collioure	Collioure harbour	Occitanie · France	كوليور	الساحل المتوسطي · فرنسا	ميناء ملون تحرسه قلعة على البحر.	A colourful harbour guarded by a seaside castle.
-IT	Sacra di San Michele	Sacra di San Michele	Piedmont · Italy	دير القديس ميخائيل	بييمونتي · إيطاليا	دير على قمة جبل يشرف على وادي سوزا.	An abbey on a summit above the Susa Valley.
-IT	Cefalu	Cefalù beach town	Sicily · Italy	تشيفالو	صقلية · إيطاليا	بلدة ساحلية تحت صخرة ضخمة.	A coastal town beneath a great rock.
-ES	Cudillero	Cudillero harbour	Asturias · Spain	كوديّيرو	أستورياس · إسبانيا	قرية صيادين ببيوت ملونة على السفح.	A fishing village of colourful houses on a slope.
-ES	San Juan de Gaztelugatxe	Gaztelugatxe	Basque Country · Spain	غازتيلوغاتشي	إقليم الباسك · إسبانيا	جزيرة صخرية يصلها بالشاطئ درج طويل.	A rocky islet linked to shore by a long stairway.
-ES	Jativa Castle	Castillo de Xàtiva	Valencian Community · Spain	قلعة شاطبة	بلنسية · إسبانيا	قلعة ممتدة على مرتفع يطل على مدينة شاطبة.	A long castle on a ridge above Xàtiva.
-ES	Alcala del Jucar	Alcalá del Júcar	Castilla-La Mancha · Spain	القلعة على نهر شقر	البسيط · إسبانيا	بلدة تتدرج بيوتها حول قلعة فوق النهر.	A town stepped around a castle above the river.
-ES	Castle of Almodovar del Rio	Castillo de Almodóvar del Río	Córdoba · Spain	حصن المدور	قرطبة · إسبانيا	حصن أندلسي الأصل على تل فوق الوادي الكبير.	A castle of Andalusi origin above the Guadalquivir.
-GB	Castle Stalker	Castle Stalker	Scotland · United Kingdom	قلعة ستوكر	اسكتلندا · المملكة المتحدة	برج على جزيرة صغيرة في خليج هادئ.	A tower house on an islet in a quiet loch.
-GB	Loch Katrine	Loch Katrine view from Ben A'an	Scotland · United Kingdom	بحيرة كاترين	اسكتلندا · المملكة المتحدة	بحيرة بين تلال مشجرة.	A loch among wooded hills.
-GB	St Ives Cornwall	St Ives harbour Cornwall	England · United Kingdom	سانت آيفز	كورنوال · المملكة المتحدة	ميناء ساحلي بمياه فيروزية.	A harbour town with turquoise water.
-IE	Lough Tay	Lough Tay Wicklow	Wicklow · Ireland	بحيرة تاي	ويكلو · أيرلندا	بحيرة داكنة المياه بين التلال.	A dark-water lake among hills.
-NO	Briksdalsbreen	Briksdalsbreen glacier	Vestland · Norway	نهر بريكسدال الجليدي	غرب النرويج · النرويج	لسان جليدي ينحدر إلى وادٍ أخضر.	A glacier tongue descending into a green valley.
-PL	Kazimierz Dolny	Kazimierz Dolny Vistula	Lublin · Poland	كازيميج دولني	لوبلين · بولندا	بلدة تاريخية على ضفة نهر فيستولا.	A historic town on the Vistula.
-TR	Nallihan Bird Paradise	Nallıhan coloured hills	Ankara · Türkiye	تلال ناليخان الملونة	أنقرة · تركيا	تلال بطبقات ملونة على ضفة الماء.	Striped hills beside the water.
-TR	Kayakoy	Kayaköy	Muğla · Türkiye	كايا كوي	فتحية · تركيا	قرية حجرية مهجورة على سفح التل.	A deserted stone village on a hillside.
-TR	Rize Zil Castle	Zilkale Rize	Rize · Türkiye	قلعة زيل	ريزه · تركيا	قلعة على صخرة فوق وادٍ أخضر في جبال كاتشكار.	A castle on a crag above a green Kaçkar valley.
-TR	Savur	Savur town Mardin	Mardin · Türkiye	ساوور	ماردين · تركيا	بلدة حجرية متدرجة على سفح التل.	A stone town terraced on a hillside.
-IR	Abshar Bisheh	Bisheh waterfall Lorestan	Lorestan · Iran	شلال بيشه	لرستان · إيران	شلال ينساب على صخور مكسوة بالخضرة.	A waterfall spilling over green rocks.
-IR	Tange Raghez	Raghez canyon	Fars · Iran	مضيق رغز	فارس · إيران	أخدود ضيق تتخلله برك وشلالات.	A narrow canyon with pools and falls.
-IN	Radhanagar Beach	Radhanagar beach Havelock	Andaman Islands · India	شاطئ رادها ناغار	جزر أندامان · الهند	شاطئ رملي أبيض تحفه الغابة.	A white beach fringed by forest.
-ES	Cap de Formentor	Cap de Formentor	Balearic Islands · Spain	رأس فورمنتور	ميورقة · إسبانيا	رأس صخري يمتد في البحر المتوسط.	A rocky cape reaching into the Mediterranean.
-ES	Roque Nublo	Roque Nublo	Canary Islands · Spain	صخرة روكي نوبلو	جزر الكناري · إسبانيا	صخرة بركانية ترتفع فوق الغيوم.	A volcanic monolith above the clouds.
-DZ	Adrar Tiout	Tiout oasis Naama Algeria	Naâma · Algeria	واحة تيوت	النعامة · الجزائر	واحة نخيل بين صخور حمراء.	A palm oasis among red rocks.
-DE	Schloss Sigmaringen	Schloss Sigmaringen Donau	Baden-Württemberg · Germany	قصر زيغمارينغن	بادن فورتمبيرغ · ألمانيا	قصر على صخرة تطل على نهر الدانوب.	A palace on a rock above the Danube.
-DE	Beilstein Mosel	Beilstein Mosel village	Rhineland-Palatinate · Germany	بايلشتاين	وادي الموزيل · ألمانيا	قرية صغيرة بين كروم العنب ونهر الموزيل.	A small village between vineyards and the Moselle.
-AT	Burg Liechtenstein	Burg Liechtenstein Maria Enzersdorf	Lower Austria · Austria	قلعة ليختنشتاين النمساوية	النمسا السفلى · النمسا	قلعة رومانيسكية على تل صخري قرب فيينا.	A Romanesque castle on a rock near Vienna.
-AT	Plansee	Plansee Tirol	Tyrol · Austria	بحيرة بلان	تيرول · النمسا	بحيرة صافية بين سفوح مشجرة.	A clear lake between wooded slopes.
-CH	Tarasp Castle	Schloss Tarasp Engadin	Graubünden · Switzerland	قلعة تاراسب	إنغادين · سويسرا	قلعة بيضاء على تل تحيط بها الجبال.	A white castle on a hill among mountains.
-CH	Lungern	Lungernsee	Obwalden · Switzerland	بحيرة لونغرن	أوبفالدن · سويسرا	بحيرة فيروزية تحيط بها القرى والجبال.	A turquoise lake with villages and peaks around.
-FR	Najac	Najac fortress village	Aveyron · France	ناجاك	أفيرون · فرنسا	قلعة على قمة تل تمتد القرية على سفحه.	A hilltop fortress with a village trailing below.
-FR	Belcastel	Belcastel Aveyron bridge	Aveyron · France	بلكاستيل	أفيرون · فرنسا	قرية بجسر حجري وقلعة على النهر.	A riverside village with a stone bridge and castle.
-FR	Cap Frehel	Cap Fréhel lighthouse cliffs	Brittany · France	رأس فريل	بريتاني · فرنسا	جروف وردية تعلوها منارة.	Pink cliffs topped by a lighthouse.
-FR	Ochre Trail Roussillon	Roussillon ochre cliffs	Provence · France	روسيون	بروفانس · فرنسا	قرية وصخور بلون المغرة الأحمر.	A village and cliffs of red ochre.
-IT	Pitigliano	Pitigliano panorama	Tuscany · Italy	بيتيليانو	توسكانا · إيطاليا	بلدة قائمة على صخر بركاني.	A town rising from volcanic rock.
-IT	Isola Bella	Isola Bella Lake Maggiore	Piedmont · Italy	الجزيرة الجميلة	بحيرة ماجوري · إيطاليا	جزيرة بقصر وحدائق متدرجة.	An island with a palace and terraced gardens.
-ES	Castle of Molina de Aragon	Castillo de Molina de Aragón	Guadalajara · Spain	حصن مولينا	وادي الحجارة · إسبانيا	حصن واسع أقيم على أصل أندلسي.	A large castle built on an Andalusi stronghold.
-ES	Guadalest	Guadalest reservoir village	Alicante · Spain	وادي لست	أليكانتي · إسبانيا	قرية على صخرة تطل على بحيرة فيروزية.	A village on a rock above a turquoise reservoir.
-ES	Hoces del Duraton	Hoces del Duratón	Segovia · Spain	منعطفات دوراتون	سيغوفيا · إسبانيا	أخدود يلتف فيه النهر بين جروف كلسية.	A river looping between limestone cliffs.
-ES	Fuente De Picos	Naranjo de Bulnes Picos de Europa	Asturias · Spain	قمة أوريّيو	قمم أوروبا · إسبانيا	قمة صخرية شاهقة في جبال قمم أوروبا.	A sheer rock peak in the Picos de Europa.
-PT	Berlengas	Berlengas fort São João Baptista	Leiria · Portugal	حصن برلنغاش	المحيط الأطلسي · البرتغال	حصن على جزيرة صخرية في مياه صافية.	A fort on a rocky island in clear water.
-GB	Loch Maree	Loch Maree Slioch	Scotland · United Kingdom	بحيرة ماري	اسكتلندا · المملكة المتحدة	بحيرة واسعة تحت جبل شامخ.	A broad loch beneath a bold mountain.
-GB	Sgurr nan Gillean	Sgurr nan Gillean Sligachan bridge	Scotland · United Kingdom	جبال كويلين	جزيرة سكاي · المملكة المتحدة	قمم حادة خلف جسر حجري قديم.	Sharp peaks behind an old stone bridge.
-GB	Wastwater	Wast Water Lake District Great Gable	England · United Kingdom	بحيرة واست ووتر	كمبريا · المملكة المتحدة	أعمق بحيرات إنجلترا تحيط بها القمم.	England's deepest lake, framed by fells.
-RU	Dargavs	Dargavs village Ossetia mountains	North Ossetia · Russia	وادي دارغافس	أوسيتيا الشمالية · روسيا	وادٍ جبلي بأبراج حجرية قديمة.	A mountain valley with old stone towers.
-TR	Gelincik Cunda	Cunda island Ayvalık	Balıkesir · Türkiye	جزيرة جوندا	أيفاليك · تركيا	بيوت حجرية على ساحل بحر إيجه.	Stone houses on the Aegean shore.
-TR	Akyaka Azmak	Akyaka Azmak river	Muğla · Türkiye	جدول أزماك	أكياكا · تركيا	جدول صافٍ تظلله الأشجار حتى البحر.	A clear stream running to the sea.
-TR	Borabay Lake	Borabay lake Amasya	Amasya · Türkiye	بحيرة بورا باي	أماسيا · تركيا	بحيرة هادئة تحيط بها الغابات.	A quiet lake ringed by forest.
-TR	Meke Crater Lake	Meke Lake Konya crater	Konya · Türkiye	بحيرة ميكه	قونية · تركيا	بحيرة في فوهة بركانية يتوسطها مخروط.	A crater lake with a cone at its centre.
-CN	Detian Falls	Detian waterfall Guangxi	Guangxi · China	شلالات ديتيان	غوانغشي · الصين	شلالات متدرجة على الحدود مع فيتنام.	Tiered falls on the border with Vietnam.
-CN	Huangguoshu	Huangguoshu waterfall	Guizhou · China	شلال هوانغغوشو	قويتشو · الصين	شلال عريض وسط الخضرة.	A broad waterfall in green hills.
-IN	Umiam Lake	Umiam lake Meghalaya	Meghalaya · India	بحيرة أوميام	ميغالايا · الهند	بحيرة واسعة تحيط بها تلال الصنوبر.	A wide lake among pine hills.
-IN	Dhuandhar Falls	Marble Rocks Bhedaghat Narmada	Madhya Pradesh · India	صخور الرخام	جبلبور · الهند	أخدود من الرخام الأبيض يجري فيه نهر نرمدا.	A white marble gorge on the Narmada.
-IN	Pulpit Pillar Yana	Yana rocks Karnataka	Karnataka · India	صخور يانا	كارناتاكا · الهند	صخور سوداء شاهقة وسط الغابة.	Black rock towers in the forest.
-US	Shoshone Falls	Shoshone Falls Idaho	Idaho · United States	شلالات شوشون	أيداهو · الولايات المتحدة	شلال عريض على نهر سنيك.	A broad fall on the Snake River.
-US	Kenai Fjords	Kenai Fjords glacier	Alaska · United States	مضايق كيناي	ألاسكا · الولايات المتحدة	أنهار جليدية تنحدر إلى البحر.	Glaciers flowing down to the sea.
-DE	Wurzburg Fortress	Festung Marienberg Würzburg Main	Bavaria · Germany	حصن مارينبرغ	فورتسبورغ · ألمانيا	حصن على تل الكروم يشرف على نهر الماين.	A vineyard-hill fortress above the Main.
-DE	Walchensee	Walchensee Bavaria	Bavaria · Germany	بحيرة فالشن	بافاريا · ألمانيا	بحيرة فيروزية بين جبال مشجرة.	A turquoise lake among wooded mountains.
-FR	Puy de Dome	Chaîne des Puys volcanoes	Auvergne · France	سلسلة براكين بوي	أوفيرن · فرنسا	مخاريط بركانية خامدة تكسوها الخضرة.	A line of dormant green volcanic cones.
-IT	Erice	Erice castle Venere	Sicily · Italy	إريتشي	صقلية · إيطاليا	بلدة على قمة جبل تشرف على الساحل.	A summit town overlooking the coast.
-IT	Saturnia Springs	Cascate del Mulino Saturnia	Tuscany · Italy	ينابيع ساتورنيا	توسكانا · إيطاليا	برك كبريتية دافئة متدرجة.	Warm terraced sulphur pools.
-ES	Siurana	Siurana village cliff Priorat	Catalonia · Spain	شبرانة	كتالونيا · إسبانيا	قرية على جرف كانت من آخر الحصون الأندلسية في المنطقة.	A clifftop village, among the area's last Andalusi strongholds.
-ES	Frigiliana	Frigiliana white village	Málaga · Spain	فريخليانة	مالقة · إسبانيا	قرية بيضاء بأزقة أندلسية الطابع.	A white village with Andalusian lanes.
-GB	Loch Shiel	Glenfinnan Loch Shiel view	Scotland · United Kingdom	بحيرة شيل	اسكتلندا · المملكة المتحدة	بحيرة طويلة بين جبال المرتفعات.	A long loch between Highland mountains.
-TR	Lake Iznik	İznik lake Turkey	Bursa · Türkiye	بحيرة إزنيق	بورصة · تركيا	بحيرة واسعة تقوم على ضفتها مدينة إزنيق.	A broad lake beside the town of İznik.
-TR	Halfeti	Halfeti Euphrates	Şanlıurfa · Türkiye	خلفتي	شانلي أورفا · تركيا	بلدة غمر الفرات جزءاً منها فبرزت مئذنتها من الماء.	A town partly flooded by the Euphrates.
-TR	Birecik	Rumkale fortress Euphrates	Gaziantep · Türkiye	قلعة الروم	غازي عنتاب · تركيا	قلعة على جرف يحيط به نهر الفرات.	A fortress on a bluff wrapped by the Euphrates.
-IR	Lake Neor	Neor lake Ardabil	Ardabil · Iran	بحيرة نئور	أردبيل · إيران	بحيرة جبلية وسط المراعي.	A mountain lake amid pastures.
-IR	Aras Valley St Stepanos	St Stepanos Monastery Jolfa	East Azerbaijan · Iran	دير القديس ستيفانوس	جلفا · إيران	دير حجري في وادٍ قرب نهر أرس.	A stone monastery in a valley near the Aras.
-IN	Tawang Monastery	Sela Pass lake Arunachal	Arunachal Pradesh · India	ممر سيلا	أروناتشال براديش · الهند	بحيرة جبلية عند ممر مرتفع.	A mountain lake at a high pass.
-IN	Kodaikanal	Kodaikanal lake hills	Tamil Nadu · India	كودايكانال	تاميل نادو · الهند	مدينة جبلية ببحيرة وغابات.	A hill town with a lake and forests.
-PK	Shangrila Soon Valley	Ucchali Lake Soon Valley	Punjab · Pakistan	بحيرة أوتشالي	وادي سون · باكستان	بحيرة هادئة بين تلال البنجاب.	A quiet lake among Punjab hills.
-JP	Ine Funaya	Ine boat houses Kyoto	Kyoto · Japan	قرية إينيه	كيوتو · اليابان	بيوت خشبية فوق الماء تُحفظ القوارب تحتها.	Wooden houses over the water with boat docks below.
-US	Smith Rock	Smith Rock State Park Crooked River	Oregon · United States	صخرة سميث	أوريغون · الولايات المتحدة	جروف صخرية ينعطف حولها النهر.	Rock walls looped by a river.
+SS	Nimule National Park	Nimule National Park Nile rapids South Sudan	Eastern Equatoria · South Sudan	منتزه نمولي الوطني	الاستوائية الشرقية · جنوب السودان	منتزه على ضفاف النيل قرب الحدود مع أوغندا، تعيش فيه الأفيال وأفراس النهر.	A national park on the Nile near the Ugandan border, home to elephants and hippos.
+SS	Sudd Wetlands	Sudd wetland White Nile South Sudan swamp	Jonglei · South Sudan	مستنقعات السد	جونقلي · جنوب السودان	من أكبر المستنقعات في العالم، يتفرّع فيها النيل الأبيض بين الأعشاب والقصب.	One of the world's largest wetlands, where the White Nile spreads among papyrus and reeds.
+TV	Funafuti Conservation Area	Funafuti Conservation Area Tuvalu lagoon	Funafuti · Tuvalu	منطقة فونافوتي المحمية	فونافوتي · توفالو	محمية بحرية في الجزء الغربي من أتول فونافوتي تضم جزرًا مرجانية صغيرة.	A marine reserve on the western side of Funafuti atoll with small coral islets.
+TV	Nanumea Atoll	Nanumea atoll Tuvalu	Nanumea · Tuvalu	أتول نانوميا	نانوميا · توفالو	أتول مرجاني في أقصى شمال توفالو تحيط بحيرته أشرطة من اليابسة.	A coral atoll at the far north of Tuvalu, its lagoon ringed by strips of land.
+LR	Sapo National Park	Sapo National Park Liberia rainforest	Sinoe · Liberia	منتزه سابو الوطني	سينوي · ليبيريا	أكبر منتزه وطني في ليبيريا، يغطي غابات مطيرة كثيفة في الجنوب الشرقي.	Liberia's largest national park, covering dense rainforest in the southeast.
+LR	Providence Island	Providence Island Monrovia Liberia	Monrovia · Liberia	جزيرة بروفيدنس	مونروفيا · ليبيريا	جزيرة صغيرة عند مصب نهر مسورادو ارتبطت ببدايات استيطان مونروفيا.	A small island at the Mesurado river mouth linked to the earliest settlement of Monrovia.
+SB	Mataniko Falls	Mataniko Falls Honiara Guadalcanal Solomon Islands	Guadalcanal · Solomon Islands	شلالات ماتانيكو	غوادالكانال · جزر سليمان	شلال يتدفق في وادٍ ضيق بين الغابات قرب العاصمة هونيارا.	A waterfall pouring into a narrow gorge among forest near the capital Honiara.
+SB	East Rennell	East Rennell Lake Tegano Solomon Islands	Rennell Island · Solomon Islands	شرق رينيل	جزيرة رينيل · جزر سليمان	موقع تراث عالمي يضم بحيرة تيغانو، أكبر بحيرة في المحيط الهادئ الجنوبي بين الجزر المرجانية المرتفعة.	A World Heritage site containing Lake Tegano, the largest lake on a raised coral atoll in the Pacific.
+NR	Command Ridge	Command Ridge Nauru highest point	Nauru	قمة كوماند ريدج	ناورو	أعلى نقطة في ناورو وسط الهضبة الداخلية المحاطة بالأحجار الجيرية.	The highest point of Nauru, on the interior plateau ringed by limestone.
+NR	Moqua Caves	Moqua Well caves Nauru	Yaren · Nauru	كهوف موقوا	يارين · ناورو	كهوف جيرية تضم بحيرة جوفية صافية قرب بلدة يارين.	Limestone caves with a clear underground pool near the town of Yaren.
+CG	Odzala-Kokoua National Park	Odzala-Kokoua National Park Congo forest clearing	Cuvette-Ouest · Republic of the Congo	منتزه أودزالا كوكوا الوطني	كوفيت الغربية · جمهورية الكونغو	منتزه واسع من الغابات والمروج، موطن للغوريلا والفيلة الغابية.	A vast park of forest and clearings, home to gorillas and forest elephants.
+CG	Loufoulakari Falls	Loufoulakari Falls Congo	Pool · Republic of the Congo	شلالات لوفولاكاري	بول · جمهورية الكونغو	شلالات عريضة على نهر لوفولاكاري تنحدر من مصاطب صخرية.	Broad falls on the Loufoulakari river cascading over rocky terraces.
+KY	Stingray City	Stingray City Grand Cayman sandbar	Grand Cayman · Cayman Islands	ستينغراي سيتي	غراند كايمان · جزر كايمان	حاجز رملي ضحل في الصاونت الشمالي تقصده القوارب لمشاهدة أسماك الراي.	A shallow sandbar in the North Sound visited by boats to see southern stingrays.
+KY	Rum Point	Rum Point Grand Cayman beach	Grand Cayman · Cayman Islands	رم بوينت	غراند كايمان · جزر كايمان	شاطئ هادئ ذو مياه فيروزية وأشجار كازوارينا على الساحل الشمالي.	A calm beach of turquoise water and casuarina trees on the north coast.
+GA	Mayumba National Park	Mayumba National Park Gabon beach	Nyanga · Gabon	منتزه مايومبا الوطني	نيانغا · الغابون	منتزه ساحلي طويل تقصده السلاحف الجلدية لوضع بيضها على الرمال.	A long coastal park where leatherback turtles come ashore to nest.
+GA	Kongou Falls	Kongou Falls Ivindo National Park Gabon	Ogooué-Ivindo · Gabon	شلالات كونغو	أوغووي إيفيندو · الغابون	شلالات واسعة على نهر إيفيندو وسط الغابة المطيرة.	Wide falls on the Ivindo river in the rainforest.
+GQ	Moka Bioko	Moka Bioko Island Equatorial Guinea highlands	Bioko Sur · Equatorial Guinea	موكا	بيوكو الجنوبية · غينيا الاستوائية	قرية جبلية على جزيرة بيوكو تحيط بها الغابات والمروج الخضراء.	A mountain village on Bioko island surrounded by forest and green meadows.
+GQ	Bata Waterfront	Bata Equatorial Guinea coast	Litoral · Equatorial Guinea	ساحل باتا	الليتورال · غينيا الاستوائية	واجهة بحرية لأكبر مدن البر الرئيسي على خليج غينيا.	The waterfront of the largest city on the mainland, on the Gulf of Guinea.
+MH	Arno Atoll	Arno Atoll Marshall Islands lagoon	Arno · Marshall Islands	أتول أرنو	أرنو · جزر مارشال	أتول مرجاني تحيط ببحيرته سلاسل من الجزر الصغيرة المكسوة بالنخيل.	A coral atoll whose lagoon is ringed by small palm-covered islets.
+MH	Kwajalein Atoll	Kwajalein Atoll lagoon aerial	Kwajalein · Marshall Islands	أتول كواجالين	كواجالين · جزر مارشال	من أكبر الأتولات المرجانية في العالم من حيث مساحة البحيرة.	One of the largest coral atolls in the world by lagoon area.
+SL	Bunce Island	Bunce Island Sierra Leone fort ruins	Freetown estuary · Sierra Leone	جزيرة بانس	مصب فريتاون · سيراليون	جزيرة نهرية تضم أطلال حصن تجاري قديم على نهر سيراليون.	A river island with the ruins of an old trading fort on the Sierra Leone River.
+SL	Bureh Beach	Bureh Beach Sierra Leone	Western Area · Sierra Leone	شاطئ بوري	المنطقة الغربية · سيراليون	شاطئ رملي ذهبي تحيط به الصخور والنخيل جنوب فريتاون.	A golden sandy beach framed by rocks and palms south of Freetown.
+SL	Outamba-Kilimi National Park	Outamba Kilimi National Park Sierra Leone savanna	Bombali · Sierra Leone	منتزه أوتامبا كيليمي	بومبالي · سيراليون	منتزه من السافانا والغابات في الشمال الغربي يضم أنواعًا متعددة من القردة.	A park of savanna and woodland in the northwest, home to several species of monkey.
+SZ	Lobamba	Lobamba Eswatini Parliament royal village	Hhohho · Eswatini	لوبامبا	هوهو · إسواتيني	القرية الملكية والتشريعية الواقعة في وادي إزولوينزي.	The royal and legislative village in the Ezulwini valley.
+SZ	Phophonyane Falls	Phophonyane Falls Eswatini	Hhohho · Eswatini	شلالات فوفونيان	هوهو · إسواتيني	شلال يتدفق بين الصخور والغابة في شمال المملكة.	A waterfall tumbling among rocks and forest in the north of the kingdom.
+CF	Bamingui-Bangoran National Park	Bamingui-Bangoran National Park Central African Republic savanna	Bamingui-Bangoran · Central African Republic	منتزه بامنغي بانغوران	بامنغي بانغوران · جمهورية أفريقيا الوسطى	منتزه سافانا شاسع في الشمال يمتد على سهول الفيضان ومجاري الأنهار.	A vast savanna park in the north spreading over floodplains and river courses.
+CF	Kembe Falls	Kembe Falls Mbomou Central African Republic	Basse-Kotto · Central African Republic	شلالات كمبي	باس كوتو · جمهورية أفريقيا الوسطى	شلالات على نهر مبوموا في الجنوب الشرقي.	Falls on the Mbomou river in the southeast.
+GD	Concord Falls	Concord Falls Grenada waterfall	Saint John · Grenada	شلالات كونكورد	سانت جون · غرينادا	شلالات متتالية تنحدر في غابة مطيرة غرب الجزيرة.	A series of falls plunging through rainforest in the west of the island.
+GD	Levera Beach	Levera Beach Grenada	Saint Patrick · Grenada	شاطئ ليفيرا	سانت باتريك · غرينادا	شاطئ طويل في شمال الجزيرة تحيط به أشجار النخيل وتبيض فيه السلاحف.	A long beach in the north of the island lined with palms, where turtles nest.
+TO	Eua Island	Eua Island Tonga cliffs	Eua · Tonga	جزيرة عوا	عوا · تونغا	جزيرة ذات منحدرات صخرية عالية وغابات، وهي أعلى جزر تونغا ارتفاعًا.	An island of tall cliffs and forest, the highest of the Tongan islands.
+TO	Ha'ateiho Langi Tombs	Ha'ateiho Langi Tomb Tonga	Tongatapu · Tonga	مقابر لانغي	تونغاتابو · تونغا	مدافن ملكية قديمة من الحجارة الضخمة في الموقع القديم لمعو.	Ancient royal tombs of large stone slabs at the old site of Mu'a.
+WS	Saleaula Lava Field	Saleaula Lava Fields Savai'i Samoa	Savai'i · Samoa	حقول حمم سالاولا	سافاي · ساموا	حقول من الحمم المتجمدة غطت القرية بعد ثوران بركاني في أوائل القرن العشرين.	Fields of hardened lava that covered the village after an eruption in the early twentieth century.
+WS	Papase'ea Sliding Rock	Papaseea Sliding Rock Samoa	Upolu · Samoa	صخرة الانزلاق بابا سيعا	أوبولو · ساموا	شلال طبيعي وبركة بين الصخور البركانية قرب أبيا.	A natural cascade and pool among volcanic rock near Apia.
+FJ	Garden of the Sleeping Giant	Garden of the Sleeping Giant Nadi Fiji orchids	Nadi · Fiji	حديقة العملاق النائم	نادي · فيجي	حديقة نباتية قرب نادي تشتهر بمجموعة كبيرة من زهور الأوركيد.	A botanical garden near Nadi known for its large orchid collection.
+FJ	Lavena Coastal Walk	Lavena Coast Taveuni Fiji beach	Taveuni · Fiji	ساحل لافينا	تافيوني · فيجي	ساحل صخري ورملي على جزيرة تافيوني يرافقه مسار ينتهي بشلالات.	A rocky and sandy coast on Taveuni with a trail leading to waterfalls.
+BW	Savuti Marsh	Savuti Channel Chobe Botswana	Chobe · Botswana	سافوتي	تشوبي · بوتسوانا	قناة ومروج في منتزه تشوبي تجذب الحيوانات في موسم الجفاف.	A channel and grasslands in Chobe that draw wildlife in the dry season.
+BW	Central Kalahari	Central Kalahari Game Reserve Botswana pans	Central · Botswana	محمية كالاهاري الوسطى	الوسطى · بوتسوانا	محمية واسعة من السهول العشبية والأحواض الجافة في قلب الصحراء.	A vast reserve of grass plains and dry pans in the heart of the desert.
+NE	Air Mountains	Aïr Mountains Niger Sahara	Agadez · Niger	جبال آير	أغاديس · النيجر	سلسلة جبلية بركانية في قلب الصحراء الكبرى يسكنها الطوارق.	A volcanic mountain range in the heart of the Sahara, home to Tuareg communities.
+NE	Tenere	Ténéré desert Niger dunes	Agadez · Niger	صحراء تينيري	أغاديس · النيجر	بحر من الكثبان الرملية في شرق النيجر يُعد من أقسى مناطق الصحراء الكبرى.	A sea of sand dunes in eastern Niger, among the harshest parts of the Sahara.
+KM	Mount Karthala	Mount Karthala Grande Comore volcano	Grande Comore · Comoros	بركان كارتالا	القمر الكبرى · جزر القمر	بركان نشط يعلو جزيرة القمر الكبرى وفوهته من أكبر الفوهات في العالم.	An active volcano above Grande Comore, its crater among the largest in the world.
+CD	Congo River at Kinshasa	Congo River Kinshasa Democratic Republic of the Congo sunset	Kinshasa · DR Congo	نهر الكونغو عند كينشاسا	كينشاسا · الكونغو الديمقراطية	نهر الكونغو عند العاصمة، وهو أعمق أنهار العالم وثاني أغزرها تدفقًا.	The Congo river at the capital, the deepest river in the world and second in flow.
+ZM	Lake Bangweulu	Lake Bangweulu Zambia wetlands	Northern · Zambia	بحيرة بنغويولو	الشمالية · زامبيا	بحيرة ومستنقعات واسعة تعيش فيها طيور كثيرة منها طائر أبو قرن.	A large lake and wetlands home to many birds, including the shoebill.
+ZM	Mpulungu Harbour	Lake Tanganyika Mpulungu Zambia	Northern · Zambia	بحيرة تنجانيقا عند مبولونغو	الشمالية · زامبيا	ميناء زامبيا الوحيد على بحيرة تنجانيقا، ثاني أعمق بحيرات العالم.	Zambia's port on Lake Tanganyika, the second deepest lake in the world.
+VE	Gran Sabana	Gran Sabana Venezuela tepui landscape	Bolívar · Venezuela	غران سابانا	بوليفار · فنزويلا	سهل عشبي واسع تعلوه الجبال المسطحة المعروفة بالتبوي.	A wide grassland dotted with flat-topped mountains called tepuis.
+VE	Mérida Cable Car	Sierra Nevada de Mérida Venezuela Pico Espejo	Mérida · Venezuela	سييرا نيفادا في ميريدا	ميريدا · فنزويلا	سلسلة جبلية في الأنديز الفنزويلية تعلوها قمم مكسوة بالثلوج.	A range in the Venezuelan Andes with snow-capped peaks.
+TD	Aloba Arch	Aloba Arch Ennedi Chad	Ennedi · Chad	قوس ألوبا	إنيدي · تشاد	قوس صخري طبيعي ضخم في هضبة إنيدي من أكبر الأقواس في العالم.	A huge natural rock arch in the Ennedi plateau, among the largest in the world.
+GY	Rupununi Savannah	Rupununi Savannah Guyana	Upper Takutu · Guyana	سافانا روبونوني	أعلى تاكوتو · غيانا	سهول عشبية واسعة في الجنوب الغربي تتخللها الأنهار والجبال.	Wide grasslands in the southwest broken by rivers and mountains.
+DJ	Arta Beach	Arta Beach Djibouti Gulf of Tadjoura	Arta · Djibouti	شاطئ عرتا	عرتا · جيبوتي	شاطئ على خليج تاجورة تحيط به الجبال، ومنه تُشاهد أسماك القرش الحوتية.	A beach on the Gulf of Tadjoura ringed by mountains, near whale shark waters.
+GM	Bao Bolong Wetland Reserve	Gambia River mangroves Bao Bolong Gambia	Lower River · Gambia	محمية باو بولونغ	النهر الأدنى · غامبيا	محمية من أشجار المانغروف والقنوات المائية على نهر غامبيا.	A reserve of mangroves and water channels on the Gambia river.
+CM	Lake Nyos	Lake Nyos Cameroon crater lake	Northwest · Cameroon	بحيرة نيوس	الشمال الغربي · الكاميرون	بحيرة فوهة بركانية في هضبة الكاميرون المرتفعة.	A volcanic crater lake in the Cameroon highlands.
+TG	Lomé Beach	Lomé Togo beach palms coast	Maritime · Togo	ساحل لومي	المنطقة البحرية · توغو	ساحل رملي تظلله أشجار النخيل على خليج غينيا.	A sandy coast shaded by palms on the Gulf of Guinea.
+AO	Quiçama National Park	Quiçama National Park Angola Kwanza river	Bengo · Angola	منتزه كيسّاما الوطني	بنغو · أنغولا	منتزه قرب لواندا على نهر كوانزا يضم سافانا وغابات وحيوانات برية.	A park near Luanda on the Kwanza river with savanna, forest and wildlife.
+LS	Thaba Bosiu	Thaba Bosiu Lesotho mountain	Maseru · Lesotho	تابا بوسيو	ماسيرو · ليسوتو	هضبة جبلية محصنة كانت مركز تأسيس أمة الباسوتو.	A fortified flat-topped mountain, the founding centre of the Basotho nation.
+MD	Butuceni	Butuceni Moldova Orheiul Vechi village	Orhei · Moldova	بوتوتشيني	أورهي · مولدوفا	قرية قرب الدير الصخري المطل على منعطف نهر ريوت.	A village beside the rock monastery overlooking a bend in the Răut river.
+AD	Coma Pedrosa	Coma Pedrosa Andorra peak	La Massana · Andorra	كوما بيدروسا	لا ماسانا · أندورا	أعلى قمة في أندورا وتحيط بها بحيرات جبلية.	The highest peak in Andorra, ringed by mountain lakes.
+BY	Lake Naroch	Lake Naroch Belarus	Minsk · Belarus	بحيرة نارتش	مينسك · بيلاروسيا	أكبر بحيرة في بيلاروسيا وتحيط بها الغابات.	The largest lake in Belarus, surrounded by forest.
+TL	Dili Waterfront	Dili Timor-Leste coast waterfront	Dili · Timor-Leste	ساحل ديلي	ديلي · تيمور الشرقية	واجهة العاصمة على بحر ويتار وخلفها تلال خضراء.	The capital's waterfront on the Wetar Strait with green hills behind it.
+PG	Sepik River	Sepik River Papua New Guinea	East Sepik · Papua New Guinea	نهر سيبيك	سيبيك الشرقية · بابوا غينيا الجديدة	أحد أطول أنهار الجزيرة، تعيش على ضفافه قرى كثيرة.	One of the longest rivers on the island, with many villages along its banks.
+VU	Blue Holes Espiritu Santo	Matevulu Blue Hole Espiritu Santo Vanuatu	Sanma · Vanuatu	ثقب ماتيفولو الأزرق	سانما · فانواتو	بركة طبيعية صافية زرقاء تحيط بها الغابة على جزيرة إسبيريتو سانتو.	A clear blue natural pool ringed by forest on Espiritu Santo.
+PY	Salto Cristal	Salto Cristal Paraguay waterfall	Caazapá · Paraguay	شلال كريستال	كاسابا · باراغواي	شلال بين الغابات الخضراء في الأجزاء الجنوبية من باراغواي.	A waterfall among green forest in southern Paraguay.
+SV	El Tunco Beach	El Tunco beach El Salvador	La Libertad · El Salvador	شاطئ إل تونكو	لا ليبرتاد · السلفادور	شاطئ بركاني الرمال على المحيط الهادئ تحيط به الصخور.	A volcanic-sand beach on the Pacific framed by rocks.
+JM	Martha Brae River	Martha Brae River Jamaica	Trelawny · Jamaica	نهر مارثا براي	ترياوني · جامايكا	نهر هادئ تحيط به الغابات المدارية في شمال الجزيرة.	A calm river lined with tropical forest in the north of the island.
+ER	Asmara Fiat Tagliero	Fiat Tagliero building Asmara Eritrea	Asmara · Eritrea	مبنى فيات تاغليرو	أسمرة · إريتريا	محطة وقود على شكل طائرة بجناحين خرسانيين من ثلاثينيات القرن الماضي.	A fuel station shaped like an aeroplane with concrete wings from the 1930s.
+SR	Raleighvallen	Raleighvallen Suriname rapids Coppename	Sipaliwini · Suriname	رالايفالن	سيباليويني · سورينام	جزء من محمية وسط سورينام المركزية الغنية بالغابات والمنحدرات.	Part of the Central Suriname Nature Reserve, rich in forest and rapids.
+SR	Galibi Beach	Galibi Nature Reserve Suriname beach	Marowijne · Suriname	شاطئ غاليبي	ماروويني · سورينام	شاطئ رملي على المحيط الأطلسي تضع عليه السلاحف البحرية بيضها.	A sandy Atlantic beach where sea turtles lay their eggs.
+KI	Banaba Island	Banaba Island Kiribati	Banaba · Kiribati	جزيرة بانابا	بانابا · كيريباتي	جزيرة مرتفعة مرجانية في الغرب وسط المحيط الهادئ.	A raised coral island in the west-central Pacific.
+ST	Pico Cão Grande	Pico Cão Grande São Tomé	São Tomé · São Tomé and Príncipe	بيكو كاو غراندي	ساو تومي · ساو تومي وبرينسيبي	عمود بركاني حاد يرتفع من الغابة في جنوب جزيرة ساو تومي.	A sharp volcanic spire rising from forest in the south of São Tomé.
+MM	Ngapali Beach	Ngapali Beach Rakhine Myanmar	Rakhine · Myanmar	شاطئ نغابالي	راخين · ميانمار	شاطئ رملي طويل تصطف عليه أشجار النخيل على خليج البنغال.	A long sandy beach lined with palms on the Bay of Bengal.
+MM	Mingun Pahtodawgyi	Mingun Pahtodawgyi Myanmar	Sagaing · Myanmar	بايتودوغي مينغون	ساغاينغ · ميانمار	بناء ضخم غير مكتمل من الطوب بدأه الملك بوداوباياه في أواخر القرن الثامن عشر.	A huge unfinished brick monument begun by King Bodawpaya in the late eighteenth century.
+PG	Lake Kutubu	Lake Kutubu Papua New Guinea	Southern Highlands · Papua New Guinea	بحيرة كوتوبو	المرتفعات الجنوبية · بابوا غينيا الجديدة	بحيرة جبلية تحيط بها الغابات المطيرة.	A highland lake surrounded by rainforest.
+TL	Valu Beach	Valu Beach Tutuala Timor-Leste	Lautém · Timor-Leste	شاطئ فالو	لاوتيم · تيمور الشرقية	شاطئ رملي أبيض ومياه صافية في أقصى شرق الجزيرة.	A white-sand beach and clear water at the far east of the island.
+LS	Ketane Falls	Ketane Falls Lesotho	Maseru · Lesotho	شلال كيتاني	ماسيرو · ليسوتو	شلال عالٍ ينحدر في وادٍ جبلي ضيق.	A tall waterfall dropping into a narrow mountain valley.
+BS	Thunderball Grotto	Thunderball Grotto Staniel Cay Bahamas	Exuma · Bahamas	كهف ثندربول	إكسوما · جزر البهاما	كهف بحري ينفذ الضوء إلى داخله عبر فتحات في سقفه.	A sea cave lit by light entering through openings in its roof.
+JM	YS Falls	YS Falls Jamaica	Saint Elizabeth · Jamaica	شلالات واي إس	سانت إليزابيث · جامايكا	شلالات متدرجة تحيط بها الأشجار الكثيفة جنوب غرب الجزيرة.	Tiered falls ringed by dense trees in the south-west of the island.
+SV	Ilopango Lake	Lake Ilopango El Salvador	San Salvador · El Salvador	بحيرة إيلوبانغو	سان سلفادور · السلفادور	بحيرة بركانية واسعة قرب العاصمة.	A large volcanic lake near the capital.
+PY	Ybycuí National Park	Ybycuí National Park Paraguay waterfall	Paraguarí · Paraguay	منتزه ييبيكوي الوطني	باراغواري · باراغواي	منتزه غابات وشلالات في وسط الجنوب الشرقي.	A park of forest and waterfalls in the south-east of the country.
+BY	Pripyat National Park	Pripyat River Belarus floodplain	Brest · Belarus	نهر بريبيات	بريست · بيلاروسيا	نهر متعرج تحيط به سهول فيضية وغابات في الجنوب.	A meandering river with floodplains and forests in the south.
+AD	Engolasters Lake	Engolasters Lake Andorra	Escaldes-Engordany · Andorra	بحيرة إنغولاسترس	إسكالديس إنغوردني · أندورا	بحيرة جبلية تحيط بها الغابات وتعكس القمم.	A mountain lake ringed by forest that mirrors the peaks.
+AO	Namibe Desert	Namib Desert Angola Namibe dunes	Namibe · Angola	صحراء ناميب	ناميب · أنغولا	امتداد من الكثبان الحمراء على الساحل الجنوبي الغربي.	A stretch of red dunes on the south-western coast.
+CM	Dja Faunal Reserve	Dja Faunal Reserve Cameroon rainforest river	East · Cameroon	محمية دجا	الشرق · الكاميرون	غابة مطيرة يحيط بها نهر دجا وهي من مواقع التراث العالمي.	A rainforest enclosed by the Dja river, a World Heritage site.
+DJ	Gaggadé Lake	Gaggade lake Djibouti Dikhil	Dikhil · Djibouti	بحيرة قاقادي	دخيل · جيبوتي	بحيرة صغيرة وسط أرض قاحلة من الحمم والصخور.	A small lake amid barren terrain of lava and rock.
+NE	Bilma Dunes	Bilma Niger dunes Kaouar	Agadez · Niger	كثبان بلما	أغاديس · النيجر	كثبان رملية ذهبية حول واحة بلما في شرق النيجر.	Golden sand dunes around the Bilma oasis in eastern Niger.
+ZM	Lumangwe Falls	Lumangwe Falls Zambia	Northern · Zambia	شلالات لومانغوي	الشمالية · زامبيا	شلالات عريضة على نهر كالونغوي وسط الغابة.	Broad falls on the Kalungwishi river amid forest.
+VE	Cueva del Guácharo	Guácharo Cave Venezuela	Monagas · Venezuela	كهف غواتشارو	موناغاس · فنزويلا	مغارة كبيرة في الجبال الشمالية الشرقية.	A large cave in the north-eastern mountains.
+VE	Playa Medina	Playa Medina Paria Venezuela	Sucre · Venezuela	شاطئ ميدينا	سوكري · فنزويلا	شاطئ نخيل ورمل ذهبي على شبه جزيرة باريا.	A beach of palms and golden sand on the Paria peninsula.
+GA	Pointe Denis Beach	Libreville Gabon coast Estuaire beach	Estuaire · Gabon	ساحل ليبرفيل	إستوير · الغابون	ساحل رملي على خليج غينيا قرب العاصمة.	A sandy coast on the Gulf of Guinea near the capital.
+SL	Banana Islands	Banana Islands Sierra Leone beach	Western Area · Sierra Leone	جزر الموز	المنطقة الغربية · سيراليون	جزر صغيرة بشواطئ رملية جنوب شبه جزيرة فريتاون.	Small islands with sandy beaches south of the Freetown peninsula.
+CG	Pointe-Noire Coast	Pointe-Noire Congo beach coast	Pointe-Noire · Republic of the Congo	ساحل بوانت نوار	بوانت نوار · جمهورية الكونغو	ساحل رملي على المحيط الأطلسي في أكبر المدن الساحلية.	A sandy Atlantic coast in the country's main coastal city.
+MW	Mount Mulanje Sapitwa	Sapitwa Peak Mulanje Malawi	Mulanje · Malawi	قمة سابيتوا	مولانجي · ملاوي	أعلى قمة في جبال مولانجي.	The highest peak in the Mulanje massif.
