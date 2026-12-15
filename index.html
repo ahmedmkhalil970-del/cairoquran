@@ -693,8 +693,8 @@ html.hide-prayers #prayers,html.hide-wx #wx,html.hide-hijri #hijri,html.hide-rcd
 </div>
 
 <audio id="radio" preload="none"></audio>
-<script src="i18n/ar.js?v=8"></script>
-<script src="i18n/en.js?v=8"></script>
+<script src="i18n/ar.js?v=9"></script>
+<script src="i18n/en.js?v=9"></script>
 <script src="data/places.js?v=2"></script>
 
 <script>/* adhan-js 4.4.3 · MIT License · github.com/batoulapps/adhan-js */
@@ -2411,14 +2411,30 @@ html.hide-prayers #prayers,html.hide-wx #wx,html.hide-hijri #hijri,html.hide-rcd
       updMsg(t('updPermission'));
     } else if (st === 'installing') {
       updMsg(t('updInstall'));
+      // If the install screen never shows, or is closed without installing, the notice must not stay stuck:
+      // the app reports 'returned', and after 30 s the notice offers «تثبيت» again (the file is already downloaded).
+      clearTimeout(updWatch); updWatch = setTimeout(() => { if (updBusy) window.__qtvUpd('returned'); }, 30000);
+    } else if (st === 'returned') {
+      clearTimeout(updWatch);
+      updBusy = false; updReady = true;
+      $('updNow').disabled = false; $('updLater').disabled = false; $('updBar').hidden = true;
+      $('updNow').textContent = t('updInstallBtn'); updMsg(t('updNotDone'));
+      if (updOpen) $('updNow').focus();
     } else if (st.indexOf('error') === 0) {
+      clearTimeout(updWatch); updReady = false;
       updBusy = false; $('updNow').disabled = false; $('updLater').disabled = false; $('updBar').hidden = true;
       updMsg(t('updFailed', codeHint(true)));
       $('updNow').textContent = t('updRetry'); $('updNow').focus();
     }
   };
+  let updWatch = 0, updReady = false;       // updReady: downloaded, the installer can open again without a new download
   function startUpdate() {
     if (!CAN_SELF_UPDATE || updBusy) return;
+    if (updReady && NATIVE.installNow) {
+      updBusy = true; $('updNow').disabled = true; $('updLater').disabled = true;
+      try { NATIVE.installNow(); } catch (e) { updReady = false; window.__qtvUpd('error:bridge'); }
+      return;
+    }
     updBusy = true; $('updNow').disabled = true; $('updLater').disabled = true;
     $('updBar').hidden = false; $('updFill').style.width = '0%';
     updMsg(t('updDownloadingNoPct'));

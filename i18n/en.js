@@ -174,6 +174,7 @@
     updPermission: 'One time only: allow this app to install, then press Back',
     updInstall: 'Press “Install” on the next screen',
     updFailed: function (hint) { return 'The update could not be completed now. Try again. ' + hint; },
+    updInstallBtn: 'Install', updNotDone: 'The update is not installed yet. Press “Install” to open the install screen again',
     updRetry: 'Try again',
 
     photoCredit: function (by, lic) { return 'Photo: ' + (by ? by + ' · ' : '') + lic + ' · Wikimedia Commons'; },

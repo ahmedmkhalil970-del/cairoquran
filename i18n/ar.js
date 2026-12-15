@@ -118,6 +118,7 @@
     updPermission: 'مرة واحدة فقط: فعّل السماح لهذا التطبيق بالتثبيت، ثم اضغط رجوع',
     updInstall: 'اضغط «تثبيت» في الشاشة التالية',
     updFailed: function (hint) { return 'تعذّر التحديث الآن. حاول مرة أخرى، ' + hint; },
+    updInstallBtn: 'تثبيت', updNotDone: 'لم يكتمل التثبيت بعد. اضغط «تثبيت» لفتح شاشة التثبيت مرة أخرى',
     updRetry: 'حاول مرة أخرى',
 
     photoCredit: function (by, lic) { return 'صورة: ' + (by ? by + ' · ' : '') + lic + ' · ويكيميديا كومنز'; },
