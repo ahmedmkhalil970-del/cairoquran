@@ -84,7 +84,7 @@ def safe(row):
     try: return country_ideas(row)
     except Exception as e: print('failed', row, e, flush=True); return []
 t0 = time.time()
-with ThreadPoolExecutor(3) as ex:   # three countries at once; results kept in the order asked
+with ThreadPoolExecutor(8) as ex:   # eight countries at once (each search takes about a minute on Wikidata); results kept in the order asked
     for ls in ex.map(safe, lines): out.extend(ls)
 print('ideas gathered in %d s' % (time.time() - t0))
 open('out/ideas.tsv', 'w', encoding='utf-8').write('\n'.join(out) + '\n')

@@ -15,7 +15,7 @@ REQ = sys.argv[1] if len(sys.argv) > 1 else '.github/photos/request.tsv'
 OUT = 'out'
 PER_PLACE, PLACES_PER_SHEET = 6, 4
 MIN_W, MIN_RATIO, MAX_RATIO = 1600, 1.2, 2.4
-WORKERS = int(os.environ.get('WORKERS', '4'))            # places searched at once (Commons answers 429 if pushed harder)
+WORKERS = int(os.environ.get('WORKERS', '6'))            # places searched at once (Commons answers 429 if pushed harder)
 BUDGET = float(os.environ.get('BUDGET_MIN', '40')) * 60  # stop searching after this long and publish what was found
 UA = 'CairoQuranPhotoCandidates/1.0 (slideshow photo search; github.com/' + os.environ.get('GITHUB_REPOSITORY', 'cairoquran') + ')'
 API = 'https://commons.wikimedia.org/w/api.php'
@@ -39,28 +39,37 @@ def text(v):
     return html.unescape(re.sub(r'<[^>]+>', '', v or '')).strip()
 
 def search(q, cat=None):
+    # Two steps: sizes of many files first (cheap), then the licence and author of the fitting ones only (the slow part)
     if cat:   # the files of a Commons category (the place's own photos, so they rarely show another place)
         p = {'action': 'query', 'format': 'json', 'generator': 'categorymembers', 'gcmtitle': 'Category:' + cat, 'gcmtype': 'file',
-             'gcmlimit': 100, 'prop': 'imageinfo', 'iiprop': 'url|size|mime|extmetadata', 'iiurlwidth': 330,
-             'iiextmetadatafilter': 'Artist|LicenseShortName|Credit'}
+             'gcmlimit': 100, 'prop': 'imageinfo', 'iiprop': 'size|mime'}
     else:
         p = {'action': 'query', 'format': 'json', 'generator': 'search', 'gsrsearch': q + ' filetype:bitmap', 'gsrnamespace': 6,
-             'gsrlimit': 50, 'prop': 'imageinfo', 'iiprop': 'url|size|mime|extmetadata', 'iiurlwidth': 330,
-             'iiextmetadatafilter': 'Artist|LicenseShortName|Credit'}
+             'gsrlimit': 50, 'prop': 'imageinfo', 'iiprop': 'size|mime'}
     d = json.loads(get(API + '?' + urllib.parse.urlencode(p)))
     pages = sorted((d.get('query') or {}).get('pages', {}).values(), key=lambda x: x.get('index', 0))
     if cat:   # largest photos first: in a category they come in name order
         pages.sort(key=lambda x: -((x.get('imageinfo') or [{}])[0].get('width', 0) or 0))
-    out = []
+    fit = []
     for pg in pages:
         ii = (pg.get('imageinfo') or [{}])[0]
-        w, h = ii.get('width', 0), ii.get('height', 1)
+        w, h = ii.get('width', 0), ii.get('height', 1) or 1
+        if ii.get('mime') == 'image/jpeg' and w >= MIN_W and MIN_RATIO <= w / h <= MAX_RATIO: fit.append(pg['title'])
+        if len(fit) == 3 * PER_PLACE: break
+    if not fit: return []
+    d = json.loads(get(API + '?' + urllib.parse.urlencode({'action': 'query', 'format': 'json', 'titles': '|'.join(fit),
+        'prop': 'imageinfo', 'iiprop': 'url|size|extmetadata', 'iiurlwidth': 330, 'iiextmetadatafilter': 'Artist|LicenseShortName|Credit'})))
+    info = {pg['title']: (pg.get('imageinfo') or [{}])[0] for pg in (d.get('query') or {}).get('pages', {}).values()}
+    norm = {x['to']: x['from'] for x in (d.get('query') or {}).get('normalized', [])}
+    info.update({norm[t]: v for t, v in list(info.items()) if t in norm})
+    out = []
+    for t in fit:
+        ii = info.get(t) or {}
         meta = ii.get('extmetadata') or {}
         lic = text((meta.get('LicenseShortName') or {}).get('value'))
         by = text((meta.get('Artist') or {}).get('value')) or text((meta.get('Credit') or {}).get('value'))
-        if ii.get('mime') != 'image/jpeg' or w < MIN_W or not (MIN_RATIO <= w / h <= MAX_RATIO): continue
         if not FREE.match(lic) or re.search(r'\b(NC|ND)\b', lic): continue
-        out.append({'title': pg['title'][5:], 'w': w, 'h': h, 'by': re.sub(r'\s+', ' ', by)[:80], 'lic': lic, 'thumb': ii.get('thumburl')})
+        out.append({'title': t[5:], 'w': ii.get('width', 0), 'h': ii.get('height', 0), 'by': re.sub(r'\s+', ' ', by)[:80], 'lic': lic, 'thumb': ii.get('thumburl')})
         if len(out) == PER_PLACE: break
     return out
 
@@ -89,7 +98,7 @@ def sheets(places):
         try: return u, get(u, tries=3)
         except Exception: return u, b''
     urls = [c['thumb'] for pl in places for c in pl['candidates'] if c.get('thumb')]
-    with ThreadPoolExecutor(8) as ex: thumbs = dict(ex.map(fetch, urls))
+    with ThreadPoolExecutor(12) as ex: thumbs = dict(ex.map(fetch, urls))
     groups = [places[i:i + PLACES_PER_SHEET] for i in range(0, len(places), PLACES_PER_SHEET)]
     for n, g in enumerate(groups, 1):
         W = PER_PLACE * (TW + GAP) + GAP
