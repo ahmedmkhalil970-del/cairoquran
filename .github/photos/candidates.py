@@ -7,6 +7,7 @@
 #   sheet-NN.jpg     contact sheets: 4 places per sheet, 6 candidates each (24 per sheet), numbered "row.letter"
 # Picking is done by eye from the sheets; the chosen "row.letter" lines then become entries in data/places.js.
 import html, json, os, re, sys, time, urllib.parse, urllib.request
+from concurrent.futures import ThreadPoolExecutor
 from io import BytesIO
 from PIL import Image, ImageDraw, ImageFont
 
@@ -14,6 +15,8 @@ REQ = sys.argv[1] if len(sys.argv) > 1 else '.github/photos/request.tsv'
 OUT = 'out'
 PER_PLACE, PLACES_PER_SHEET = 6, 4
 MIN_W, MIN_RATIO, MAX_RATIO = 1600, 1.2, 2.4
+WORKERS = int(os.environ.get('WORKERS', '4'))            # places searched at once (Commons answers 429 if pushed harder)
+BUDGET = float(os.environ.get('BUDGET_MIN', '40')) * 60  # stop searching after this long and publish what was found
 UA = 'CairoQuranPhotoCandidates/1.0 (slideshow photo search; github.com/' + os.environ.get('GITHUB_REPOSITORY', 'cairoquran') + ')'
 API = 'https://commons.wikimedia.org/w/api.php'
 FREE = re.compile(r'^(CC BY(-SA)? [0-9.]+( [A-Za-z]{2,})?|CC0( 1\.0)?|Public domain|PD.*)$', re.I)
@@ -82,6 +85,11 @@ def font(size):
 def sheets(places):
     TW, TH, HEAD, GAP = 330, 220, 30, 8
     f, fs = font(20), font(15)
+    def fetch(u):
+        try: return u, get(u, tries=3)
+        except Exception: return u, b''
+    urls = [c['thumb'] for pl in places for c in pl['candidates'] if c.get('thumb')]
+    with ThreadPoolExecutor(8) as ex: thumbs = dict(ex.map(fetch, urls))
     groups = [places[i:i + PLACES_PER_SHEET] for i in range(0, len(places), PLACES_PER_SHEET)]
     for n, g in enumerate(groups, 1):
         W = PER_PLACE * (TW + GAP) + GAP
@@ -94,7 +102,7 @@ def sheets(places):
             for j, cand in enumerate(pl['candidates']):
                 x = GAP + j * (TW + GAP)
                 try:
-                    t = Image.open(BytesIO(get(cand['thumb']))).convert('RGB')
+                    t = Image.open(BytesIO(thumbs[cand['thumb']])).convert('RGB')
                     t.thumbnail((TW, TH))
                     img.paste(t, (x + (TW - t.width) // 2, y + HEAD + (TH - t.height) // 2))
                 except Exception:
@@ -102,35 +110,43 @@ def sheets(places):
                 label = '%d.%s  %d' % (pl['row'], 'abcdef'[j], cand['w'])
                 d.rectangle([x, y + HEAD, x + 8 + d.textlength(label, font=fs), y + HEAD + 22], fill=(0, 0, 0))
                 d.text((x + 4, y + HEAD + 2), label, fill=(255, 255, 255), font=fs)
-                time.sleep(0.2)
             if not pl['candidates']:
                 d.text((GAP, y + HEAD + 90), 'no candidates', fill=(200, 90, 90), font=f)
         img.save(os.path.join(OUT, 'sheet-%02d.jpg' % n), quality=85)
 
+def find(i, r, t0):
+    c, k, q = r[0], r[1], r[2]
+    cat = r[8].strip() if len(r) > 8 and r[8].strip() not in ('', '-') else None
+    country = (r[3].split('·')[-1].strip() if len(r) > 3 else '')
+    cands, seen = [], set()
+    if time.time() - t0 > BUDGET:
+        print('%3d %-3s %-40s skipped (time budget)' % (i, c, q[:40]))
+        return {'row': i, 'c': c, 'k': k, 'q': q, 'candidates': [], 'skipped': True}
+    def add(found):
+        for x in found:
+            if x['title'] not in seen and len(cands) < PER_PLACE: seen.add(x['title']); cands.append(x)
+    steps = [('category', lambda: search(None, cat) if cat else [])]
+    steps += [('query', lambda: search(q)), ('name', lambda: search(k) if k.lower() != q.lower() else [])]
+    if not cat:   # an idea from Wikidata already carries its category: no need to ask Wikidata again
+        steps += [('wikidata', lambda: (lambda w: search(None, w) if w else [])(wikidata_category(k, country)))]
+    for name, fn in steps:
+        if len(cands) >= 4: break          # enough to choose from
+        try: add(fn())
+        except Exception as e: print('search failed', i, name, k, e)
+    print('%3d %-3s %-40s %d' % (i, c, q[:40], len(cands)), flush=True)
+    time.sleep(0.5)
+    return {'row': i, 'c': c, 'k': k, 'q': q, 'candidates': cands}
+
 def main():
     os.makedirs(OUT, exist_ok=True)
     rows = [l.split('\t') for l in open(REQ, encoding='utf-8').read().strip('\n').split('\n') if l.strip()]
-    places = []
-    for i, r in enumerate(rows):
-        c, k, q = r[0], r[1], r[2]
-        cat = r[8].strip() if len(r) > 8 and r[8].strip() else None
-        country = (r[3].split('·')[-1].strip() if len(r) > 3 else '')
-        cands, seen = [], set()
-        def add(found):
-            for x in found:
-                if x['title'] not in seen and len(cands) < PER_PLACE: seen.add(x['title']); cands.append(x)
-        steps = [('category', lambda: search(None, cat) if cat else [])]
-        steps += [('query', lambda: search(q)), ('name', lambda: search(k) if k.lower() != q.lower() else [])]
-        steps += [('wikidata', lambda: (lambda w: search(None, w) if w and w != cat else [])(wikidata_category(k, country)))]
-        for name, fn in steps:
-            if len(cands) >= 4: break          # enough to choose from
-            try: add(fn())
-            except Exception as e: print('search failed', i, name, k, e)
-        print('%3d %-3s %-40s %d' % (i, c, q[:40], len(cands)))
-        places.append({'row': i, 'c': c, 'k': k, 'q': q, 'candidates': cands})
-        time.sleep(2)
+    t0 = time.time()
+    with ThreadPoolExecutor(WORKERS) as ex:
+        places = list(ex.map(lambda a: find(a[0], a[1], t0), enumerate(rows)))
+    print('searched in %d s' % (time.time() - t0))
     json.dump(places, open(os.path.join(OUT, 'candidates.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     sheets(places)
-    print('places', len(places), 'with candidates', sum(1 for p in places if p['candidates']))
+    print('places', len(places), 'with candidates', sum(1 for p in places if p['candidates']),
+          'skipped (time budget)', sum(1 for p in places if p.get('skipped')))
 
 main()
