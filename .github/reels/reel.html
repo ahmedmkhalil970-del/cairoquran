@@ -37,6 +37,56 @@ canvas{position:absolute;inset:0}
 .end .t{font:700 104px Amiri;direction:ltr}.end .t b{color:#e8c27a}
 .end .s{font:300 44px "Readex Pro";line-height:1.6;color:rgba(253,246,233,.86)}
 .end .u{font:400 48px "Readex Pro";color:#e8c27a;direction:ltr;letter-spacing:.04em;margin-top:10px}
+
+/* ---- v2 styles «night» (سكينة الليل) and «modern» (هادئ وعصري): hook in the first seconds, question card at the end ---- */
+#v2{position:absolute;inset:0}
+#v2 .x{position:absolute}
+#v2 .w{display:inline-block;white-space:nowrap;opacity:0}
+#shade2{position:absolute;inset:0}
+.night #shade2{background:linear-gradient(180deg,rgba(5,8,22,.78) 0%,rgba(5,8,22,.3) 22%,rgba(5,8,22,.45) 50%,rgba(5,8,22,.35) 72%,rgba(5,8,22,.88) 100%)}
+.night .b2{top:236px;left:0;right:0;display:flex;flex-direction:column;align-items:center;gap:10px;font:700 34px Amiri;color:#e8c27a;direction:ltr}
+.night .b2 img{width:84px;height:84px;border-radius:50%;box-shadow:0 0 0 2px rgba(232,194,122,.6)}
+.night .h2{top:470px;left:90px;right:150px;text-align:center;font:700 62px/1.35 Amiri;color:#f6efdf;text-shadow:0 2px 18px rgba(0,0,0,.6)}
+.night .h2 b{color:#e8c27a}
+.night #shade2:after{content:"";position:absolute;inset:0;background:rgba(14,26,54,.32);mix-blend-mode:multiply}
+.night .orn{display:flex;align-items:center;justify-content:center;gap:16px;margin:16px 0}
+.night .orn i{display:block;width:120px;height:2px;background:linear-gradient(90deg,transparent,#e8c27a)}
+.night .orn i:last-child{transform:scaleX(-1)}
+.night .orn b{width:12px;height:12px;background:#e8c27a;transform:rotate(45deg)}
+.night .v2{left:90px;right:150px;text-align:center;font-family:"Amiri Quran",Amiri,serif;line-height:1.85;color:#fff;text-shadow:0 2px 16px rgba(0,0,0,.65);display:flex;flex-wrap:wrap;justify-content:center;align-content:center;column-gap:.3em}
+.night .w.now{color:#e8c27a;text-shadow:0 0 22px rgba(232,194,122,.55),0 2px 14px rgba(0,0,0,.6)}
+.night .m2{top:1360px;left:90px;right:150px;text-align:center;font-family:Amiri}
+.night .m2 .s{font-size:40px;font-weight:700;color:#e8c27a}
+.night .m2 .r{font-size:32px;color:#c4cee0;margin-top:6px}
+.night .q2{left:90px;right:150px;top:930px;border-radius:36px;padding:56px 46px 46px;background:rgba(14,26,54,.86);border:2px solid rgba(232,194,122,.75);text-align:center;font-family:Amiri;box-shadow:0 20px 60px rgba(0,0,0,.45)}
+.night .q2 .q{font-size:60px;font-weight:700;line-height:1.4;color:#f6efdf}
+.night .q2 .c{font-size:36px;color:#e8c27a;margin-top:26px}
+.night .q2 .row{display:flex;justify-content:center;gap:48px;margin-top:34px;font-size:32px;color:#c4cee0}
+.night .q2 .row span{display:flex;align-items:center;gap:12px}
+.night .u2{left:0;right:0;top:1540px;text-align:center;font:400 34px Amiri;color:#e8c27a;direction:ltr;letter-spacing:1px}
+.modern #shade2{background:linear-gradient(180deg,rgba(5,8,22,.6) 0%,rgba(5,8,22,.1) 20%,rgba(5,8,22,.25) 40%,rgba(14,26,54,.6) 62%,rgba(5,8,22,.92) 100%)}
+.modern .b2{top:232px;right:150px;display:flex;align-items:center;gap:16px;font:600 30px "Readex Pro";color:#fff}
+.modern .b2 img{width:58px;height:58px;border-radius:16px}
+.modern .b2 small{display:block;font-weight:300;font-size:24px;color:#c4cee0}
+.modern .h2{top:440px;left:90px;right:150px;text-align:right;font:300 66px/1.3 "Readex Pro";color:#fff;text-shadow:0 2px 16px rgba(0,0,0,.45)}
+.modern .h2 b{font-weight:600;color:#e8c27a}
+.modern .h2 .ln{width:90px;height:6px;border-radius:3px;background:#e8c27a;margin-top:28px}
+.modern .v2{left:90px;right:150px;text-align:center;font-family:"Amiri Quran",Amiri,serif;line-height:2.05;color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.55);display:flex;flex-wrap:wrap;justify-content:center;align-content:center;column-gap:.3em}
+.modern .w{border-radius:14px;padding:0 10px}
+.modern .w.now{background:#e8c27a;color:#161d37;text-shadow:none}
+.modern .m2{top:1400px;right:150px;left:90px;display:flex;justify-content:center;gap:14px;font:400 28px "Readex Pro"}
+.modern .m2 span{padding:10px 24px;border-radius:40px;background:rgba(14,26,54,.7);border:1px solid rgba(232,194,122,.5);color:#fff}
+.modern .m2 span.s{color:#e8c27a;font-weight:600}
+.modern .q2{left:60px;right:150px;top:1010px;border-radius:44px;padding:52px 56px 48px;background:rgba(22,29,55,.95);font-family:"Readex Pro";box-shadow:0 30px 80px rgba(0,0,0,.5);border:1px solid rgba(232,194,122,.35)}
+.modern .q2 .k{display:flex;align-items:center;gap:14px;font-size:28px;color:#e8c27a;font-weight:600}
+.modern .q2 .q{font-size:56px;font-weight:600;line-height:1.4;color:#fff;margin-top:22px}
+.modern .q2 .btns{display:flex;gap:16px;margin-top:40px}
+.modern .q2 .btn{flex:1;display:flex;align-items:center;justify-content:center;gap:12px;height:96px;border-radius:26px;font-size:32px;font-weight:600}
+.modern .q2 .btn.p{background:#e8c27a;color:#161d37}
+.modern .q2 .btn.o{border:2px solid rgba(232,194,122,.8);color:#e8c27a}
+.q2 .lines{font-size:36px;line-height:1.7;color:#f6efdf;text-align:center}
+.night .q2 .lines{font-size:40px}
+.modern .u2{left:0;right:0;top:1560px;text-align:center;font:300 28px "Readex Pro";color:#c4cee0;direction:ltr}
 </style>
 </head>
 <body>
@@ -51,6 +101,7 @@ canvas{position:absolute;inset:0}
 <div class="ref" id="ref"></div>
 <div class="note" id="note" hidden></div>
 <div class="credit" id="credit" hidden></div>
+<div id="v2" hidden><div id="shade2"></div></div>
 <div class="end" id="end"><div class="t"><b>Cairo</b> Quran</div><div class="s" id="endLines"></div><div class="u">cairoquran.com</div></div>
 <script>
 const W = 1080, H = 1920, cv = document.getElementById('bg'), c = cv.getContext('2d');
@@ -69,6 +120,7 @@ function star8(x, y, r) { c.beginPath(); for (let k = 0; k < 2; k++) { const a0 
 
 window.setup = function (data) {
   D = data;
+  if (data.style === 'night' || data.style === 'modern') return setup2(data);
   $('endLines').replaceChildren(...['تلاوات كبار القرّاء', D.radios || 'إذاعات القرآن الكريم', 'مواقيت الصلاة لمدينتك · الأذكار'].flatMap((l, i) => i ? [document.createElement('br'), l] : [l]));
   const st = D.style;
   if (st === 'cinema') { $('photo').hidden = false; $('shade').hidden = false; $('photo').style.backgroundImage = `url(${D.photo})`; }
@@ -95,6 +147,7 @@ window.setup = function (data) {
 };
 
 window.render = function (t) {
+  if (V2) return render2(t);
   const st = D.style, total = D.total, endAt = total - D.outro;
   // background
   c.setTransform(1, 0, 0, 1, 0, 0);
@@ -141,6 +194,74 @@ window.render = function (t) {
   for (const [id, a0] of [['series', 0], ['hook', 0], ['note', .4], ['credit', .4]]) $(id).style.opacity = win(t, a0, a0 + .5) * (1 - out);
   const e = $('end'); e.style.opacity = endIn; e.style.transform = `translateY(${(1 - endIn) * 24}px)`;
 };
+
+// ---- v2 styles ----
+let V2 = null;
+const esc = x => String(x || '').replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+const ICON = {
+  comment: '<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h16v11H9l-5 4z" stroke-linejoin="round"/></svg>',
+  save: '<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 3h12v18l-6-4-6 4z" stroke-linejoin="round"/></svg>',
+  share: '<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 4l7 7-7 7v-4c-6 0-9 2-11 6 0-7 3-12 11-12z" stroke-linejoin="round"/></svg>'
+};
+function setup2(d) {
+  const st = d.style; document.body.classList.add(st);
+  for (const id of ['brand', 'series', 'hook', 'reciter', 'verse', 'ref', 'note', 'credit', 'end']) $(id).hidden = true;
+  $('photo').hidden = false; $('photo').classList.add('place'); $('photo').style.backgroundImage = `url(${d.bg})`; $('photo').style.backgroundPosition = 'center';
+  $('photo').style.filter = st === 'night' ? 'brightness(.7) saturate(.85)' : 'brightness(.8) saturate(.9)';
+  const hook = esc(d.hook).replace(/\*([^*]+)\*/g, '<b>$1</b>'), q = esc(d.question), logo = `<img src="${d.logo}">`;
+  const lines = ['تلاوات كبار القرّاء', d.radios || 'إذاعات القرآن الكريم', 'مواقيت الصلاة لمدينتك · الأذكار'].map(esc).join('<br>');
+  const words = []; d.words.forEach(w => { if (w.mark && words.length) { words[words.length - 1].t += '\u00A0' + w.text; words[words.length - 1].end = w.end; } else words.push({ t: w.text, start: w.start, end: w.end }); });
+  let h = '';
+  if (st === 'night') {
+    h += `<div class="x b2">${logo}<span>Cairo Quran</span></div>`;
+    if (d.hook) h += `<div class="x h2"><div class="orn"><i></i><b></b><i></i></div>${hook}<div class="orn"><i></i><b></b><i></i></div></div>`;
+    h += `<div class="x v2"></div><div class="x m2"><div class="s">${esc(d.ref)}</div><div class="r">بصوت الشيخ ${esc(d.reciter)}</div></div>`;
+    if (!d.question) h += `<div class="x q2"><div class="lines">${lines}</div></div>`;
+    if (d.question) h += `<div class="x q2"><div class="q">${q}</div><div class="c">اكتب إجابتك في تعليق</div><div class="row"><span>${ICON.comment}علّق</span><span>${ICON.save}احفظ</span><span>${ICON.share}شارك</span></div></div>`;
+  } else {
+    h += `<div class="x b2"><div><span>Cairo Quran</span><small>تلاوات كبار القرّاء</small></div>${logo}</div>`;
+    if (d.hook) h += `<div class="x h2">${hook}<div class="ln"></div></div>`;
+    h += `<div class="x v2"></div><div class="x m2"><span class="s">${esc(d.ref)}</span><span>${esc(d.reciter)}</span></div>`;
+    if (d.question) h += `<div class="x q2"><div class="k">${ICON.comment}شاركنا</div><div class="q">${q}</div><div class="btns"><div class="btn p">${ICON.comment}علّق</div><div class="btn o">${ICON.save}احفظ</div><div class="btn o">${ICON.share}شارك</div></div></div>`;
+    else h += `<div class="x q2"><div class="lines">${lines}</div></div>`;
+  }
+  h += `<div class="x u2">cairoquran.com</div>`;
+  const v2 = $('v2'); v2.hidden = false; v2.insertAdjacentHTML('beforeend', h);
+  const v = v2.querySelector('.v2');
+  const spans2 = words.map(w => { const s = document.createElement('span'); s.className = 'w'; s.textContent = w.t; v.appendChild(s); return s; });
+  const box = st === 'night' ? [d.hook ? 700 : 560, 1330] : [d.hook ? 760 : 560, 1380];
+  v.style.top = box[0] + 'px'; v.style.height = (box[1] - box[0]) + 'px';
+  let size = 84; v.style.fontSize = size + 'px';
+  while ((v.scrollHeight > v.clientHeight + 2 || v.scrollWidth > v.clientWidth + 2) && size > 48) { size -= 4; v.style.fontSize = size + 'px'; }
+  V2 = { words, spans: spans2, el: q => v2.querySelector(q) };
+}
+function render2(t) {
+  const total = D.total, endAt = total - D.outro, at = t - D.intro;
+  c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, W, H);
+  $('photo').style.transform = `scale(${1.06 + .06 * Math.min(t / total, 1)})`;
+  const out = win(t, endAt, endAt + .5), askIn = win(t, endAt + .1, endAt + .7);
+  const set = (q, o, y = 0) => { const e = V2.el(q); if (e) { e.style.opacity = o; e.style.transform = `translateY(${y}px)`; } };
+  set('.b2', win(t, 0, .4));
+  // the hook opens large, then shrinks into a small title at the top that stays to the end
+  const hk = V2.el('.h2');
+  if (hk) {
+    const k = win(t, 2.4, 3.1), fin = win(t, .15, .5), night = D.style === 'night';
+    const sc = 1 - (1 - (night ? .61 : .58)) * k, dy = (night ? -82 : -108) * k + (1 - fin) * 18;
+    hk.style.transformOrigin = night ? 'center top' : 'right top';
+    hk.style.transform = `translateY(${dy}px) scale(${sc})`;
+    hk.style.opacity = fin * (1 - .18 * k);
+  }
+  set('.m2', win(t, .2, .8) * (1 - out));
+  set('.q2', askIn, (1 - askIn) * 60);
+  set('.u2', askIn);
+  V2.words.forEach((w, i) => {
+    const s = V2.spans[i];
+    const seen = win(at, w.start - .15, w.start + .1);
+    s.style.opacity = seen * (1 - out);
+    s.classList.toggle('now', at >= w.start && at < w.end);
+  });
+  c.fillStyle = `rgba(5,8,22,${1 - win(t, 0, .25)})`; c.fillRect(0, 0, W, H);
+}
 </script>
 </body>
 </html>
