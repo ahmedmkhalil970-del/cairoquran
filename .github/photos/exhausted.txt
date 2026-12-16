@@ -11,3 +11,9 @@ TH
 PH
 NP
 LK
+EG
+UZ
+JO
+MA
+OM
+MY
