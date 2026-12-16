@@ -17,13 +17,16 @@ Social: Facebook page "Cairo Quran" (creator page, ~94K followers), Instagram @c
   Closing cards: «تلاوات كبار القرّاء» / «إذاعات القرآن الكريم من مصر والسعودية» / «مواقيت الصلاة لمدينتك · الأذكار» / cairoquran.com.
 - **Audience is global** (all Muslims, and non-Muslims too), not Egypt only: backgrounds come from across the Islamic
   world and nature (`background: "commons:<search>"` in `reels.json`), not only Egyptian landmarks.
-- **No extra text on videos:** no hook line, series label or explanation above or below the verse. The viewer sees the
-  reciter and the verse at once. Series, reflections and questions go in the caption only.
+- **Reel templates (Ahmed, 16 Dec 2026):** `modern` is the main template, `night` is for night and dua reels
+  (`.github/reels/reel.html`, guide in `.github/content/README.md` on the content branch). On screen: a short emotional
+  `hook` that opens large for 2.5 s then stays as a small title, the verse word by word, and a closing card with the
+  `question` and comment/save/share. No series label and no explanation on the video; series and reflections stay in the
+  caption. Older styles (`place` and before) remain only for weeks scheduled before this decision.
 - **Times:** Kuwait time (UTC+3) for every schedule.
 
 ## Coordination
 - Sessions coordinate on issue #4 (the content channel). Read its latest comments before acting; post results there.
-- The main session owns the site, the TV app and the Meta/YouTube accounts. The content session owns `studio/`,
+- The main session owns the site, the TV app and the Meta/YouTube accounts. The social agent X (formerly the content session) owns `studio/`,
   `.github/content`, `.github/reels` and `.github/social`.
 
 ## Studio
