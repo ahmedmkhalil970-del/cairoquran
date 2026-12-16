@@ -17,3 +17,12 @@ JO
 MA
 OM
 MY
+US
+RU
+AU
+CA
+AE
+KZ
+AZ
+LB
+IQ
