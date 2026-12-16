@@ -1,0 +1,40 @@
+# Design samples for the v2 reel styles (night, modern). Renders .github/reels/samples-v2.json and publishes the MP4s
+# to the pre-release "reel-design-samples". That tag is not a content-<week> release, so the social publisher never posts it.
+name: reel-sample
+on:
+  push:
+    branches: [claude/reel-design]
+    paths: ['.github/reels/**', '.github/workflows/reel-sample.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: reel-sample
+  cancel-in-progress: true
+jobs:
+  render:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Tools
+        run: |
+          sudo rm -f /var/lib/man-db/auto-update
+          export DEBIAN_FRONTEND=noninteractive NEEDRESTART_SUSPEND=1
+          sudo -E apt-get update -qq -o Acquire::Retries=3 && sudo -E apt-get install -y -qq --no-install-recommends ffmpeg fonts-noto-core > /dev/null
+          npm i --no-save --silent playwright@1.56.1
+          npx playwright install --with-deps chromium > /dev/null
+      - name: Render samples
+        run: BATCH_FILE="$GITHUB_WORKSPACE/.github/reels/samples-v2.json" OUT_DIR="$RUNNER_TEMP/out" node .github/reels/build.mjs
+      - name: Publish (reel-design-samples)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG=reel-design-samples
+          cd "$RUNNER_TEMP/out" && ls -la
+          gh release delete "$TAG" -y --cleanup-tag -R "$GITHUB_REPOSITORY" || true
+          gh release create "$TAG" *.mp4 *.jpg -R "$GITHUB_REPOSITORY" --prerelease --latest=false --title "Reel design samples (v2)" --notes "Run ${GITHUB_RUN_ID}" \
+            || gh release create "$TAG" *.mp4 *.jpg -R "$GITHUB_REPOSITORY" --prerelease --latest=false --target main --title "Reel design samples (v2)" --notes "Run ${GITHUB_RUN_ID}"

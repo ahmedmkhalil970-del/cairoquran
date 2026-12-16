@@ -14,6 +14,7 @@ const FPS = 30, INTRO = 0.3, OUTRO = 2.6; // the recitation starts at once: the 
 const API = 'https://api.quran.com/api/v4';
 const UA = { 'user-agent': 'CairoQuran-Reels/1.0 (https://cairoquran.com; contact@cairoquran.com)' };
 const ar = n => String(n).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
+const LOGO = (() => { try { return 'data:image/png;base64,' + readFileSync(join(HERE, '..', '..', 'icon-512.png')).toString('base64'); } catch { return ''; } })();
 
 function radiosLine(html) {
   // "إذاعات القرآن الكريم من مصر والسعودية", read from the live-radio group in the site's station list
@@ -152,12 +153,13 @@ async function build(s, browser) {
   const photo = 'data:image/jpeg;base64,' + img.toString('base64');
   const first = s.verses[0].split(':')[1], last = s.verses[s.verses.length - 1].split(':')[1];
   const ref = `${s.surah} · ${first === last ? 'الآية ' + ar(first) : 'الآيات ' + ar(first) + '–' + ar(last)}`;
-  const total = INTRO + audioLen + OUTRO;
+  const outro = s.question ? 4.5 : OUTRO;          // v2 styles end on a question card that stays 4.5 s
+  const total = INTRO + audioLen + outro;
 
   const page = await browser.newPage({ viewport: { width: 1080, height: 1920 } });
   await page.goto('file://' + join(HERE, 'reel.html'));
   await page.evaluate(() => document.fonts.ready);
-  await page.evaluate(d => setup(d), { style: s.style, photo, reciter: s.reciter, label: s.label, words, ref, total, intro: INTRO, outro: OUTRO, env: envN, radios: RADIOS, bg, credit });
+  await page.evaluate(d => setup(d), { style: s.style, photo, reciter: s.reciter, label: s.label, words, ref, total, intro: INTRO, outro, env: envN, radios: RADIOS, bg, credit, hook: s.hook || null, question: s.question || null, logo: LOGO });
   await page.evaluate(() => Promise.all([...document.fonts].map(f => f.load())));
   await page.waitForTimeout(800);
   const frames = Math.ceil(total * FPS);
@@ -192,7 +194,7 @@ mkdirSync(OUT, { recursive: true });
 const browser = await chromium.launch();
 let failed = 0;
 const captions = [], made = [];
-for (const s of samples) { if (s.skip) { failed++; console.error(`!! ${s.id}: ${s.skip}`); continue; } try { const r = await build(s, browser); const cap = s.caption ? s.caption.replace('{{verse}}', r.verse).replace('{{ref}}', r.ref) : ''; made.push({ id: s.id, file: s.id + '.mp4', cover: s.id + '.jpg', type: s.type || 'reel', at: s.at || null, when: s.when || '', platforms: s.platforms || ['facebook', 'instagram'], title: s.title ? s.title.replace('{{ref}}', r.ref) : null, caption: cap, meta: { series: s.series || null, style: s.style, background: s.background || null, hook: s.hook || null, reciter: s.reciter, recitation: s.recitation, verses: s.verses } }); if (s.caption) captions.push(`### ${s.id}${s.when ? ' · ' + s.when : ''}\n\n${s.caption.replace('{{verse}}', r.verse).replace('{{ref}}', r.ref)}\n`); } catch (e) { failed++; console.error(`!! ${s.id}: ${e.message}`); } }
+for (const s of samples) { if (s.skip) { failed++; console.error(`!! ${s.id}: ${s.skip}`); continue; } try { const r = await build(s, browser); const cap = s.caption ? s.caption.replace('{{verse}}', r.verse).replace('{{ref}}', r.ref) : ''; made.push({ id: s.id, file: s.id + '.mp4', cover: s.id + '.jpg', type: s.type || 'reel', at: s.at || null, when: s.when || '', platforms: s.platforms || ['facebook', 'instagram'], title: s.title ? s.title.replace('{{ref}}', r.ref) : null, caption: cap, meta: { series: s.series || null, style: s.style, background: s.background || null, hook: s.hook || null, question: s.question || null, reciter: s.reciter, recitation: s.recitation, verses: s.verses } }); if (s.caption) captions.push(`### ${s.id}${s.when ? ' · ' + s.when : ''}\n\n${s.caption.replace('{{verse}}', r.verse).replace('{{ref}}', r.ref)}\n`); } catch (e) { failed++; console.error(`!! ${s.id}: ${e.message}`); } }
 if (captions.length) writeFileSync(join(OUT, 'captions.md'), captions.join('\n'));
 writeFileSync(join(OUT, 'reels.json'), JSON.stringify(made, null, 2));
 await browser.close();

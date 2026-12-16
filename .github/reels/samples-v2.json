@@ -1,0 +1,24 @@
+[
+  {
+    "id": "v2-night-husary-13-28",
+    "style": "night",
+    "recitation": 6, "expect": ["husar", "murattal"],
+    "reciter": "محمود خليل الحصري", "label": "مرتّل",
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/7/70/Hussary.jpg",
+    "verses": ["13:28"], "surah": "سورة الرعد",
+    "background": "file:Night Sky Stars Silverthorne (Unsplash).jpg",
+    "hook": "لمن يبحث عن الطمأنينة الليلة",
+    "question": "ما أكثر ما يطمئن قلبك الليلة؟"
+  },
+  {
+    "id": "v2-modern-husary-13-28",
+    "style": "modern",
+    "recitation": 6, "expect": ["husar", "murattal"],
+    "reciter": "محمود خليل الحصري", "label": "مرتّل",
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/7/70/Hussary.jpg",
+    "verses": ["13:28"], "surah": "سورة الرعد",
+    "background": "file:Alone in the unspoilt wilderness (Unsplash).jpg",
+    "hook": "لمن يبحث عن *الطمأنينة* الليلة",
+    "question": "ما أكثر ما يطمئن قلبك الليلة؟"
+  }
+]
