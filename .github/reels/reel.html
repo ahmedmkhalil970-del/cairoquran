@@ -235,7 +235,15 @@ function render2(t) {
   const out = win(t, endAt, endAt + .5), askIn = win(t, endAt + .1, endAt + .7);
   const set = (q, o, y = 0) => { const e = V2.el(q); if (e) { e.style.opacity = o; e.style.transform = `translateY(${y}px)`; } };
   set('.b2', win(t, 0, .4));
-  set('.h2', win(t, .15, .5) * (1 - win(t, 2.2, 2.6)), (1 - win(t, .15, .5)) * 18);
+  // the hook opens large, then shrinks into a small title at the top that stays to the end
+  const hk = V2.el('.h2');
+  if (hk) {
+    const k = win(t, 2.4, 3.1), fin = win(t, .15, .5), night = D.style === 'night';
+    const sc = 1 - (1 - (night ? .61 : .58)) * k, dy = (night ? -82 : -108) * k + (1 - fin) * 18;
+    hk.style.transformOrigin = night ? 'center top' : 'right top';
+    hk.style.transform = `translateY(${dy}px) scale(${sc})`;
+    hk.style.opacity = fin * (1 - .18 * k);
+  }
   set('.m2', win(t, .2, .8) * (1 - out));
   set('.q2', askIn, (1 - askIn) * 60);
   set('.u2', askIn);
