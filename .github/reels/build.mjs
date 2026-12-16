@@ -14,6 +14,14 @@ const FPS = 30, INTRO = 0.3, OUTRO = 2.6; // the recitation starts at once: the 
 const API = 'https://api.quran.com/api/v4';
 const UA = { 'user-agent': 'CairoQuran-Reels/1.0 (https://cairoquran.com; contact@cairoquran.com)' };
 const ar = n => String(n).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
+const V2_BG = {
+  modern: ['Sunrise Over the Ocean.jpg', 'Sunrise on the lake.jpg', 'Sea sky and clouds, Ibiza, Spain.jpg', 'Waves in sea.jpg', 'Great Sand Dunes - Candido 200 7.jpg',
+    'Mountains 736886.jpg', 'Lake Kaurapataka - 05.jpg', 'Spruce forest at Holma.jpg', 'Peaceful waterfall (Unsplash).jpg', 'Aberfeldy valley 03 panorama.jpg',
+    'Snow-capped mountain range.jpg', 'Meadow in Niederfinow 2021-07-17 29.jpg', 'Alone in the unspoilt wilderness (Unsplash).jpg', 'Matterhorn sunset 2016 (Unsplash).jpg',
+    'Grand Canyon South Rim at Sunset.jpg', 'Monument Valley Arizona Panoramic.jpg'],
+  night: ['Night Sky Stars Silverthorne (Unsplash).jpg', 'Stars in the sky (Unsplash).jpg', 'Moving stars above Fryeburg (Unsplash).jpg', 'Crescent moon 2025.jpg',
+    'Waxing half moon over Brofjorden 1.jpg', 'Full moon in Sagittarius.jpg']
+};
 const LOGO = (() => { try { return 'data:image/png;base64,' + readFileSync(join(HERE, '..', '..', 'icon-512.png')).toString('base64'); } catch { return ''; } })();
 
 function radiosLine(html) {
@@ -141,6 +149,10 @@ async function build(s, browser) {
   const peak = Math.max(...env, 1e-6); const envN = env.map(x => +(Math.min(1, x / peak)).toFixed(3));
 
   let bg = null, credit = null;
+  // v2 styles: «modern» (the main template) and «night» (night and dua reels). Without a chosen background they take one
+  // from a fixed list of CC0 photos, the same one for the same item id, so a re-render gives the same video.
+  if (!s.style) s.style = 'modern';
+  if (!s.background && V2_BG[s.style]) { const L = V2_BG[s.style]; s.background = 'file:' + L[[...s.id].reduce((a, ch) => (a * 31 + ch.charCodeAt(0)) >>> 0, 7) % L.length]; }
   if (s.background) {
     const pl = s.background.startsWith('file:') ? await commonsFile(s.background.slice(5))
       : s.background.startsWith('commons:') ? await commons(s.background.slice(8), s.background_n || 0) : place(s.background, s.background_n || 0);

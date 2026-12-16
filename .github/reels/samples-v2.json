@@ -1,24 +1,22 @@
 [
   {
-    "id": "v2-night-husary-13-28",
-    "style": "night",
-    "recitation": 6, "expect": ["husar", "murattal"],
-    "reciter": "محمود خليل الحصري", "label": "مرتّل",
-    "photo": "https://upload.wikimedia.org/wikipedia/commons/7/70/Hussary.jpg",
-    "verses": ["13:28"], "surah": "سورة الرعد",
-    "background": "file:Night Sky Stars Silverthorne (Unsplash).jpg",
-    "hook": "لمن يبحث عن الطمأنينة الليلة",
-    "question": "ما أكثر ما يطمئن قلبك الليلة؟"
+    "id": "v2-modern-abdulbasit-94-5",
+    "style": "modern",
+    "recitation": 2, "expect": ["bas", "murattal"],
+    "reciter": "عبد الباسط عبد الصمد", "label": "مرتّل",
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/b/b9/Abdul_Basit_Abd_us-Samad_in_South_Africa_in_1966_%283%29_%28cropped%29.jpg",
+    "verses": ["94:5", "94:6"], "surah": "سورة الشرح",
+    "hook": "لمن أثقلته *الهموم* اليوم",
+    "question": "ما الأمر الذي تدعو الله أن ييسّره لك؟"
   },
   {
-    "id": "v2-modern-husary-13-28",
-    "style": "modern",
-    "recitation": 6, "expect": ["husar", "murattal"],
-    "reciter": "محمود خليل الحصري", "label": "مرتّل",
-    "photo": "https://upload.wikimedia.org/wikipedia/commons/7/70/Hussary.jpg",
-    "verses": ["13:28"], "surah": "سورة الرعد",
-    "background": "file:Alone in the unspoilt wilderness (Unsplash).jpg",
-    "hook": "لمن يبحث عن *الطمأنينة* الليلة",
-    "question": "ما أكثر ما يطمئن قلبك الليلة؟"
+    "id": "v2-night-minshawi-2-201",
+    "style": "night",
+    "recitation": 9, "expect": ["minshaw", "murattal"],
+    "reciter": "محمد صديق المنشاوي", "label": "مرتّل",
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/e/ee/Elminshwey.jpg",
+    "verses": ["2:201"], "surah": "سورة البقرة",
+    "hook": "لمن يختم يومه *بالدعاء*",
+    "question": "ما الدعاء الذي لا تتركه كل ليلة؟"
   }
 ]
