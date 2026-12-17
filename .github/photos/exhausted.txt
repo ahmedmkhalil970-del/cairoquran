@@ -38,3 +38,11 @@ PT
 KG
 TN
 MX
+BR
+PE
+CL
+BO
+VN
+NL
+LT
+SK
