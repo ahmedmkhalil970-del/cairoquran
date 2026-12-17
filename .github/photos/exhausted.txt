@@ -26,3 +26,9 @@ KZ
 AZ
 LB
 IQ
+CN
+SA
+IN
+ES
+ID
+PK
