@@ -32,3 +32,6 @@ IN
 ES
 ID
 PK
+TR
+JP
+PT
