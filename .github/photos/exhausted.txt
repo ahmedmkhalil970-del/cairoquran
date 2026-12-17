@@ -35,3 +35,6 @@ PK
 TR
 JP
 PT
+KG
+TN
+MX
