@@ -1,24 +1,49 @@
-LU	Upper Sûre Lake	Upper Sûre Lake Luxembourg	Luxembourg	-	لوكسمبورغ	-	-	Lac de la Haute-Sûre (reservoir)
-LU	Ansembourg Castle	Ansembourg Castle Luxembourg	Luxembourg	-	لوكسمبورغ	-	-	Vieux Château (Ansembourg)
-LU	Hollenfels Castle	Hollenfels Castle Luxembourg	Luxembourg	-	لوكسمبورغ	-	-	Hollenfels Castle
-LU	Schoenfels Castle	Schoenfels Castle Luxembourg	Luxembourg	-	لوكسمبورغ	-	-	Schoenfels Castle
-MM	Shwenandaw Monastery	Shwenandaw Monastery Myanmar	Myanmar	-	ميانمار	-	-	Shwenandaw Monastery
-MM	Gawdawpalin Temple	Gawdawpalin Temple Myanmar	Myanmar	-	ميانمار	-	-	Gawdawpalin
-MM	Htilominlo Temple	Htilominlo Temple Myanmar	Myanmar	-	ميانمار	-	-	Htilominlo
-YE	Great Mosque of Sana'a	Great Mosque of Sana'a Yemen	Yemen	الجامع الكبير	اليمن	-	-	Great Mosque of Sana'a
-YE	Jennad Mosque	Jennad Mosque Yemen	Yemen	جامع الجند	اليمن	-	-	Jennad Mosque
-AF	Darul Aman Palace	Darul Aman Palace Afghanistan	Afghanistan	قصر دار الأمان	أفغانستان	-	-	Darul-Aman Palace
-QA	Imam Muhammad ibn Abd al-Wahhab Mosque	Imam Muhammad ibn Abd al-Wahhab Mosque Qatar	Qatar	جامع الإمام محمد بن عبد الوهاب	قطر	-	-	Imam Muhammad ibn Abd al-Wahhab Mosque
-SD	Buhen	Buhen Sudan	Sudan	بوهين	السودان	-	-	Buhen
-GT	Iximche	Iximche Guatemala	Guatemala	-	غواتيمالا	-	-	Iximche
-PA	Volcan Baru	Volcan Baru Panama	Panama	بركان بارو	بنما	-	-	Barú volcano
-ET	Nechisar National Park	Nechisar National Park Ethiopia	Ethiopia	متنزه نتشيسار الوطني	إثيوبيا	-	-	Nechisar National Park
-ET	Lake Chamo	Lake Chamo Ethiopia	Ethiopia	بحيرة تشامو	إثيوبيا	-	-	Lake Chamo
-GT	Lake Izabal	Lake Izabal Guatemala	Guatemala	-	غواتيمالا	-	-	Lago de Izabal
-GT	Acatenango	Acatenango Guatemala	Guatemala	أكاتينانغو	غواتيمالا	-	-	Acatenango
-PA	Atlantic Bridge	Atlantic Bridge Panama	Panama	-	بنما	-	-	Atlantic Bridge, Panama
-DO	Los Tres Ojos National Park	Los Tres Ojos National Park Dominican Republic	Dominican Republic	حديقة العيون الثلاثة الوطنية	جمهورية الدومينيكان	-	-	Los Tres Ojos National park
-SD	Kerma kingdom	Kerma kingdom Sudan	Sudan	حضارة كرمة	السودان	-	-	Kingdom of Kerma
-UY	Gorriti Island	Gorriti Island Uruguay	Uruguay	-	أوروغواي	-	-	Isla Gorriti
-ET	Mago National Park	Mago National Park Ethiopia	Ethiopia	متنزه ماجو الوطني	إثيوبيا	-	-	Mago National Park
-AF	Ghazni Minarets	Ghazni Minarets Afghanistan	Afghanistan	منارة غزنة	أفغانستان	-	-	Minarets in Ghazni
+TR	Beylerbeyi Palace	Beylerbeyi Palace Türkiye	Türkiye	قصر بكلربكي	تركيا	-	-	Beylerbeyi Palace
+IR	Fatima Masumeh Shrine	Fatima Masumeh Shrine Iran	Iran	العتبة الفاطمية المقدسة	إيران	-	-	Fatima Masumeh Shrine
+IR	Ardashir Palace	Ardashir Palace Iran	Iran	قصر أردشير بابكان	إيران	-	-	Ardashir Palace
+IT	Lake Maggiore	Lake Maggiore Italy	Italy	بحيرة ماجيوري	إيطاليا	-	-	Lake Maggiore
+IT	Herculaneum	Herculaneum Italy	Italy	هركولانيوم	إيطاليا	-	-	Herculaneum
+IT	Piazza dei Miracoli	Piazza dei Miracoli Italy	Italy	بيازا داي ميراكولي	إيطاليا	-	-	Piazza dei Miracoli (Pisa)
+IT	Piazza di Spagna	Piazza di Spagna Italy	Italy	-	إيطاليا	-	-	Piazza di Spagna (Rome)
+JP	Mount Ontake	Mount Ontake Japan	Japan	جبل أونتاكي	اليابان	-	-	Mount Ontake
+JP	Iwami Ginzan Silver Mine	Iwami Ginzan Silver Mine Japan	Japan	منجم إوامي غينزان للفضة	اليابان	-	-	Iwami Silver Mine
+JP	Goryōkaku	Goryōkaku Japan	Japan	-	اليابان	-	-	Goryokaku
+GR	Thermopylae	Thermopylae Greece	Greece	ثيرموبيلاي	اليونان	-	-	Thermopylae
+GR	Philippi	Philippi Greece	Greece	-	اليونان	-	-	Philippi
+GR	Cape Matapan	Cape Matapan Greece	Greece	-	اليونان	-	-	Cape Matapan
+GR	Pangaion	Pangaion Greece	Greece	-	اليونان	-	-	Pangaion
+CH	Mount Pilatus	Mount Pilatus Switzerland	Switzerland	بيلاتوس	سويسرا	-	-	Pilatus
+CH	Staubbach Falls	Staubbach Falls Switzerland	Switzerland	-	سويسرا	-	-	Staubbachfall
+CH	Aventicum, Roman city - Avenches, medieval-modern city	Aventicum, Roman city - Avenches, medieval-modern city Switzerland	Switzerland	-	سويسرا	-	-	Aventicum
+AT	Traunsee	Traunsee Austria	Austria	-	النمسا	-	-	Traunsee
+AT	Wolfgangsee	Wolfgangsee Austria	Austria	-	النمسا	-	-	Wolfgangsee
+AT	Mondsee	Mondsee Austria	Austria	-	النمسا	-	-	Mondsee
+AT	Hallstätter See	Hallstätter See Austria	Austria	-	النمسا	-	-	Hallstätter See
+GB	Kensington Palace	Kensington Palace United Kingdom	United Kingdom	قصر كنسينغتون	المملكة المتحدة	-	-	Kensington Palace
+GB	Avebury	Avebury United Kingdom	United Kingdom	أفيبري	المملكة المتحدة	-	-	Avebury Stone Circles
+GB	Stirling Castle	Stirling Castle United Kingdom	United Kingdom	قلعة ستيرلينغ	المملكة المتحدة	-	-	Stirling Castle
+GB	Beaumaris Castle	Beaumaris Castle United Kingdom	United Kingdom	-	المملكة المتحدة	-	-	Beaumaris Castle
+FR	Tuileries Garden	Tuileries Garden France	France	حديقة التويلري	فرنسا	-	-	Jardin des Tuileries
+FR	Palais Bourbon	Palais Bourbon France	France	قصر بوربون	فرنسا	-	-	Palais Bourbon
+FR	Omaha Beach	Omaha Beach France	France	شاطئ أوماها	فرنسا	-	-	Omaha Beach
+DE	Lorsch Abbey	Lorsch Abbey Germany	Germany	-	ألمانيا	-	-	Abbey and Altenmünster of Lorsch
+DE	Linderhof Palace	Linderhof Palace Germany	Germany	قصر ليندرهوف	ألمانيا	-	-	Schloss Linderhof
+DE	Marienplatz	Marienplatz Germany	Germany	مارين بلاتز	ألمانيا	-	-	Marienplatz (München)
+DE	Cape Arkona	Cape Arkona Germany	Germany	راس كاب أركونا	ألمانيا	-	-	Cape Arkona
+IS	Grímsvötn	Grímsvötn Iceland	Iceland	جريمسفونت	آيسلندا	-	-	Grímsvötn
+IS	Selfoss	Selfoss Iceland	Iceland	-	آيسلندا	-	-	Selfoss (waterfall)
+IS	Torfajökull	Torfajökull Iceland	Iceland	-	آيسلندا	-	-	Torfajökull
+IS	Hvalfjörður	Hvalfjörður Iceland	Iceland	-	آيسلندا	-	-	Hvalfjörður
+PT	Castle of the Moors	Castle of the Moors Portugal	Portugal	-	البرتغال	-	-	Castelo dos Mouros
+PT	Palácio da Bolsa	Palácio da Bolsa Portugal	Portugal	-	البرتغال	-	-	Palácio da Bolsa no Porto
+PT	Monastery of Santa Cruz	Monastery of Santa Cruz Portugal	Portugal	-	البرتغال	-	-	Mosteiro de Santa Cruz
+RO	Mangalia Mosque	Mangalia Mosque Romania	Romania	مسجد أسمهان سلطان	رومانيا	-	-	Esmahan Sultan Mosque
+RO	Călimani National Park	Călimani National Park Romania	Romania	-	رومانيا	-	-	Călimani National Park
+RO	Cheile Turzii	Cheile Turzii Romania	Romania	-	رومانيا	-	-	Cheile Turzii
+RO	Rodna National Park	Rodna National Park Romania	Romania	-	رومانيا	-	-	Rodna Mountains
+RO	Vistea Mare	Vistea Mare Romania	Romania	-	رومانيا	-	-	Viștea Mare
+IR	Sabalan	Sabalan Iran	Iran	سبلان	إيران	-	-	Sabalan
+NO	Glittertind	Glittertind Norway	Norway	-	النرويج	-	-	Glittertind
+AT	Carnuntum	Carnuntum Austria	Austria	كارنوتوم	النمسا	-	-	Carnuntum
+AT	Donauinsel	Donauinsel Austria	Austria	-	النمسا	-	-	Donauinsel
+IS	Tjörnin	Tjörnin Iceland	Iceland	بحيرة تجورنين	آيسلندا	-	-	Tjörnin
