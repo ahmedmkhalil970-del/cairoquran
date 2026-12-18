@@ -24,13 +24,16 @@ jobs:
         run: |
           mkdir -p out
           gh release download insights -p history.json -D . -R "$GITHUB_REPOSITORY" 2>/dev/null || echo '[]' > history.json
+          # Trial reels: the publish log and the previous trial measurements (both optional)
+          gh release download social-log -p published.json -D . -R "$GITHUB_REPOSITORY" 2>/dev/null || echo '{}' > published.json
+          gh release download insights -p trials.json -D . -R "$GITHUB_REPOSITORY" 2>/dev/null || echo '{}' > trials.json
       - name: Collect
         env:
           META_TOKEN: ${{ secrets.META_TOKEN }}
           FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
           YT_API_KEY: ${{ secrets.YT_API_KEY }}
-        run: node .github/social/insights.mjs out history.json
+        run: node .github/social/insights.mjs out history.json published.json trials.json
       - name: Save
         env:
           GH_TOKEN: ${{ github.token }}

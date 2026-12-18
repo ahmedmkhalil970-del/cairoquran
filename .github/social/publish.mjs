@@ -1,6 +1,7 @@
 // Publishes the content releases on their schedule: reads schedule.json from each release named in config.json and
 // posts every item that is due to Facebook, Instagram and (when enabled) YouTube through the platforms' own APIs.
 // What was posted is kept in published.json (an asset of the "social-log" release), so nothing is posted twice.
+// A schedule item with "trial": true is an Instagram trial reel (see instagram() below); Facebook never gets it.
 // Usage: node publish.mjs <published.json> [run|check]
 // Secrets (env): META_TOKEN (Page access token), FB_PAGE_ID, IG_USER_ID, YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN.
 // Without them, or with "dry_run": true in config.json, it only lists what it would post.
@@ -22,6 +23,7 @@ let now = process.env.NOW ? Date.parse(process.env.NOW) : Date.now();   // NOW: 
 const LOOP = +(process.env.LOOP_MINUTES || 0);
 const state = (() => { try { return JSON.parse(readFileSync(stateFile, 'utf8')); } catch { return {}; } })();
 const sleep = ms => new Promise(r => setTimeout(r, ms));
+const save = () => writeFileSync(stateFile, JSON.stringify(state, null, 2));
 const log = (...a) => console.log(new Date().toISOString().slice(11, 19), ...a);
 
 const can = {
@@ -33,9 +35,12 @@ const dry = cfg.dry_run || mode !== 'run';
 
 async function graph(path, params = {}, method = 'POST') {
   const body = new URLSearchParams({ ...params, access_token: META_TOKEN });
-  const r = method === 'GET' ? await fetch(`${GRAPH}/${path}?${body}`) : await fetch(`${GRAPH}/${path}`, { method, body });
+  let r;
+  try { r = method === 'GET' ? await fetch(`${GRAPH}/${path}?${body}`) : await fetch(`${GRAPH}/${path}`, { method, body }); }
+  catch (e) { throw Object.assign(new Error(`${path}: ${e.message}`), { definite: false }); }   // no answer: outcome unknown
   const j = await r.json().catch(() => ({}));
-  if (!r.ok || j.error) throw new Error(`${path}: ${j.error ? j.error.message : r.status}`);
+  // definite: Meta answered with an error object, so the request was refused; otherwise (5xx without JSON) the outcome is unknown
+  if (!r.ok || j.error) throw Object.assign(new Error(`${path}: ${j.error ? j.error.message : r.status}`), { definite: !!j.error, code: j.error?.code });
   return j;
 }
 // Release downloads redirect to a short-lived signed URL; the platforms fetch that one directly
@@ -61,18 +66,70 @@ async function facebook(it) {
   return s.video_id;
 }
 
-async function instagram(it) {
-  const p = it.type === 'post'
-    ? { image_url: await direct(it.url), caption: it.caption }
-    : { media_type: 'REELS', video_url: await direct(it.url), caption: it.caption, share_to_feed: 'true', ...(it.cover ? { cover_url: await direct(it.cover) } : {}) };
-  const c = await graph(`${IG_USER_ID}/media`, p);
+// Instagram publishes in two steps: a container is made, then published. The container id is written to published.json
+// (a "claim") and the file is saved before publishing, so a later run reuses the same container and can never make a
+// second post for the same item. A container can be published once only.
+// Trial reels (it.trial): trial_params instead of share_to_feed (never both); Instagram shows them to non-followers first
+// and moves them to the profile if they perform well (SS_PERFORMANCE). Fail-closed: if Instagram refuses the trial setting
+// the item fails and stops (never posted as a normal reel), and after publishing the post is read back to confirm it is a
+// trial (is_shared_to_feed false); a trial that went out as a normal reel is flagged loudly, never deleted or reposted.
+const TRIAL = JSON.stringify({ graduation_strategy: 'SS_PERFORMANCE' });
+async function igContainer(it) {
+  if (it.type === 'post') return (await graph(`${IG_USER_ID}/media`, { image_url: await direct(it.url), caption: it.caption })).id;
+  const p = { media_type: 'REELS', video_url: await direct(it.url), caption: it.caption, ...(it.cover ? { cover_url: await direct(it.cover) } : {}) };
+  if (it.trial) p.trial_params = TRIAL; else p.share_to_feed = 'true';
+  try { return (await graph(`${IG_USER_ID}/media`, p)).id; }
+  catch (e) { if (it.trial && e.definite) e.stop = true; throw e; }   // a refused trial container: no retry, no normal reel
+}
+async function igStatus(c) { return (await graph(c, { fields: 'status_code' }, 'GET')).status_code; }
+// After publishing without a media id (an earlier run stopped, or the answer was lost), find the post by its caption
+async function igFind(it, since) {
+  const m = await graph(`${IG_USER_ID}/media`, { fields: 'id,caption,timestamp', limit: 10 }, 'GET');
+  const head = (it.caption || '').slice(0, 80);
+  const hit = m.data.find(x => Date.parse(x.timestamp) >= since - 120e3 && (x.caption || '').slice(0, 80) === head);
+  return hit ? hit.id : null;
+}
+async function instagram(it, key) {
+  const prev = state[key] || {};
+  let c = prev.container;
+  if (c) {
+    const st = await igStatus(c).catch(() => 'UNKNOWN');
+    if (st === 'PUBLISHED') {   // posted earlier, the answer was lost: record it, never post again
+      const id = await igFind(it, Date.parse(prev.claimed_at)).catch(() => null);
+      return id || `container:${c}`;
+    }
+    if (st === 'ERROR' || st === 'EXPIRED') c = null;   // that container can never be published: a new one is safe
+    else if (st === 'UNKNOWN') throw Object.assign(new Error(`instagram: container ${c} status unknown`), { definite: false });
+  }
+  const claim = { ...prev, tries: prev.tries || 0, ...(it.trial ? { trial: true } : {}) };
+  if (!c) {
+    c = await igContainer(it);
+    Object.assign(claim, { container: c, claimed_at: new Date().toISOString() });
+    state[key] = claim; save();   // the claim is on disk before anything can be published
+  }
   for (let i = 0; i < 40; i++) {
-    const s = await graph(c.id, { fields: 'status_code' }, 'GET');
-    if (s.status_code === 'FINISHED') break;
-    if (s.status_code === 'ERROR' || s.status_code === 'EXPIRED') throw new Error(`instagram container ${s.status_code}`);
+    const st = await igStatus(c);
+    if (st === 'FINISHED') break;
+    if (st === 'PUBLISHED') return (await igFind(it, Date.parse(claim.claimed_at)).catch(() => null)) || `container:${c}`;
+    if (st === 'ERROR' || st === 'EXPIRED') { delete claim.container; state[key] = claim; throw Object.assign(new Error(`instagram container ${st}`), { definite: true }); }
     await sleep(10e3);
   }
-  return (await graph(`${IG_USER_ID}/media_publish`, { creation_id: c.id })).id;
+  try { return (await graph(`${IG_USER_ID}/media_publish`, { creation_id: c })).id; }
+  catch (e) {
+    // Meta sometimes answers with an error although the post went out: the container status settles it
+    const st = await igStatus(c).catch(() => 'UNKNOWN');
+    if (st === 'PUBLISHED') return (await igFind(it, Date.parse(claim.claimed_at)).catch(() => null)) || `container:${c}`;
+    throw Object.assign(e, { definite: st === 'FINISHED' && e.definite !== false, stop: !!(it.trial && st === 'FINISHED' && e.definite) });
+  }
+}
+// Read a published trial back: is_shared_to_feed false means it is a trial (shown to non-followers, not on the grid)
+async function igTrialCheck(id) {
+  if (!/^\d+$/.test(String(id))) return 'unverified (no media id)';
+  const m = await graph(id, { fields: 'is_shared_to_feed,media_product_type' }, 'GET').catch(e => ({ err: e.message }));
+  if (m.err) return `unverified (${m.err.slice(0, 120)})`;
+  if (m.is_shared_to_feed === false) return 'trial';
+  if (m.is_shared_to_feed === true) return 'NORMAL_REEL';
+  return 'unverified (no is_shared_to_feed)';
 }
 
 async function youtube(it) {
@@ -164,26 +221,56 @@ async function load() {
   }
   loadedAt = Date.now();
 }
+// Trial rules, checked before anything is posted: at most one trial reel per Kuwait day, never the same video file as a
+// main reel. A trial that breaks them is not posted at all.
+function trialProblem(it) {
+  if (!it.trial) return null;
+  if (it.type !== 'reel') return 'a trial must be a reel';
+  const all = schedules.flatMap(([, items]) => items), day = x => new Date(Date.parse(x.at) + 3 * 3600e3).toISOString().slice(0, 10);
+  const first = all.filter(x => x.trial && day(x) === day(it)).sort((a, b) => Date.parse(a.at) - Date.parse(b.at))[0];
+  if (first !== it) return `a second trial reel on ${day(it)}: only one a day`;
+  if (all.some(x => !x.trial && x.file && x.file === it.file)) return `same video file as a main reel (${it.file})`;
+  if (all.some(x => !x.trial && day(x) === day(it) && x.meta?.hook && x.meta.hook === it.meta?.hook)) return 'same hook as a main reel of that day';
+  return null;
+}
+let alerts = 0;
 async function pass() {
   for (const [tag, items] of schedules) {
     for (const it of items) {
       const at = Date.parse(it.at);
-      const pfs = it.platforms.filter(p => cfg.platforms.includes(p));
+      const pfs = it.platforms.filter(p => cfg.platforms.includes(p) && (!it.trial || p === 'instagram'));   // a trial reel is Instagram-only
       if (mode === 'check') { if (at > now - WINDOW && at < now + 86400e3) log(`next 24h: ${tag}/${it.id} at ${it.at} on ${pfs.join(', ')}`); continue; }
       if (at > now) continue;
       for (const pf of pfs) {
         const key = `${tag}/${it.id}/${pf}`;
-        if (state[key]?.id || state[key]?.tries >= 3) continue;
+        if (state[key]?.id || state[key]?.tries >= 3 || state[key]?.unknown || state[key]?.stop) continue;   // unknown or stopped: never retried
         if (now - at > WINDOW) { if (!state[key]) { state[key] = { skipped: 'late', at: new Date().toISOString() }; log(`late, skipped: ${key}`); } continue; }
-        if (dry || !can[pf]) { log(`${dry ? 'would post' : 'no credentials for'}: ${key} (${it.at})`); continue; }
+        const bad = trialProblem(it);
+        if (bad) { if (!state[key]) { state[key] = { error: `trial refused by the publisher: ${bad}`, stop: true, trial: true, at: new Date().toISOString() }; log(`::error::trial not posted: ${key}: ${bad}`); alerts++; } continue; }
+        if (dry || !can[pf]) { log(`${dry ? 'would post' : 'no credentials for'}${it.trial ? ' (trial reel)' : ''}: ${key} (${it.at})`); continue; }
         try {
-          const id = await POST[pf](forPlatform(it, pf));
-          state[key] = { id, at: new Date().toISOString() }; posted++;
-          log(`posted: ${key} -> ${id}`);
+          const id = await POST[pf](forPlatform(it, pf), key);
+          const c = state[key] || {};
+          state[key] = { id, at: new Date().toISOString(), ...(c.container ? { container: c.container } : {}), ...(it.trial ? { trial: true } : {}) };
+          posted++;
+          log(`posted: ${key} -> ${id}${it.trial ? ' (trial reel)' : ''}`);
+          if (it.trial) {
+            await sleep(15e3);
+            const check = await igTrialCheck(id);
+            state[key].trial_check = check; state[key].trial_checked_at = new Date().toISOString();
+            if (check === 'NORMAL_REEL') { alerts++; log(`::error::TRIAL WENT OUT AS A NORMAL REEL: ${key} -> ${id}. Not deleted, not reposted: Ahmed decides.`); }
+            else if (check !== 'trial') { alerts++; log(`::warning::trial not confirmed: ${key} -> ${id}: ${check}. Check the profile grid by hand.`); }
+            else log(`trial check: ${key}: ${check}`);
+          }
         } catch (e) {
           failed++;
-          state[key] = { error: String(e.message).slice(0, 300), tries: (state[key]?.tries || 0) + 1, at: new Date().toISOString() };
-          log(`FAILED: ${key}: ${e.message}`);
+          const c = state[key] || {};
+          // Instagram: an error whose outcome Meta did not settle (no answer, or a publish whose container is not clearly
+          // unpublished) is marked unknown and never retried, so a post can never go out twice
+          const unknown = pf === 'instagram' && e.definite === false;
+          state[key] = { ...c, error: String(e.message).slice(0, 300), tries: (c.tries || 0) + 1, at: new Date().toISOString(),
+            ...(unknown ? { unknown: true } : {}), ...(e.stop ? { stop: true } : {}) };
+          log(`${e.stop || unknown ? '::error::' : ''}FAILED${unknown ? ' (outcome unknown, will not retry)' : e.stop ? ' (trial refused by Instagram, stopped)' : ''}: ${key}: ${e.message}`);
         }
       }
     }
@@ -202,5 +289,5 @@ for (;;) {
   if (!process.env.NOW) now = Date.now();
 }
 writeFileSync(stateFile, JSON.stringify(state, null, 2));
-log(`done: ${posted} posted, ${failed} failed${dry ? ' (dry run)' : ''}`);
-process.exit(failed ? 1 : 0);
+log(`done: ${posted} posted, ${failed} failed, ${alerts} trial alerts${dry ? ' (dry run)' : ''}`);
+process.exit(failed || alerts ? 1 : 0);
