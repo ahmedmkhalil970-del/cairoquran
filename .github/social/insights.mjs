@@ -1,11 +1,14 @@
 // Daily insights: collects account and per-post numbers from Facebook, Instagram and YouTube into one JSON snapshot,
 // so the daily analyst reads a small file instead of dashboards. Every metric is fetched defensively: a metric the
 // API refuses is left out and named in "errors", the rest still lands.
-// Usage: node insights.mjs <out-dir> <history.json>   Env: META_TOKEN, FB_PAGE_ID, IG_USER_ID, YT_API_KEY (all optional)
+// Usage: node insights.mjs <out-dir> <history.json> [published.json trials.json]
+//   Env: META_TOKEN, FB_PAGE_ID, IG_USER_ID, YT_API_KEY (all optional)
+// With the publish log and the previous trials.json it also measures each Instagram trial reel at 24 h, 72 h and 7 days,
+// next to the main reels of the same day, into <out-dir>/trials.json.
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { join } from 'node:path';
 
-const [outDir, histFile] = process.argv.slice(2);
+const [outDir, histFile, pubFile, trialsFile] = process.argv.slice(2);
 const { FB_PAGE_ID, IG_USER_ID, YT_API_KEY } = process.env;
 let META_TOKEN = process.env.META_TOKEN;
 const GRAPH = 'https://graph.facebook.com/v21.0';
@@ -76,6 +79,46 @@ async function youtube() {
       duration: v.contentDetails.duration, views: +v.statistics.viewCount || 0, likes: +v.statistics.likeCount || 0, comments: +v.statistics.commentCount || 0 })) };
 }
 
+// Trial reels: the publish log names them (trial: true, with the media id), so they are measured by id and not looked for
+// in the profile listing, where a trial reel does not appear until it graduates. Each checkpoint is taken by the first
+// daily run past it, with the real age recorded, for the trial and for the main Instagram reels of the same Kuwait day.
+const CHECKPOINTS = [['24h', 24], ['72h', 72], ['7d', 168]];
+const kuwaitDay = t => new Date(Date.parse(t) + 3 * 3600e3).toISOString().slice(0, 10);
+async function igMeasure(id) {
+  const f = await graph(id, { fields: 'is_shared_to_feed,like_count,comments_count,timestamp,permalink' }).catch(e => ({ error: e.message }));
+  const m = await metrics(id, ['views', 'reach', 'saved', 'shares', 'total_interactions', 'ig_reels_avg_watch_time', 'follows', 'profile_visits']);
+  // Share of views from non-followers, if the API gives the follow_type breakdown for this media
+  let non_follower_share = null;
+  try {
+    const b = await graph(`${id}/insights`, { metric: 'views', breakdown: 'follow_type', metric_type: 'total_value' });
+    const rows = b.data?.[0]?.total_value?.breakdowns?.[0]?.results || [];
+    const v = k => rows.filter(r => (r.dimension_values || []).includes(k)).reduce((a, r) => a + (r.value || 0), 0);
+    const tot = v('FOLLOWER') + v('NON_FOLLOWER');
+    if (tot) non_follower_share = +(v('NON_FOLLOWER') / tot).toFixed(3);
+  } catch (e) { errors.push(`${id} views by follow_type: ${e.message}`.slice(0, 160)); }
+  return { shared_to_feed: f.is_shared_to_feed ?? null, likes: f.like_count ?? null, comments: f.comments_count ?? null, url: f.permalink, ...m, non_follower_share, ...(f.error ? { error: f.error } : {}) };
+}
+async function trials() {
+  const pub = JSON.parse(readFileSync(pubFile, 'utf8'));
+  const book = (() => { try { return JSON.parse(readFileSync(trialsFile, 'utf8')); } catch { return {}; } })();
+  const ig = Object.entries(pub).filter(([k, v]) => k.endsWith('/instagram') && /^\d+$/.test(String(v.id || '')));
+  for (const [key, v] of ig.filter(([, v]) => v.trial)) {
+    const age = (Date.now() - Date.parse(v.at)) / 3600e3;
+    if (age > 24 * 9 && book[key]?.checkpoints?.['7d']) continue;
+    const t = book[key] ||= { media_id: v.id, posted_at: v.at, day: kuwaitDay(v.at), trial_check: v.trial_check || null, checkpoints: {} };
+    t.main = ig.filter(([k, m]) => !m.trial && kuwaitDay(m.at) === t.day).map(([k, m]) => ({ key: k, media_id: m.id }));
+    for (const [name, h] of CHECKPOINTS) {
+      if (t.checkpoints[name] || age < h) continue;
+      const trial = await igMeasure(v.id);
+      const main = []; for (const m of t.main) main.push({ key: m.key, ...await igMeasure(m.media_id) });
+      t.checkpoints[name] = { age_h: Math.round(age), measured_at: new Date().toISOString(), trial, main };
+      if (trial.shared_to_feed === true && !t.graduated_seen) t.graduated_seen = { checkpoint: name, age_h: Math.round(age) };
+    }
+  }
+  writeFileSync(join(outDir, 'trials.json'), JSON.stringify(book, null, 1));
+  return Object.keys(book).length;
+}
+
 // A user token in the secret: use the Page's own token for page calls
 if (META_TOKEN && FB_PAGE_ID) {
   try { const me = await graph('me', { fields: 'id' }); if (me.id !== FB_PAGE_ID) { const p = await graph(FB_PAGE_ID, { fields: 'access_token' }); if (p.access_token) META_TOKEN = p.access_token; } }
@@ -87,6 +130,7 @@ await run('facebook', META_TOKEN && FB_PAGE_ID, facebook);
 await run('instagram', META_TOKEN && IG_USER_ID, instagram);
 await run('youtube', YT_API_KEY, youtube);
 snap.tiktok = { missing: 'no API access; numbers are posted by hand on issue #4' };
+if (pubFile && META_TOKEN && IG_USER_ID) { try { snap.trials = await trials(); } catch (e) { errors.push('trials: ' + e.message); } }
 snap.errors = errors;
 
 // Follower history, one row per day, for trends
