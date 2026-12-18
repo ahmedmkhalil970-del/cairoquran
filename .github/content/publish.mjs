@@ -21,8 +21,21 @@ if (existsSync(join(W, 'assets'))) for (const f of readdirSync(join(W, 'assets')
 const missing = [...reels.map(r => r.file), ...posts.map(p => p.file)].filter(f => !existsSync(join(dist, f)));
 if (missing.length) { console.error('missing files: ' + missing.join(', ')); process.exit(1); }
 
+// Instagram trial reels ("trial": true): Instagram only, at most one a day, their own video and a hook that differs from
+// the main reels of that day. A week that breaks these rules is not published.
+const kday = t => new Date(Date.parse(t) + 3 * 3600e3).toISOString().slice(0, 10);
+const trialErr = [];
+for (const t of reels.filter(x => x.trial)) {
+  const same = reels.filter(x => x !== t && x.at && kday(x.at) === kday(t.at));
+  if (t.type !== 'reel') trialErr.push(`${t.id}: a trial must be a reel`);
+  if (same.some(x => x.trial)) trialErr.push(`${t.id}: more than one trial reel on ${kday(t.at)}`);
+  if (!t.meta?.hook) trialErr.push(`${t.id}: a trial reel needs its own hook`);
+  if (same.some(x => !x.trial && x.meta?.hook && x.meta.hook === t.meta?.hook)) trialErr.push(`${t.id}: same hook as a main reel of ${kday(t.at)}`);
+}
+if (trialErr.length) { console.error('trial reels: ' + trialErr.join('; ')); process.exit(1); }
+
 const items = [...posts, ...reels].map(x => ({
-  id: x.id, type: x.type, at: x.at, when: x.when, platforms: x.platforms,
+  id: x.id, type: x.type, at: x.at, when: x.when, platforms: x.trial ? ['instagram'] : x.platforms, ...(x.trial ? { trial: true } : {}),
   file: x.file, url: url(x.file), cover: x.cover ? url(x.cover) : null,
   title: x.title || null, caption: x.caption, captions: x.captions || null, meta: x.meta || (x.type === 'post' ? { series: 'منشور الاستوديو' } : null), first_comment: x.first_comment || null, note: x.facebook_caption_note || null, status: 'pending'
 })).sort((a, b) => String(a.at).localeCompare(String(b.at)));
