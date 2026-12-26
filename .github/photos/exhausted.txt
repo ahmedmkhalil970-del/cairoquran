@@ -1,1 +1,2 @@
 # Reset on 26 Dec 2026: ideas.py now goes deeper into every country (seen.txt, 4,000 places instead of 500), so the earlier list no longer holds. One country code per line.
+PF
