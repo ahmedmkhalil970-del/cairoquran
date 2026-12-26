@@ -183,7 +183,16 @@ async function check() {
     const p = await graph(FB_PAGE_ID || 'me', { fields: 'name,instagram_business_account{username}' }, 'GET');
     log(`meta: page "${p.name}"${p.instagram_business_account ? `, instagram @${p.instagram_business_account.username} (IG_USER_ID ${p.instagram_business_account.id})` : ''}`);
   } else log('meta: no token');
-  log('youtube:', can.youtube ? 'credentials present' : 'no credentials');
+  if (!can.youtube) { log('youtube: no credentials (YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN)'); return; }
+  try {   // which channel the refresh token uploads to (needs the youtube.readonly scope beside youtube.upload)
+    const t = await (await fetch('https://oauth2.googleapis.com/token', { method: 'POST', body: new URLSearchParams({
+      client_id: YT_CLIENT_ID, client_secret: YT_CLIENT_SECRET, refresh_token: YT_REFRESH_TOKEN, grant_type: 'refresh_token' }) })).json();
+    if (!t.access_token) throw new Error(t.error_description || t.error);
+    log(`youtube: token works, scopes: ${t.scope}`);
+    const c = await (await fetch('https://www.googleapis.com/youtube/v3/channels?part=snippet&mine=true', { headers: { Authorization: `Bearer ${t.access_token}` } })).json();
+    const ch = (c.items || [])[0];
+    log(ch ? `youtube: uploads go to "${ch.snippet.title}" ${ch.snippet.customUrl || ''}` : `youtube: channel not readable (${JSON.stringify(c.error?.message || 'no channel')})`);
+  } catch (e) { log('::error::youtube: ' + e.message); }
 }
 
 // The secret may hold a user token instead of the Page's own token: the page token is then fetched from it

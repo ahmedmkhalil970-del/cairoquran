@@ -1,7 +1,7 @@
 {
   "from": "content-2026-11-09",
   "exclude": [],
-  "platforms": ["facebook", "instagram"],
+  "platforms": ["facebook", "instagram", "youtube"],
   "window_hours": 6,
   "dry_run": false
 }
