@@ -2,7 +2,9 @@
 # Commons category (P373), most-linked first, leaving out places already in data/places.js. Uses the Wikidata search API
 # (haswbstatement), not the query service, which is often rate-limited or down. Reads .github/photos/ideas.txt (one
 # country code per line, optionally "XX 15" for how many ideas). Writes out/ideas.tsv: c, qid, English label,
-# Arabic label, Commons category, sitelinks, kind.
+# Arabic label, Commons category, sitelinks, kind, the place's main photo (P18).
+# .github/photos/seen.txt lists the Wikidata ids already offered (one per line): they are skipped, so every batch goes
+# deeper into a country instead of offering the rejected places again. The batch adds the ids of each ideas.tsv to it.
 import json, os, re, subprocess, time, urllib.parse, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 
@@ -56,9 +58,12 @@ def known(en, ar):
     n, c, a = norm(en), core(en), ar_core(ar)
     if n in have or (len(c) >= 5 and c in have_core) or (a and len(a) > 3 and a in have_ar): return True
     return any(n in h or h in n for h in have if len(h) > 6)
+try: SEEN = set(re.findall(r'Q[0-9]+', open('.github/photos/seen.txt', encoding='utf-8').read()))
+except OSError: SEEN = set()
+PAGES = 8      # at most this many pages of 500 places per country (the search API stops at 10,000)
 lines = [l.split() for l in open('.github/photos/ideas.txt', encoding='utf-8') if l.strip() and not l.startswith('#')]
 os.makedirs('out', exist_ok=True)
-out = ['c\tqid\ten\tar\tcategory\tsitelinks\tkind']
+out = ['c\tqid\ten\tar\tcategory\tsitelinks\tkind\timage']
 cls_kind = {q: k for q, k in KINDS.items() if k not in SKIP}
 PER_KIND = 4   # at most this many ideas of one kind per country, for variety (islands: 2)
 def country_ideas(row):
@@ -71,34 +76,36 @@ def country_ideas(row):
         raise
     if not country: print('no country item', cc); return res_lines
     ors = '|'.join('P31=' + q for q in cls_kind)
-    try:
-        res = api(action='query', list='search', srlimit=500, srsort='incoming_links_desc', srprop='',
+    kept, per, looked = 0, {}, 0
+    for page in range(PAGES):
+        res = api(action='query', list='search', srlimit=500, sroffset=page * 500, srsort='incoming_links_desc', srprop='',
                   srsearch='haswbstatement:P17=%s haswbstatement:"%s" haswbstatement:P18 haswbstatement:P373' % (country, ors))
-        ids = [x['title'] for x in res['query']['search']]
-    except Exception as e:
-        raise
-    found = []
-    for i in range(0, len(ids), 50):
-        ents = api(action='wbgetentities', ids='|'.join(ids[i:i + 50]), props='labels|claims|sitelinks', languages='en|ar')['entities']
-        for qid in ids[i:i + 50]:
-            e = ents.get(qid) or {}
-            cl = e.get('claims') or {}
-            cat = ((cl.get('P373') or [{}])[0].get('mainsnak', {}).get('datavalue') or {}).get('value')
-            kinds = [cls_kind.get(((c.get('mainsnak') or {}).get('datavalue') or {}).get('value', {}).get('id')) for c in cl.get('P31') or []]
-            kind = next((k for k in kinds if k), '')
-            lab = e.get('labels') or {}
-            found.append((qid, (lab.get('en') or {}).get('value', ''), (lab.get('ar') or {}).get('value', ''), cat, len(e.get('sitelinks') or {}), kind))
-        time.sleep(1)
-    found.sort(key=lambda x: -x[4])
-    kept, per = 0, {}
-    for qid, en, ar, cat, links, kind in found:
-        if not en or not cat or per.get(kind, 0) >= (2 if kind == 'island' else PER_KIND): continue
-        if known(en, ar): continue
-        per[kind] = per.get(kind, 0) + 1
-        res_lines.append('\t'.join([cc, qid, en, ar, cat, str(links), kind]))
-        kept += 1
-        if kept >= n: break
-    print(cc, country, len(ids), 'found,', kept, 'new', per, flush=True)
+        got_ids = [x['title'] for x in res['query']['search']]
+        looked += len(got_ids)
+        ids = [q for q in got_ids if q not in SEEN]
+        for i in range(0, len(ids), 50):     # 50 places at a time, most linked first, until there are enough
+            ents = api(action='wbgetentities', ids='|'.join(ids[i:i + 50]), props='labels|claims|sitelinks', languages='en|ar')['entities']
+            found = []
+            for qid in ids[i:i + 50]:
+                e = ents.get(qid) or {}
+                cl = e.get('claims') or {}
+                val = lambda p: ((cl.get(p) or [{}])[0].get('mainsnak', {}).get('datavalue') or {}).get('value')
+                kinds = [cls_kind.get((((c.get('mainsnak') or {}).get('datavalue') or {}).get('value') or {}).get('id')) for c in cl.get('P31') or []]
+                kind = next((k for k in kinds if k), '')
+                lab = e.get('labels') or {}
+                found.append((qid, (lab.get('en') or {}).get('value', ''), (lab.get('ar') or {}).get('value', ''), val('P373'), len(e.get('sitelinks') or {}), kind, val('P18') or ''))
+            found.sort(key=lambda x: -x[4])
+            for qid, en, ar, cat, links, kind, img in found:
+                if kept >= n: break
+                if not en or not cat or per.get(kind, 0) >= (2 if kind == 'island' else max(PER_KIND, n // 3)): continue
+                if known(en, ar): continue
+                per[kind] = per.get(kind, 0) + 1
+                res_lines.append('\t'.join([cc, qid, en, ar, cat, str(links), kind, img]))
+                kept += 1
+            time.sleep(1)
+            if kept >= n: break
+        if kept >= n or len(got_ids) < 500: break
+    print(cc, country, looked, 'found,', kept, 'new', per, flush=True)
     return res_lines
 failed = []
 def safe(row):

@@ -1,6 +1,7 @@
 # Candidate photos for the slideshow, found on Wikimedia Commons without anyone's computer.
 # Reads .github/photos/request.tsv (one place per line: c, k, q, en_where, ar_name, ar_where, ar_fact, en_fact, and an
-# optional 9th column: the place's Commons category, e.g. from photo-ideas), looks for photos in that category first,
+# optional 9th column: the place's Commons category, and 10th: its main photo on Wikidata, e.g. from photo-ideas),
+# offers the main photo first, then looks for photos in that category,
 # then searches Commons for q, then for the place name k, then in the category Wikidata gives for k; keeps free-licensed
 # landscape photos at least 1600 px wide, and writes to out/:
 #   candidates.json  every place with its numbered candidates (title, size, author, licence, thumbnail)
@@ -26,6 +27,11 @@ except OSError:
     USED = set()
 FREE = re.compile(r'^(CC BY(-SA)? [0-9.]+( [A-Za-z]{2,})?|CC0( 1\.0)?|Public domain|PD.*)$', re.I)
 
+# Maps, satellite pictures, documents and the like, known by their file names: never offered
+BAD = re.compile(r'(?<![a-z])(maps?|mapa|karte|carte|locator|location|satellite|landsat|sentinel|iss0\d+|sts\d*|nasa|modis|aster|srtm|topographic|'
+                 r'coat of arms|logo|flag of|stamps?|diagram|herbarium|specimen|manuscript|document|poster|portrait|engraving|painting|'
+                 r'drawing|lithograph|postcard|book|scan|newspaper|plaque|sign|conference|meeting|ceremony|minister|president|visit)(?![a-z])', re.I)
+
 def get(url, tries=6):
     for a in range(tries):
         try:
@@ -43,31 +49,47 @@ def get(url, tries=6):
 def text(v):
     return html.unescape(re.sub(r'<[^>]+>', '', v or '')).strip()
 
-def search(q, cat=None):
-    if cat:   # the files of a Commons category (the place's own photos, so they rarely show another place)
-        p = {'action': 'query', 'format': 'json', 'generator': 'categorymembers', 'gcmtitle': 'Category:' + cat, 'gcmtype': 'file',
-             'gcmlimit': 100, 'prop': 'imageinfo', 'iiprop': 'url|size|mime|extmetadata', 'iiurlwidth': 330,
-             'iiextmetadatafilter': 'Artist|LicenseShortName|Credit'}
-    else:
-        p = {'action': 'query', 'format': 'json', 'generator': 'search', 'gsrsearch': q + ' filetype:bitmap', 'gsrnamespace': 6,
-             'gsrlimit': 50, 'prop': 'imageinfo', 'iiprop': 'url|size|mime|extmetadata', 'iiurlwidth': 330,
-             'iiextmetadatafilter': 'Artist|LicenseShortName|Credit'}
-    d = json.loads(get(API + '?' + urllib.parse.urlencode(p)))
-    pages = sorted((d.get('query') or {}).get('pages', {}).values(), key=lambda x: x.get('index', 0))
-    if cat:   # largest photos first: in a category they come in name order
-        pages.sort(key=lambda x: -((x.get('imageinfo') or [{}])[0].get('width', 0) or 0))
+PROPS = {'prop': 'imageinfo', 'iiprop': 'url|size|mime|extmetadata', 'iiurlwidth': 330, 'iiextmetadatafilter': 'Artist|LicenseShortName|Credit'}
+
+def usable(pages):
     out = []
     for pg in pages:
         ii = (pg.get('imageinfo') or [{}])[0]
-        w, h = ii.get('width', 0), ii.get('height', 1)
+        w, h = ii.get('width', 0), ii.get('height', 1) or 1
         meta = ii.get('extmetadata') or {}
         lic = text((meta.get('LicenseShortName') or {}).get('value'))
         by = text((meta.get('Artist') or {}).get('value')) or text((meta.get('Credit') or {}).get('value'))
         if ii.get('mime') != 'image/jpeg' or w < MIN_W or not (MIN_RATIO <= w / h <= MAX_RATIO): continue
         if not FREE.match(lic) or re.search(r'\b(NC|ND)\b', lic): continue
+        if BAD.search(pg['title'][5:].replace('_', ' ')): continue
         out.append({'title': pg['title'][5:], 'w': w, 'h': h, 'by': re.sub(r'\s+', ' ', by)[:80], 'lic': lic, 'thumb': ii.get('thumburl')})
-        if len(out) == PER_PLACE: break
     return out
+
+def search(q, cat=None):
+    p = {'action': 'query', 'format': 'json', **PROPS}
+    if cat:   # the files of a Commons category (the place's own photos, so they rarely show another place)
+        p.update({'generator': 'categorymembers', 'gcmtitle': 'Category:' + cat, 'gcmtype': 'file', 'gcmlimit': 50})
+    else:
+        p.update({'generator': 'search', 'gsrsearch': q + ' filetype:bitmap', 'gsrnamespace': 6, 'gsrlimit': 50})
+    d = json.loads(get(API + '?' + urllib.parse.urlencode(p)))
+    pages = sorted((d.get('query') or {}).get('pages', {}).values(), key=lambda x: x.get('index', 0))
+    if cat:   # largest photos first (in a category they come in name order); giant files are mostly scans and satellite pictures
+        width = lambda x: (x.get('imageinfo') or [{}])[0].get('width', 0) or 0
+        pages.sort(key=lambda x: (width(x) > 9000, -width(x)))
+    return usable(pages)[:PER_PLACE]
+
+def main_photos(rows):
+    """The main photo Wikidata gives each place (10th column), looked up 20 files at a time: {file name: candidate}."""
+    names = sorted({r[9].strip().replace('_', ' ') for r in rows if len(r) > 9 and r[9].strip()})
+    found = {}
+    for i in range(0, len(names), 20):
+        p = {'action': 'query', 'format': 'json', 'titles': '|'.join('File:' + n for n in names[i:i + 20]), **PROPS}
+        try: d = json.loads(get(API + '?' + urllib.parse.urlencode(p)))
+        except Exception as e: print('main photos failed', i, e); continue
+        for c in usable((d.get('query') or {}).get('pages', {}).values()): found[c['title']] = c
+    print('main photos', len(names), 'usable', len(found), flush=True)
+    return found
+MAIN = {}
 
 WD = 'https://www.wikidata.org/w/api.php'
 def wikidata_category(k, country):
@@ -150,6 +172,7 @@ def find(i, r, t0):
     def add(found):
         for x in found:
             if x['title'] not in seen and x['title'] not in USED and len(cands) < PER_PLACE: seen.add(x['title']); cands.append(x)
+    if len(r) > 9 and r[9].strip().replace('_', ' ') in MAIN: add([MAIN[r[9].strip().replace('_', ' ')]])   # always first: "row.a"
     steps = [('category', lambda: search(None, cat) if cat else [])]
     steps += [('query', lambda: search(q)), ('name', lambda: search(k) if k.lower() != q.lower() else [])]
     if not cat:   # an idea from Wikidata already carries its category: no need to ask Wikidata again
@@ -166,6 +189,7 @@ def main():
     os.makedirs(OUT, exist_ok=True)
     rows = [l.split('\t') for l in open(REQ, encoding='utf-8').read().strip('\n').split('\n') if l.strip()]
     t0 = time.time()
+    MAIN.update(main_photos(rows))
     with ThreadPoolExecutor(WORKERS) as ex:
         places = list(ex.map(lambda a: find(a[0], a[1], t0), enumerate(rows)))
     print('searched in %d s' % (time.time() - t0))
