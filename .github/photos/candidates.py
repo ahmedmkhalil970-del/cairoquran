@@ -19,6 +19,11 @@ WORKERS = int(os.environ.get('WORKERS', '4'))            # places searched at on
 BUDGET = float(os.environ.get('BUDGET_MIN', '40')) * 60  # stop searching after this long and publish what was found
 UA = 'CairoQuranPhotoCandidates/1.0 (slideshow photo search; github.com/' + os.environ.get('GITHUB_REPOSITORY', 'cairoquran') + ')'
 API = 'https://commons.wikimedia.org/w/api.php'
+# Files already in the library (decoded from data/places.js paths): never offered again, even under another place name
+try:
+    USED = {urllib.parse.unquote(m).replace('_', ' ') for m in re.findall(r'"p":"[0-9a-f]/[0-9a-f]{2}/([^"/]+)', open('data/places.js', encoding='utf-8').read())}
+except OSError:
+    USED = set()
 FREE = re.compile(r'^(CC BY(-SA)? [0-9.]+( [A-Za-z]{2,})?|CC0( 1\.0)?|Public domain|PD.*)$', re.I)
 
 def get(url, tries=6):
@@ -82,14 +87,34 @@ def font(size):
         if os.path.exists(f): return ImageFont.truetype(f, size)
     return ImageFont.load_default()
 
-def sheets(places):
-    TW, TH, HEAD, GAP = 330, 220, 30, 8
-    f, fs = font(20), font(15)
+def thumbnails(places):
+    """Fetch every thumbnail gently (upload.wikimedia.org answers 429 when pushed), retry the missing ones one at a time,
+    then drop candidates whose thumbnail never came, so a sheet has no empty squares and the letters still match."""
     def fetch(u):
-        try: return u, get(u, tries=3)
+        try: return u, get(u, tries=5)
         except Exception: return u, b''
     urls = [c['thumb'] for pl in places for c in pl['candidates'] if c.get('thumb')]
-    with ThreadPoolExecutor(8) as ex: thumbs = dict(ex.map(fetch, urls))
+    with ThreadPoolExecutor(3) as ex: thumbs = dict(ex.map(fetch, urls))
+    missing = [u for u, b in thumbs.items() if not b]
+    for u in missing:   # second pass, slowly; a 250 px thumbnail as a fallback
+        time.sleep(2)
+        for v in (u, re.sub(r'/330px-', '/250px-', u)):
+            try: thumbs[u] = get(v, tries=4); break
+            except Exception: pass
+    lost = 0
+    for pl in places:
+        keep = []
+        for c in pl['candidates']:
+            try: Image.open(BytesIO(thumbs.get(c.get('thumb'), b''))).verify(); keep.append(c)
+            except Exception: lost += 1
+        pl['candidates'] = keep
+    print('thumbnails', len(urls), 'missing after first pass', len(missing), 'dropped', lost)
+    return thumbs
+
+def sheets(places, thumbs):
+    TW, TH, HEAD, GAP = 330, 220, 30, 8
+    f, fs = font(20), font(15)
+    groups = [places[i:i + PLACES_PER_SHEET] for i in range(0, len(places), PLACES_PER_SHEET)]
     groups = [places[i:i + PLACES_PER_SHEET] for i in range(0, len(places), PLACES_PER_SHEET)]
     for n, g in enumerate(groups, 1):
         W = PER_PLACE * (TW + GAP) + GAP
@@ -124,7 +149,7 @@ def find(i, r, t0):
         return {'row': i, 'c': c, 'k': k, 'q': q, 'candidates': [], 'skipped': True}
     def add(found):
         for x in found:
-            if x['title'] not in seen and len(cands) < PER_PLACE: seen.add(x['title']); cands.append(x)
+            if x['title'] not in seen and x['title'] not in USED and len(cands) < PER_PLACE: seen.add(x['title']); cands.append(x)
     steps = [('category', lambda: search(None, cat) if cat else [])]
     steps += [('query', lambda: search(q)), ('name', lambda: search(k) if k.lower() != q.lower() else [])]
     if not cat:   # an idea from Wikidata already carries its category: no need to ask Wikidata again
@@ -144,8 +169,9 @@ def main():
     with ThreadPoolExecutor(WORKERS) as ex:
         places = list(ex.map(lambda a: find(a[0], a[1], t0), enumerate(rows)))
     print('searched in %d s' % (time.time() - t0))
+    thumbs = thumbnails(places)
     json.dump(places, open(os.path.join(OUT, 'candidates.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
-    sheets(places)
+    sheets(places, thumbs)
     print('places', len(places), 'with candidates', sum(1 for p in places if p['candidates']),
           'skipped (time budget)', sum(1 for p in places if p.get('skipped')))
 

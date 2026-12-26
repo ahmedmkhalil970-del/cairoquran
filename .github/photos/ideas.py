@@ -32,10 +32,30 @@ def api(**p):
             time.sleep(8 * (a + 1))
 
 js = open('data/places.js', encoding='utf-8').read()
-have = json.loads(subprocess.run(['node', '-e', 'global.window={};eval(require("fs").readFileSync(0,"utf8"));console.log(JSON.stringify(window.PLACES_DATA.map(x=>x.k)))'],
-                                 input=js, capture_output=True, text=True).stdout)
+lib = json.loads(subprocess.run(['node', '-e', 'global.window={};eval(require("fs").readFileSync(0,"utf8"));console.log(JSON.stringify(window.PLACES_DATA.map(x=>[x.k,(x.en||[])[0],(x.ar||[])[0]])))'],
+                                input=js, capture_output=True, text=True).stdout)
 norm = lambda s: re.sub(r'[^a-z0-9]+', ' ', (s or '').lower()).strip()
-have = {norm(k) for k in have}
+# Generic words left out when comparing names, so "Mount Mulanje" and "Mulanje Massif" count as one place
+GENERIC = set('the of de del la le el al and mount mountain mountains massif lake lac national park reserve nature mosque masjid '
+              'great grand old new castle fort fortress palace falls waterfall waterfalls valley wadi bay beach island islands '
+              'cave caves gorge canyon river cape bridge tower gate square garden gardens site ruins city'.split())
+core = lambda s: ' '.join(w for w in norm(s).split() if w not in GENERIC)
+AR_DIAC = re.compile('[\u064B-\u0652\u0670\u0640]')
+def ar_core(s):   # Arabic name without diacritics, tatweel, the article and generic words
+    s = AR_DIAC.sub('', s or '').replace('أ', 'ا').replace('إ', 'ا').replace('آ', 'ا').replace('ة', 'ه').replace('ى', 'ي')
+    ws = [w[2:] if w.startswith('ال') and len(w) > 4 else w for w in re.split(r'[^\u0621-\u064A]+', s) if w]
+    return ' '.join(w for w in ws if w not in {'جبل', 'بحيره', 'جامع', 'مسجد', 'قلعه', 'قصر', 'وادي', 'شلالات', 'شلال', 'حديقه', 'وطنيه', 'جزيره', 'كهف', 'خليج', 'برج', 'باب', 'منتزه', 'محميه'})
+have, have_core, have_ar = set(), set(), set()
+for row in lib:
+    for name in row:
+        if not name: continue
+        have.add(norm(name))
+        if core(name): have_core.add(core(name))
+        if ar_core(name): have_ar.add(ar_core(name))
+def known(en, ar):
+    n, c, a = norm(en), core(en), ar_core(ar)
+    if n in have or (len(c) >= 5 and c in have_core) or (a and len(a) > 3 and a in have_ar): return True
+    return any(n in h or h in n for h in have if len(h) > 6)
 lines = [l.split() for l in open('.github/photos/ideas.txt', encoding='utf-8') if l.strip() and not l.startswith('#')]
 os.makedirs('out', exist_ok=True)
 out = ['c\tqid\ten\tar\tcategory\tsitelinks\tkind']
@@ -73,7 +93,7 @@ def country_ideas(row):
     kept, per = 0, {}
     for qid, en, ar, cat, links, kind in found:
         if not en or not cat or per.get(kind, 0) >= (2 if kind == 'island' else PER_KIND): continue
-        if norm(en) in have or any(norm(en) in h or h in norm(en) for h in have if len(h) > 6): continue
+        if known(en, ar): continue
         per[kind] = per.get(kind, 0) + 1
         res_lines.append('\t'.join([cc, qid, en, ar, cat, str(links), kind]))
         kept += 1
