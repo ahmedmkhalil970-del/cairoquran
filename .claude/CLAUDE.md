@@ -26,8 +26,9 @@ Social: Facebook page "Cairo Quran" (creator page, ~94K followers), Instagram @c
 
 ## Coordination
 - Sessions coordinate on issue #4 (the content channel). Read its latest comments before acting; post results there.
-- The main session owns the site, the TV app and the Meta/YouTube accounts. The social agent X (formerly the content session) owns `studio/`,
-  `.github/content`, `.github/reels` and `.github/social`.
+- The main session owns everything: the site, the TV app, the Meta/YouTube accounts, `studio/`, `.github/content`,
+  `.github/reels` and `.github/social`. Ahmed removed the social agent X from the plan on 20 Dec 2026; scheduled tasks
+  (weekly planner, photo batches, photo auditor) still post their results on issue #4.
 
 ## Studio
 `studio/` (cairoquran.com/studio): one platform with images (`#images`), recitation video (`#recite`) and an editor for
