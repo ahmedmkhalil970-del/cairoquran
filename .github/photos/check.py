@@ -10,6 +10,8 @@ def paths(text):
 main = subprocess.run(['git', 'show', 'origin/main:data/places.js'], capture_output=True, text=True).stdout
 cur = open('data/places.js', encoding='utf-8').read()
 old = set(paths(main))
+try: old |= set(open('.github/photos/audited.txt', encoding='utf-8').read().split('\n'))   # already loaded and seen by the auditor
+except OSError: pass
 new = [p for p in paths(cur) if p not in old]
 bad = 0
 for p in new:
