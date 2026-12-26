@@ -26,6 +26,10 @@ const ALIVE = 30 * 60e3;   // a session that has not beaten for 30 minutes is ta
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const sh = (cmd, args, opt = {}) => execFileSync(cmd, args, { encoding: 'utf8', maxBuffer: 1 << 28, stdio: ['ignore', 'pipe', 'pipe'], ...opt });
 const git = (...a) => sh('git', a).trim();
+const refresh = (...bs) => {   // works in a shallow or single-branch clone too
+  if (git('rev-parse', '--is-shallow-repository') === 'true') git('fetch', '-q', '--unshallow', 'origin');
+  git('fetch', '-q', 'origin', ...bs.map(b => `+refs/heads/${b}:refs/remotes/origin/${b}`));
+};
 async function gh(...a) {
   for (let t = 0; ; t++) {
     try { return sh('gh', ['api', ...a]); } catch (e) { if (t >= 3) throw e; await sleep(5000 * (t + 1)); }
@@ -122,7 +126,7 @@ async function apply(file, message) {
   const ops = JSON.parse(readFileSync(file, 'utf8'));
   if (ops.ideas && !/^Photo ideas/.test(message)) die('an ideas request needs a message starting with "Photo ideas"');
   for (let t = 0; t < 8; t++) {
-    git('fetch', '-q', 'origin', BRANCH);
+    refresh(BRANCH);
     git('checkout', '-q', '-f', '-B', BRANCH, `origin/${BRANCH}`);   // always start from the newest branch, then apply the changes again
     if (ops.ideas && !lastIdeas().startsWith(ops.after || '-')) die('TAKEN: another session has already asked for the next batch.', 3);
     const total = change(ops);
@@ -159,7 +163,7 @@ async function runOf(workflow, sha) {
   }
 }
 function pending() {
-  git('fetch', '-q', 'origin', BRANCH, 'main');
+  refresh(BRANCH, 'main');
   git('checkout', '-q', '-f', '-B', BRANCH, `origin/${BRANCH}`);
   const list = lines().filter(isEntry).map(parse);
   const old = new Set([...sh('git', ['show', 'origin/main:data/places.js']).matchAll(/"p":"([^"]+)"/g)].map(m => m[1]));
