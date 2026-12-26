@@ -49,18 +49,26 @@ the best reel to TikTok, change tomorrow's reciter or background. No generic adv
 ## Weekly planner (Thursdays)
 - Keep at least 17 days of content ready: if the last `content-<week>` release ends before today + 17 days, plan the
   next week (Monday to Sunday) from what the data says works.
-- Format: `reels.json` (style `place`, series by weekday: Mon قارئ الأسبوع, Wed آية وتدبّر, Thu من أذكار المساء,
-  Fri جمعة مباركة at 07:00, Sun دعاء من القرآن), `live.json` for Tue and Sat (site screen with a live station,
-  vary the station), optional `posts.json` + `assets/`. Template: `.github/content/tools/refresh_nov.py` and the
-  November weeks. Add the week to `.github/content/current` and push; the release appears in about 15 minutes, and
-  the publisher posts it on time by itself (it publishes every `content-<week>` from `config.from` on).
+- Format (from the week of 4 Jan 2027, Ahmed's templates of 16 Dec): `reels.json` only, 21 items a week:
+  - Two main reels a day at 07:00 and 21:00 Kuwait on Facebook, Instagram and YouTube. Style `modern` (main) or
+    `night` (night and dua reels). Each has an emotional `hook` (one gold keyword as `*word*`), a `question` for the
+    closing card, and an explicit `background` (`file:<Commons file>`), all different across the week.
+  - One Instagram trial reel a day at 19:30 (`"trial": true`, id `N-trial-...`): its own verse and a hook different
+    from that day's two reels. The build fails the week otherwise.
+  - Captions use `{{verse}}`/`{{ref}}`, then the reciter, one plain reflection line and the question; no links, no
+    bait («شارك»، «اكتب في تعليق»), no «مجانًا لوجه الله».
+  - Template: `.github/content/2027-01-04/reels.json` on the content branch. Do not repeat a verse used in the last
+    four weeks.
+- Set `.github/content/current` to the new week only (listing older weeks re-renders them), push, wait for `content`,
+  then check the release: 21 MP4s, `schedule.json` with 7 trial items on `["instagram"]`, every reel under 85 s and
+  10 MB, and look at one frame of at least five reels (background, hook, no overlap).
 - Post the week's plan on issue #4 in a short table.
 
 ## Accuracy rules for text you write
 - Verse text, references and audio come from the APIs; never type verse text yourself.
-- The video carries no text of yours: no hook, label or explanation (Ahmed's rule). Reflection lines and questions go
-  in the caption, and only with well-established meanings (plain tafsir) and well-known authentic hadith; no claims
-  you cannot source.
+- On the video: only the `hook` (large for 2.5 s, then a small title at the top) and the closing `question`, as in
+  Ahmed's templates of 16 Dec; no other label or explanation. Reflection lines go in the caption, only with
+  well-established meanings (plain tafsir) and well-known authentic hadith; no claims you cannot source.
 - QDC recitation ids: 2 AbdulBaset murattal, 1 AbdulBaset mujawwad, 6 Husary, 9 Minshawi murattal, 7 Alafasy.
   Keep reels at or under 85 seconds (Facebook rejects longer reels through the API).
 - The audience is global: vary backgrounds across the Islamic world and nature with `"commons:<search>"` (a freely
