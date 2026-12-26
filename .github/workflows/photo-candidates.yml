@@ -6,9 +6,7 @@ name: photo-candidates
 on:
   push:
     paths:
-      - '.github/photos/request.tsv'
-      - '.github/photos/candidates.py'
-      - '.github/workflows/photo-candidates.yml'
+      - '.github/photos/request.tsv'   # nothing else: a run here replaces the release a photo batch may be waiting for
   workflow_dispatch:
 permissions:
   contents: write

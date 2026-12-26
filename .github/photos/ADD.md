@@ -12,10 +12,10 @@
 ٢. **نتائج الجمع** (`ideas.run`):
    - `in_progress` أو `queued`: كرر `wait add <run>` حتى `DONE`.
    - `failure` أو لا يوجد تشغيل، أو قالت `fetch` إن الإصدار يخص تشغيلًا آخر: اطلب دفعة جديدة (الخطوة ٣) ثم عد إلى ١.
-   - `success`: ‏`fetch candidates <run> /tmp/batch-<commit>`. فيها `ideas.tsv` (العمود الثاني رقم Wikidata)، و`candidates.json`، ولوحات `sheet-NN.jpg` (أربعة أماكن في اللوحة، حتى ست مرشحات لكل مكان، بترقيم «صف.حرف»؛ المرشحة a غالبًا هي الصورة الرئيسية للمكان في Wikidata).
+   - `success`: ‏`fetch candidates <run> /tmp/batch-<commit>`. فيها `ideas.tsv` (العمود الثاني رقم Wikidata)، و`candidates.json`، ولوحات `sheet-NN.jpg` (خمسة أماكن في اللوحة، حتى خمس مرشحات لكل مكان، بترقيم «صف.حرف»؛ المرشحة a غالبًا هي الصورة الرئيسية للمكان في Wikidata).
 ٣. **اطلب الدفعة التالية قبل أن تبدأ الاختيار**، ليعمل الجمع أثناء مراجعتك: ملف ops فيه `{"ideas": <nextIdeas من status>, "after": "<ideas.commit>"}`، ثم `apply ops.json "Photo ideas: batch of <التاريخ والوقت بتوقيت الكويت>"`.
 ٤. **الاختيار:** افتح كل لوحة بأداة Read وانظر إلى كل صورة. بعد كل ثماني لوحات: `beat add "تراجع الدفعة <commit>، اللوحة N من M"`. إن قالت `TAKEN` فانتهِ.
-٥. **أضف المقبول:** ops فيه `add` (بالنصوص، و`file` و`w` و`by` و`lic` من `candidates.json`)، و`seen` بأرقام Wikidata في `ideas.tsv` كلها (المقبول والمرفوض)، و`exhausted` برمز كل بلد أعاد أقل من ٣ أفكار من ١٨. ثم `apply ops.json "N new photos ({total} in all), batch <commit>"`. إن رفضت الأداة شيئًا فأصلحه وأعد.
+٥. **أضف المقبول:** ops فيه `add` (بالنصوص، و`file` و`w` و`by` و`lic` من `candidates.json`)، و`seen` بأرقام Wikidata في `ideas.tsv` كلها (المقبول والمرفوض)، و`exhausted` برمز كل بلد أعاد أقل من ٣ أفكار. ثم `apply ops.json "N new photos ({total} in all), batch <commit>"`. إن رفضت الأداة شيئًا فأصلحه وأعد.
 ٦. **الفحص:** `run photo-check.yml <sha>` ثم `wait add <run>`. إن فشل فاقرأ أسطر `FAIL` من سجله (`gh run view <run> --log`)، واحذف كل صورة تعيد 404 بـ `remove` (أخطاء 429 عابرة).
 ٧. **التقرير:** تعليق قصير بالفصحى في issue #4 بعد كل خمس دفعات فقط (المضاف والمجموع)، أو فورًا عند مشكلة تحتاج إلى الجلسة الرئيسية. ثم عد إلى ١.
 
