@@ -93,11 +93,13 @@ function change(ops) {
   for (const p of gone) if (!byP.has(p)) console.log('remove skipped, not in the file:', p);
   list = list.filter(e => !gone.has(e.p));
   const ks = new Set(list.map(e => e.k)), ps = new Set(list.map(e => fileOf(e.p))), same = new Set(ops.sameK || []);
+  const refused = new Set(existsSync(DIR + 'audited.txt') ? readFileSync(DIR + 'audited.txt', 'utf8').split('\n').filter(Boolean).map(fileOf) : []);
   for (const a of ops.add || []) {
     let p; try { p = thumbPath(a.file || '', +a.w); } catch (x) { problems.push(`${a.k}: ${x.message}`); continue; }
     if (!a.k || !a.by || !a.lic) problems.push(`${a.k || a.file}: k, by and lic are needed`);
     if (!/^(PD|Public domain|CC0|CC BY(-SA)?)( |$)/i.test(a.lic || '')) problems.push(`${a.k}: licence ${a.lic}`);
     if (ps.has(fileOf(p))) problems.push(`${a.k}: this photo is already in the library`);
+    else if (refused.has(fileOf(p))) problems.push(`${a.k}: the auditor has already removed this photo (choose another or leave the place out)`);
     if (ks.has(a.k) && !same.has(a.k)) problems.push(`${a.k}: this place is already in the library (sameK allows a second photo)`);
     const e = { k: a.k, c: a.c, p, by: a.by, lic: /^public domain$/i.test(a.lic) ? 'PD' : a.lic, ar: a.ar, en: a.en };
     texts(e, a.k); ks.add(a.k); ps.add(fileOf(p)); list.push(e);
@@ -151,8 +153,8 @@ function nextCountries() {
   const out = new Set(codes('exhausted.txt'));
   const pick = (list, n) => list.filter(c => all.includes(c) && !out.has(c) && (last.get(c) ?? 99) > 1)
     .map((c, i) => [c, last.get(c) ?? 99, i]).sort((a, b) => b[1] - a[1] || a[2] - b[2]).slice(0, n).map(x => x[0]);
-  const a = pick(RICH, 11);
-  return [...a, ...pick(all.filter(c => !RICH.includes(c)), 14 - a.length)].map(c => c + ' 18');
+  const a = pick(RICH, 12);
+  return [...a.map(c => c + ' 24'), ...pick(all.filter(c => !RICH.includes(c)), 15 - a.length).map(c => c + ' 10')];
 }
 
 async function runOf(workflow, sha) {
