@@ -22,3 +22,6 @@ VG
 TZ
 YE
 ET
+NG
+TJ
+TM
