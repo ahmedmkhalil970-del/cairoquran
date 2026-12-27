@@ -8,3 +8,5 @@ OM
 NR
 SS
 SZ
+GD
+CK
