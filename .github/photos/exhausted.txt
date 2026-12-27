@@ -16,3 +16,5 @@ AE
 BM
 GI
 YT
+FK
+KY
