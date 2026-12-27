@@ -6,3 +6,5 @@ LC
 KI
 OM
 NR
+SS
+SZ
