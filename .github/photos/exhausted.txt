@@ -27,3 +27,5 @@ TJ
 TM
 KG
 KE
+LY
+SD
