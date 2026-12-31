@@ -1,0 +1,630 @@
+[
+  {
+    "id": "1-am-husary-39-53",
+    "at": "2027-01-11T07:00:00+03:00",
+    "when": "الاثنين 11 يناير · 7:00 صباحًا",
+    "type": "reel",
+    "platforms": [
+      "facebook",
+      "instagram",
+      "youtube"
+    ],
+    "style": "modern",
+    "series": "آية الصباح",
+    "reciter": "محمود خليل الحصري",
+    "label": "مرتّل",
+    "recitation": 6,
+    "expect": [
+      "husar",
+      "murattal"
+    ],
+    "verses": [
+      "39:53"
+    ],
+    "surah": "سورة الزمر",
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/7/70/Hussary.jpg",
+    "title": "﴿لا تقنطوا من رحمة الله﴾ | آية الصباح | Cairo Quran",
+    "caption": "{{verse}}\n\n{{ref}}\nبصوت الشيخ محمود خليل الحصري\n\nباب التوبة مفتوح لكل من رجع إلى الله.\n\nما أول خطوة في رجوعك إلى الله اليوم؟\nNever lose hope in Allah's mercy.\n\n#آية_الصباح #سورة_الزمر #الحصري #قرآن_كريم #CairoQuran",
+    "hook": "لمن أثقلته *ذنوبه*",
+    "question": "ما أول خطوة في رجوعك إلى الله اليوم؟",
+    "background": "file:Sunrise May Radès.jpg"
+  },
+  {
+    "id": "2-trial-alafasy-20-25",
+    "at": "2027-01-11T19:30:00+03:00",
+    "when": "الاثنين 11 يناير · 7:30 مساءً",
+    "type": "reel",
+    "platforms": [
+      "instagram"
+    ],
+    "style": "night",
+    "series": "دعاء من القرآن",
+    "reciter": "مشاري راشد العفاسي",
+    "label": "مرتّل",
+    "recitation": 7,
+    "expect": [
+      "afasy"
+    ],
+    "verses": [
+      "20:25",
+      "20:26",
+      "20:27",
+      "20:28"
+    ],
+    "surah": "سورة طه",
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/2/24/%D0%9C%D0%B8%D1%88%D0%B0%D1%80%D0%B8_%D0%A0%D0%B0%D1%88%D0%B8%D0%B4.jpg",
+    "title": "﴿رب اشرح لي صدري ويسر لي أمري﴾ | دعاء من القرآن | Cairo Quran",
+    "caption": "{{verse}}\n\n{{ref}}\nبصوت الشيخ مشاري راشد العفاسي\n\nدعاء موسى عليه السلام حين أرسله الله إلى فرعون.\n\nما الأمر الذي تسأل الله أن ييسّره لك؟\nThe prayer of Moses: ease my task for me.\n\n#دعاء_من_القرآن #سورة_طه #العفاسي #قرآن_كريم #CairoQuran",
+    "hook": "قبل *موقف* تخشاه",
+    "question": "ما الأمر الذي تسأل الله أن ييسّره لك؟",
+    "background": "file:Alhambra at dusk.jpg",
+    "trial": true
+  },
+  {
+    "id": "3-pm-abdulbasit-108-1",
+    "at": "2027-01-11T21:00:00+03:00",
+    "when": "الاثنين 11 يناير · 9:00 مساءً",
+    "type": "reel",
+    "platforms": [
+      "facebook",
+      "instagram",
+      "youtube"
+    ],
+    "style": "modern",
+    "series": "قارئ الأسبوع",
+    "reciter": "عبد الباسط عبد الصمد",
+    "label": "مجوّد",
+    "recitation": 1,
+    "expect": [
+      "bas",
+      "mujawwad"
+    ],
+    "verses": [
+      "108:1",
+      "108:2",
+      "108:3"
+    ],
+    "surah": "سورة الكوثر",
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/b/b9/Abdul_Basit_Abd_us-Samad_in_South_Africa_in_1966_%283%29_%28cropped%29.jpg",
+    "title": "﴿إنا أعطيناك الكوثر﴾ | قارئ الأسبوع | Cairo Quran",
+    "caption": "{{verse}}\n\n{{ref}}\nبصوت الشيخ عبد الباسط عبد الصمد\n\nأقصر سورة في القرآن، وفيها بشارة للنبي ﷺ بالكوثر.\n\nما العطاء الذي تحمد الله عليه الليلة؟\nAl-Kawthar, recited by Abdul Basit in mujawwad style.\n\n#قارئ_الأسبوع #سورة_الكوثر #عبد_الباسط_عبد_الصمد #قرآن_كريم #CairoQuran",
+    "hook": "تذكّر *عطاء الله* لك",
+    "question": "ما العطاء الذي تحمد الله عليه الليلة؟",
+    "background": "file:Blue Mosque in the northern Afghan city in 2012.jpg"
+  },
+  {
+    "id": "4-am-minshawi-50-16",
+    "at": "2027-01-12T07:00:00+03:00",
+    "when": "الثلاثاء 12 يناير · 7:00 صباحًا",
+    "type": "reel",
+    "platforms": [
+      "facebook",
+      "instagram",
+      "youtube"
+    ],
+    "style": "modern",
+    "series": "آية الصباح",
+    "reciter": "محمد صديق المنشاوي",
+    "label": "مرتّل",
+    "recitation": 9,
+    "expect": [
+      "minshaw",
+      "murattal"
+    ],
+    "verses": [
+      "50:16"
+    ],
+    "surah": "سورة ق",
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/e/ee/Elminshwey.jpg",
+    "title": "﴿ونحن أقرب إليه من حبل الوريد﴾ | آية الصباح | Cairo Quran",
+    "caption": "{{verse}}\n\n{{ref}}\nبصوت الشيخ محمد صديق المنشاوي\n\nيعلم الله ما تحدّثك به نفسك، فلا يخفى عليه شيء من أمرك.\n\nما الذي يتغيّر في يومك حين تستشعر قرب الله؟\nAllah is closer to you than you think.\n\n#آية_الصباح #سورة_ق #المنشاوي #قرآن_كريم #CairoQuran",
+    "hook": "لست *وحدك* هذا الصباح",
+    "question": "ما الذي يتغيّر في يومك حين تستشعر قرب الله؟",
+    "background": "file:Wadi rum desert.jpg"
+  },
+  {
+    "id": "5-trial-husary-21-83",
+    "at": "2027-01-12T19:30:00+03:00",
+    "when": "الثلاثاء 12 يناير · 7:30 مساءً",
+    "type": "reel",
+    "platforms": [
+      "instagram"
+    ],
+    "style": "night",
+    "series": "دعاء من القرآن",
+    "reciter": "محمود خليل الحصري",
+    "label": "مرتّل",
+    "recitation": 6,
+    "expect": [
+      "husar",
+      "murattal"
+    ],
+    "verses": [
+      "21:83"
+    ],
+    "surah": "سورة الأنبياء",
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/7/70/Hussary.jpg",
+    "title": "﴿أني مسني الضر وأنت أرحم الراحمين﴾ | دعاء من القرآن | Cairo Quran",
+    "caption": "{{verse}}\n\n{{ref}}\nبصوت الشيخ محمود خليل الحصري\n\nنداء أيوب عليه السلام، فاستجاب الله له وكشف ما به من ضرّ.\n\nما الدعاء الذي تلجأ إليه في المرض؟\nThe prayer of Job in his hardship.\n\n#دعاء_من_القرآن #سورة_الأنبياء #الحصري #قرآن_كريم #CairoQuran",
+    "hook": "لمن طال به *البلاء*",
+    "question": "ما الدعاء الذي تلجأ إليه في المرض؟",
+    "background": "file:Minaret of Juma Mosque (Khiva).jpg",
+    "trial": true
+  },
+  {
+    "id": "6-pm-alafasy-2-255",
+    "at": "2027-01-12T21:00:00+03:00",
+    "when": "الثلاثاء 12 يناير · 9:00 مساءً",
+    "type": "reel",
+    "platforms": [
+      "facebook",
+      "instagram",
+      "youtube"
+    ],
+    "style": "night",
+    "series": "من أذكار المساء",
+    "reciter": "مشاري راشد العفاسي",
+    "label": "مرتّل",
+    "recitation": 7,
+    "expect": [
+      "afasy"
+    ],
+    "verses": [
+      "2:255"
+    ],
+    "surah": "سورة البقرة",
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/2/24/%D0%9C%D0%B8%D1%88%D0%B0%D1%80%D0%B8_%D0%A0%D0%B0%D1%88%D0%B8%D0%B4.jpg",
+    "title": "﴿الله لا إله إلا هو الحي القيوم﴾ | من أذكار المساء | Cairo Quran",
+    "caption": "{{verse}}\n\n{{ref}}\nبصوت الشيخ مشاري راشد العفاسي\n\nآية الكرسي أعظم آية في كتاب الله، ومن قرأها حين يأوي إلى فراشه لم يزل عليه من الله حافظ.\n\nهل تقرأ آية الكرسي قبل نومك؟\nAyat al-Kursi, the greatest verse in the Quran.\n\n#من_أذكار_المساء #سورة_البقرة #العفاسي #قرآن_كريم #CairoQuran",
+    "hook": "نم في *حفظ الله*",
+    "question": "هل تقرأ آية الكرسي قبل نومك؟",
+    "background": "file:Minaret mosque of Paris.jpg"
+  },
+  {
+    "id": "7-am-husary-14-7",
+    "at": "2027-01-13T07:00:00+03:00",
+    "when": "الأربعاء 13 يناير · 7:00 صباحًا",
+    "type": "reel",
+    "platforms": [
+      "facebook",
+      "instagram",
+      "youtube"
+    ],
+    "style": "modern",
+    "series": "آية الصباح",
+    "reciter": "محمود خليل الحصري",
+    "label": "مرتّل",
+    "recitation": 6,
+    "expect": [
+      "husar",
+      "murattal"
+    ],
+    "verses": [
+      "14:7"
+    ],
+    "surah": "سورة إبراهيم",
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/7/70/Hussary.jpg",
+    "title": "﴿لئن شكرتم لأزيدنكم﴾ | آية الصباح | Cairo Quran",
+    "caption": "{{verse}}\n\n{{ref}}\nبصوت الشيخ محمود خليل الحصري\n\nوعد الله الشاكرين بالمزيد من فضله.\n\nما النعمة التي تشكر الله عليها اليوم؟\nGratitude brings more. What are you grateful for today?\n\n#آية_الصباح #سورة_إبراهيم #الحصري #قرآن_كريم #CairoQuran",
+    "hook": "ابدأ يومك بـ*الشكر*",
+    "question": "ما النعمة التي تشكر الله عليها اليوم؟",
+    "background": "file:Rangamati Shuvolong Waterfall natural Bangladesh.jpg"
+  },
+  {
+    "id": "8-trial-minshawi-7-23",
+    "at": "2027-01-13T19:30:00+03:00",
+    "when": "الأربعاء 13 يناير · 7:30 مساءً",
+    "type": "reel",
+    "platforms": [
+      "instagram"
+    ],
+    "style": "night",
+    "series": "دعاء من القرآن",
+    "reciter": "محمد صديق المنشاوي",
+    "label": "مرتّل",
+    "recitation": 9,
+    "expect": [
+      "minshaw",
+      "murattal"
+    ],
+    "verses": [
+      "7:23"
+    ],
+    "surah": "سورة الأعراف",
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/e/ee/Elminshwey.jpg",
+    "title": "﴿ربنا ظلمنا أنفسنا﴾ | دعاء من القرآن | Cairo Quran",
+    "caption": "{{verse}}\n\n{{ref}}\nبصوت الشيخ محمد صديق المنشاوي\n\nدعاء آدم وحواء عليهما السلام، فتاب الله عليهما.\n\nما الدعاء الذي تستغفر الله به؟\nThe prayer of Adam and Eve: forgive us and have mercy on us.\n\n#دعاء_من_القرآن #سورة_الأعراف #المنشاوي #قرآن_كريم #CairoQuran",
+    "hook": "حين *تزلّ* وتريد الرجوع",
+    "question": "ما الدعاء الذي تستغفر الله به؟",
+    "background": "file:Matterhorn sunset 2016 (Unsplash).jpg",
+    "trial": true
+  },
+  {
+    "id": "9-pm-alafasy-17-82",
+    "at": "2027-01-13T21:00:00+03:00",
+    "when": "الأربعاء 13 يناير · 9:00 مساءً",
+    "type": "reel",
+    "platforms": [
+      "facebook",
+      "instagram",
+      "youtube"
+    ],
+    "style": "night",
+    "series": "آية وتدبّر",
+    "reciter": "مشاري راشد العفاسي",
+    "label": "مرتّل",
+    "recitation": 7,
+    "expect": [
+      "afasy"
+    ],
+    "verses": [
+      "17:82"
+    ],
+    "surah": "سورة الإسراء",
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/2/24/%D0%9C%D0%B8%D1%88%D0%B0%D1%80%D0%B8_%D0%A0%D0%B0%D1%88%D0%B8%D0%B4.jpg",
+    "title": "﴿وننزل من القرآن ما هو شفاء ورحمة﴾ | آية وتدبّر | Cairo Quran",
+    "caption": "{{verse}}\n\n{{ref}}\nبصوت الشيخ مشاري راشد العفاسي\n\nالقرآن شفاء لما في القلوب، ورحمة لمن آمن به وعمل بما فيه.\n\nما السورة التي يطمئن بها قلبك؟\nThe Quran: a healing and a mercy for the believers.\n\n#آية_وتدبّر #سورة_الإسراء #العفاسي #قرآن_كريم #CairoQuran",
+    "hook": "لقلبٍ يبحث عن *الشفاء*",
+    "question": "ما السورة التي يطمئن بها قلبك؟",
+    "background": "file:Kalan Minaret 04.jpg"
+  },
+  {
+    "id": "10-am-minshawi-18-46",
+    "at": "2027-01-14T07:00:00+03:00",
+    "when": "الخميس 14 يناير · 7:00 صباحًا",
+    "type": "reel",
+    "platforms": [
+      "facebook",
+      "instagram",
+      "youtube"
+    ],
+    "style": "modern",
+    "series": "آية الصباح",
+    "reciter": "محمد صديق المنشاوي",
+    "label": "مرتّل",
+    "recitation": 9,
+    "expect": [
+      "minshaw",
+      "murattal"
+    ],
+    "verses": [
+      "18:46"
+    ],
+    "surah": "سورة الكهف",
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/e/ee/Elminshwey.jpg",
+    "title": "﴿والباقيات الصالحات خير عند ربك﴾ | آية الصباح | Cairo Quran",
+    "caption": "{{verse}}\n\n{{ref}}\nبصوت الشيخ محمد صديق المنشاوي\n\nالمال والبنون زينة تزول، والأعمال الصالحة يبقى ثوابها عند الله.\n\nما العمل الصالح الذي تبدأ به يومك؟\nWealth fades. Good deeds remain.\n\n#آية_الصباح #سورة_الكهف #المنشاوي #قرآن_كريم #CairoQuran",
+    "hook": "ما الذي *يبقى* لك؟",
+    "question": "ما العمل الصالح الذي تبدأ به يومك؟",
+    "background": "file:Fairy Chimneys, Cappadocia region, Turkey.jpg"
+  },
+  {
+    "id": "11-trial-abdulbasit-14-40",
+    "at": "2027-01-14T19:30:00+03:00",
+    "when": "الخميس 14 يناير · 7:30 مساءً",
+    "type": "reel",
+    "platforms": [
+      "instagram"
+    ],
+    "style": "night",
+    "series": "دعاء من القرآن",
+    "reciter": "عبد الباسط عبد الصمد",
+    "label": "مرتّل",
+    "recitation": 2,
+    "expect": [
+      "bas",
+      "murattal"
+    ],
+    "verses": [
+      "14:40"
+    ],
+    "surah": "سورة إبراهيم",
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/b/b9/Abdul_Basit_Abd_us-Samad_in_South_Africa_in_1966_%283%29_%28cropped%29.jpg",
+    "title": "﴿رب اجعلني مقيم الصلاة ومن ذريتي﴾ | دعاء من القرآن | Cairo Quran",
+    "caption": "{{verse}}\n\n{{ref}}\nبصوت الشيخ عبد الباسط عبد الصمد\n\nدعاء إبراهيم عليه السلام لنفسه ولذريته بإقامة الصلاة.\n\nما الدعاء الذي تدعو به لأبنائك؟\nThe prayer of Abraham for his children.\n\n#دعاء_من_القرآن #سورة_إبراهيم #عبد_الباسط_عبد_الصمد #قرآن_كريم #CairoQuran",
+    "hook": "لمن يرجو *صلاح* أبنائه",
+    "question": "ما الدعاء الذي تدعو به لأبنائك؟",
+    "background": "file:Sunset in Ladthlaboh, Jowai , Meghalaya India.jpg",
+    "trial": true
+  },
+  {
+    "id": "12-pm-alafasy-114-1",
+    "at": "2027-01-14T21:00:00+03:00",
+    "when": "الخميس 14 يناير · 9:00 مساءً",
+    "type": "reel",
+    "platforms": [
+      "facebook",
+      "instagram",
+      "youtube"
+    ],
+    "style": "night",
+    "series": "من أذكار المساء",
+    "reciter": "مشاري راشد العفاسي",
+    "label": "مرتّل",
+    "recitation": 7,
+    "expect": [
+      "afasy"
+    ],
+    "verses": [
+      "114:1",
+      "114:2",
+      "114:3",
+      "114:4",
+      "114:5",
+      "114:6"
+    ],
+    "surah": "سورة الناس",
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/2/24/%D0%9C%D0%B8%D1%88%D0%B0%D1%80%D0%B8_%D0%A0%D0%B0%D1%88%D0%B8%D0%B4.jpg",
+    "title": "﴿قل أعوذ برب الناس﴾ | من أذكار المساء | Cairo Quran",
+    "caption": "{{verse}}\n\n{{ref}}\nبصوت الشيخ مشاري راشد العفاسي\n\nكان النبي ﷺ يقرأ الإخلاص والمعوّذتين كل ليلة حين يأوي إلى فراشه.\n\nما الأذكار التي تختم بها يومك؟\nAn-Nas, a nightly protection.\n\n#من_أذكار_المساء #سورة_الناس #العفاسي #قرآن_كريم #CairoQuran",
+    "hook": "حين تكثر *الوساوس* ليلًا",
+    "question": "ما الأذكار التي تختم بها يومك؟",
+    "background": "file:Crescent moon 2025.jpg"
+  },
+  {
+    "id": "13-am-abdulbasit-18-109",
+    "at": "2027-01-15T07:00:00+03:00",
+    "when": "الجمعة 15 يناير · 7:00 صباحًا",
+    "type": "reel",
+    "platforms": [
+      "facebook",
+      "instagram",
+      "youtube"
+    ],
+    "style": "modern",
+    "series": "جمعة مباركة",
+    "reciter": "عبد الباسط عبد الصمد",
+    "label": "مرتّل",
+    "recitation": 2,
+    "expect": [
+      "bas",
+      "murattal"
+    ],
+    "verses": [
+      "18:109"
+    ],
+    "surah": "سورة الكهف",
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/b/b9/Abdul_Basit_Abd_us-Samad_in_South_Africa_in_1966_%283%29_%28cropped%29.jpg",
+    "title": "﴿لو كان البحر مدادا لكلمات ربي﴾ | جمعة مباركة | Cairo Quran",
+    "caption": "{{verse}}\n\n{{ref}}\nبصوت الشيخ عبد الباسط عبد الصمد\n\nعلم الله وكلامه لا نفاد لهما، ولو كان البحر حبرًا.\n\nهل قرأت سورة الكهف اليوم؟\nIf the sea were ink, it would run out before the words of my Lord.\n\n#جمعة_مباركة #سورة_الكهف #عبد_الباسط_عبد_الصمد #قرآن_كريم #CairoQuran",
+    "hook": "جمعة مع *سورة الكهف*",
+    "question": "هل قرأت سورة الكهف اليوم؟",
+    "background": "file:Ocean waves rippling (Unsplash).jpg"
+  },
+  {
+    "id": "14-trial-alafasy-3-173",
+    "at": "2027-01-15T19:30:00+03:00",
+    "when": "الجمعة 15 يناير · 7:30 مساءً",
+    "type": "reel",
+    "platforms": [
+      "instagram"
+    ],
+    "style": "night",
+    "series": "آية وتدبّر",
+    "reciter": "مشاري راشد العفاسي",
+    "label": "مرتّل",
+    "recitation": 7,
+    "expect": [
+      "afasy"
+    ],
+    "verses": [
+      "3:173"
+    ],
+    "surah": "سورة آل عمران",
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/2/24/%D0%9C%D0%B8%D1%88%D0%B0%D1%80%D0%B8_%D0%A0%D0%B0%D1%88%D0%B8%D0%B4.jpg",
+    "title": "﴿حسبنا الله ونعم الوكيل﴾ | آية وتدبّر | Cairo Quran",
+    "caption": "{{verse}}\n\n{{ref}}\nبصوت الشيخ مشاري راشد العفاسي\n\nقالها إبراهيم عليه السلام حين أُلقي في النار، وقالها محمد ﷺ وأصحابه.\n\nمتى كانت هذه الكلمة سندًا لك؟\nAllah is enough for us.\n\n#آية_وتدبّر #سورة_آل_عمران #العفاسي #قرآن_كريم #CairoQuran",
+    "hook": "حين *يخوّفك* الناس",
+    "question": "متى كانت هذه الكلمة سندًا لك؟",
+    "background": "file:Juan Griego Sunset.jpg",
+    "trial": true
+  },
+  {
+    "id": "15-pm-husary-2-285",
+    "at": "2027-01-15T21:00:00+03:00",
+    "when": "الجمعة 15 يناير · 9:00 مساءً",
+    "type": "reel",
+    "platforms": [
+      "facebook",
+      "instagram",
+      "youtube"
+    ],
+    "style": "night",
+    "series": "جمعة مباركة",
+    "reciter": "محمود خليل الحصري",
+    "label": "مرتّل",
+    "recitation": 6,
+    "expect": [
+      "husar",
+      "murattal"
+    ],
+    "verses": [
+      "2:285"
+    ],
+    "surah": "سورة البقرة",
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/7/70/Hussary.jpg",
+    "title": "﴿سمعنا وأطعنا غفرانك ربنا﴾ | جمعة مباركة | Cairo Quran",
+    "caption": "{{verse}}\n\n{{ref}}\nبصوت الشيخ محمود خليل الحصري\n\nأولى الآيتين من آخر سورة البقرة، ومن قرأهما في ليلة كفتاه.\n\nما الآيات التي تقرؤها كل ليلة؟\nWe hear and we obey. Grant us Your forgiveness, our Lord.\n\n#جمعة_مباركة #سورة_البقرة #الحصري #قرآن_كريم #CairoQuran",
+    "hook": "اختم جمعتك بـ*الإيمان*",
+    "question": "ما الآيات التي تقرؤها كل ليلة؟",
+    "background": "file:Full moon in Sagittarius.jpg"
+  },
+  {
+    "id": "16-am-alafasy-35-34",
+    "at": "2027-01-16T07:00:00+03:00",
+    "when": "السبت 16 يناير · 7:00 صباحًا",
+    "type": "reel",
+    "platforms": [
+      "facebook",
+      "instagram",
+      "youtube"
+    ],
+    "style": "modern",
+    "series": "آية الصباح",
+    "reciter": "مشاري راشد العفاسي",
+    "label": "مرتّل",
+    "recitation": 7,
+    "expect": [
+      "afasy"
+    ],
+    "verses": [
+      "35:34"
+    ],
+    "surah": "سورة فاطر",
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/2/24/%D0%9C%D0%B8%D1%88%D0%B0%D1%80%D0%B8_%D0%A0%D0%B0%D1%88%D0%B8%D0%B4.jpg",
+    "title": "﴿الحمد لله الذي أذهب عنا الحزن﴾ | آية الصباح | Cairo Quran",
+    "caption": "{{verse}}\n\n{{ref}}\nبصوت الشيخ مشاري راشد العفاسي\n\nهذا قول أهل الجنة حين يدخلونها، فلا حزن بعدها.\n\nما الحزن الذي تحمد الله على زواله؟\nWhat the people of Paradise say: all sorrow is gone.\n\n#آية_الصباح #سورة_فاطر #العفاسي #قرآن_كريم #CairoQuran",
+    "hook": "سيأتي يوم يزول فيه *الحزن*",
+    "question": "ما الحزن الذي تحمد الله على زواله؟",
+    "background": "file:Sunrise in Jammu.jpg"
+  },
+  {
+    "id": "17-trial-abdulbasit-27-62",
+    "at": "2027-01-16T19:30:00+03:00",
+    "when": "السبت 16 يناير · 7:30 مساءً",
+    "type": "reel",
+    "platforms": [
+      "instagram"
+    ],
+    "style": "night",
+    "series": "آية وتدبّر",
+    "reciter": "عبد الباسط عبد الصمد",
+    "label": "مرتّل",
+    "recitation": 2,
+    "expect": [
+      "bas",
+      "murattal"
+    ],
+    "verses": [
+      "27:62"
+    ],
+    "surah": "سورة النمل",
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/b/b9/Abdul_Basit_Abd_us-Samad_in_South_Africa_in_1966_%283%29_%28cropped%29.jpg",
+    "title": "﴿أمن يجيب المضطر إذا دعاه ويكشف السوء﴾ | آية وتدبّر | Cairo Quran",
+    "caption": "{{verse}}\n\n{{ref}}\nبصوت الشيخ عبد الباسط عبد الصمد\n\nلا يجيب المضطرّ ولا يكشف السوء إلا الله.\n\nمتى دعوت الله مضطرًّا ففرّج عنك؟\nWho answers the desperate when they call upon Him?\n\n#آية_وتدبّر #سورة_النمل #عبد_الباسط_عبد_الصمد #قرآن_كريم #CairoQuran",
+    "hook": "حين تنقطع بك *الأسباب*",
+    "question": "متى دعوت الله مضطرًّا ففرّج عنك؟",
+    "background": "file:Waxing half moon over Brofjorden 1.jpg",
+    "trial": true
+  },
+  {
+    "id": "18-pm-abdulbasit-26-78",
+    "at": "2027-01-16T21:00:00+03:00",
+    "when": "السبت 16 يناير · 9:00 مساءً",
+    "type": "reel",
+    "platforms": [
+      "facebook",
+      "instagram",
+      "youtube"
+    ],
+    "style": "night",
+    "series": "آية وتدبّر",
+    "reciter": "عبد الباسط عبد الصمد",
+    "label": "مرتّل",
+    "recitation": 2,
+    "expect": [
+      "bas",
+      "murattal"
+    ],
+    "verses": [
+      "26:78",
+      "26:79",
+      "26:80"
+    ],
+    "surah": "سورة الشعراء",
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/b/b9/Abdul_Basit_Abd_us-Samad_in_South_Africa_in_1966_%283%29_%28cropped%29.jpg",
+    "title": "﴿وإذا مرضت فهو يشفين﴾ | آية وتدبّر | Cairo Quran",
+    "caption": "{{verse}}\n\n{{ref}}\nبصوت الشيخ عبد الباسط عبد الصمد\n\nقالها إبراهيم عليه السلام: الهداية والرزق والشفاء من الله وحده.\n\nلمن تدعو بالشفاء الليلة؟\nWhen I am ill, it is He who heals me.\n\n#آية_وتدبّر #سورة_الشعراء #عبد_الباسط_عبد_الصمد #قرآن_كريم #CairoQuran",
+    "hook": "لكل *مريض* ينتظر العافية",
+    "question": "لمن تدعو بالشفاء الليلة؟",
+    "background": "file:Dune footprints at Great Sand Dunes National Park.jpg"
+  },
+  {
+    "id": "19-am-husary-6-162",
+    "at": "2027-01-17T07:00:00+03:00",
+    "when": "الأحد 17 يناير · 7:00 صباحًا",
+    "type": "reel",
+    "platforms": [
+      "facebook",
+      "instagram",
+      "youtube"
+    ],
+    "style": "modern",
+    "series": "آية الصباح",
+    "reciter": "محمود خليل الحصري",
+    "label": "مرتّل",
+    "recitation": 6,
+    "expect": [
+      "husar",
+      "murattal"
+    ],
+    "verses": [
+      "6:162"
+    ],
+    "surah": "سورة الأنعام",
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/7/70/Hussary.jpg",
+    "title": "﴿إن صلاتي ونسكي ومحياي ومماتي لله رب العالمين﴾ | آية الصباح | Cairo Quran",
+    "caption": "{{verse}}\n\n{{ref}}\nبصوت الشيخ محمود خليل الحصري\n\nالعبادة والحياة والموت لله وحده، فتصير الأعمال كلها طاعة بالنية.\n\nما العمل الذي تنويه لله اليوم؟\nMy prayer, my life and my death are for Allah.\n\n#آية_الصباح #سورة_الأنعام #الحصري #قرآن_كريم #CairoQuran",
+    "hook": "اجعل يومك *لله*",
+    "question": "ما العمل الذي تنويه لله اليوم؟",
+    "background": "file:The Caucasus Mountains, Georgia - CaucasusMts7990.jpg"
+  },
+  {
+    "id": "20-trial-alafasy-42-28",
+    "at": "2027-01-17T19:30:00+03:00",
+    "when": "الأحد 17 يناير · 7:30 مساءً",
+    "type": "reel",
+    "platforms": [
+      "instagram"
+    ],
+    "style": "modern",
+    "series": "آية وتدبّر",
+    "reciter": "مشاري راشد العفاسي",
+    "label": "مرتّل",
+    "recitation": 7,
+    "expect": [
+      "afasy"
+    ],
+    "verses": [
+      "42:28"
+    ],
+    "surah": "سورة الشورى",
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/2/24/%D0%9C%D0%B8%D1%88%D0%B0%D1%80%D0%B8_%D0%A0%D0%B0%D1%88%D0%B8%D0%B4.jpg",
+    "title": "﴿الذي ينزل الغيث من بعد ما قنطوا﴾ | آية وتدبّر | Cairo Quran",
+    "caption": "{{verse}}\n\n{{ref}}\nبصوت الشيخ مشاري راشد العفاسي\n\nينزل الله الغيث بعد انقطاع الرجاء، وينشر رحمته.\n\nما الفرج الذي جاءك بعد طول انتظار؟\nHe sends down the rain after they have lost hope.\n\n#آية_وتدبّر #سورة_الشورى #العفاسي #قرآن_كريم #CairoQuran",
+    "hook": "لمن أوشك أن *ييأس*",
+    "question": "ما الفرج الذي جاءك بعد طول انتظار؟",
+    "background": "file:Rain over Grand Canyon.jpg",
+    "trial": true
+  },
+  {
+    "id": "21-pm-minshawi-59-10",
+    "at": "2027-01-17T21:00:00+03:00",
+    "when": "الأحد 17 يناير · 9:00 مساءً",
+    "type": "reel",
+    "platforms": [
+      "facebook",
+      "instagram",
+      "youtube"
+    ],
+    "style": "night",
+    "series": "دعاء من القرآن",
+    "reciter": "محمد صديق المنشاوي",
+    "label": "مرتّل",
+    "recitation": 9,
+    "expect": [
+      "minshaw",
+      "murattal"
+    ],
+    "verses": [
+      "59:10"
+    ],
+    "surah": "سورة الحشر",
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/e/ee/Elminshwey.jpg",
+    "title": "﴿ربنا اغفر لنا ولإخواننا الذين سبقونا بالإيمان﴾ | دعاء من القرآن | Cairo Quran",
+    "caption": "{{verse}}\n\n{{ref}}\nبصوت الشيخ محمد صديق المنشاوي\n\nدعاء بالمغفرة لمن سبقنا بالإيمان، وبسلامة القلب للمؤمنين.\n\nلمن تدعو بالمغفرة الليلة؟\nOur Lord, forgive us and those who came before us in faith.\n\n#دعاء_من_القرآن #سورة_الحشر #المنشاوي #قرآن_كريم #CairoQuran",
+    "hook": "دعاء لمن *سبقونا*",
+    "question": "لمن تدعو بالمغفرة الليلة؟",
+    "background": "file:Moving stars above Fryeburg (Unsplash).jpg"
+  }
+]
